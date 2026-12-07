@@ -1,0 +1,45 @@
+# Khmer test corpus for Minecraft text rendering (UTF-8, one case per line)
+# Prepared by Chhit Sungchhay (GoldenIQ, Minecraft: Golden_IQ). Cases and expected results: 09-Test-Corpus-and-Acceptance.md
+# Format: ID<TAB>text. Lines starting with # are comments. Invisible characters are noted in the comment above their line.
+
+R01	កេ
+R02	ក្ក
+R03	ក្រុមហ៊ុន
+R04	ស្ត្រី
+R05	ខ្មែរ
+R06	កោ កៅ កើ កឿ កៀ
+R07	ព្រះរាជាណាចក្រកម្ពុជា
+R08	ភាសាខ្មែរ
+R09	០១២៣៤៥៦៧៨៩ ៛ ។ ៕ ៖ ៗ
+R10	Minecraft ១២៣ ខ្ញុំចូលចិត្តសាងសង់ផ្ទះ
+# R11: type this in a sign or chat with the § codes (or /tellraw with two styled parts)
+R11	§cក្រុម§aហ៊ុន
+R12	ា ្ក ៊
+R13	ក្ក្ក្ក្ក្ក្ក្ក
+# R14: U+200B ZERO WIDTH SPACE between ក and ខ
+R14	ក​ខ
+# R15: U+200C ZWNJ, then U+200D ZWJ
+R15	ក‌ខ ក‍ខ
+# R16: apply bold, shadow, underline, strikethrough and §k to R03
+R16	§lក្រុមហ៊ុន§r §nក្រុមហ៊ុន§r §mក្រុមហ៊ុន§r §kក្រុមហ៊ុន§r
+
+# L01: long sentence with no spaces between words (wrap test, chat width 320)
+L01	យើងបានសាងសង់ប្រាសាទធំមួយនៅជិតទន្លេដែលមានស្ពានថ្មនិងសួនច្បារស្អាតៗជាច្រើនសម្រាប់អ្នកភូមិទាំងអស់គ្នា។
+# L01b: the same idea, mixed with Latin and a phrase space
+L01b	ខ្ញុំចូលចិត្តលេង Minecraft ជាមួយមិត្តភក្តិរបស់ខ្ញុំរៀងរាល់ថ្ងៃសៅរ៍ ហើយយើងតែងតែសាងសង់ផ្ទះថ្មីនៅក្បែរភ្នំ។
+L02	ស្ត្រី
+L04	ក្រុមហ៊ុន
+L06	ព្រះរាជាណាចក្រ
+
+# Common menu words (smoke test for a translated UI)
+M01	លេងម្នាក់ឯង
+M02	លេងច្រើននាក់
+M03	ការកំណត់
+M04	បង្កើតពិភពថ្មី
+M05	អ្នកបានស្លាប់!
+M06	សួស្តី
+
+# S01-S03 are generated, not stored here. Python:
+#   S01: ''.join(random.choice([chr(c) for c in range(0x1780, 0x1800)] + ['​', '‌', '‍']) for _ in range(10000))
+#   S02: ('ក្' * 16384)[:32768]
+#   S03: 1,000 distinct syllables, e.g. consonant + COENG + consonant + vowel over U+1780-17A2 x U+17B6-17C5

@@ -1,0 +1,306 @@
+﻿Term [en],Term [km],Type,Status,Description
+White,ស,colour,proposal,Colour follows the noun: White Wool = រោមចៀមស
+Light Gray,ប្រផេះខ្ចី,colour,proposal,
+Gray,ប្រផេះ,colour,proposal,
+Black,ខ្មៅ,colour,proposal,
+Brown,ត្នោត,colour,proposal,
+Red,ក្រហម,colour,proposal,
+Orange,ទឹកក្រូច,colour,proposal,
+Yellow,លឿង,colour,proposal,
+Lime,បៃតងខ្ចី,colour,proposal,
+Green,បៃតង,colour,proposal,
+Cyan,ខៀវបៃតង,colour,proposal,
+Light Blue,ខៀវខ្ចី,colour,proposal,
+Blue,ខៀវ,colour,proposal,
+Purple,ស្វាយ,colour,proposal,
+Magenta,ស្វាយក្រហម,colour,proposal,
+Pink,ផ្កាឈូក,colour,proposal,
+Oak,អុក,wood,proposal,Oak Planks = ក្ដារឈើអុក
+Spruce,ស្រល់,wood,proposal,
+Birch,បឺច,wood,proposal,
+Jungle,ព្រៃស្រោង,wood,proposal,as wood type: ឈើព្រៃស្រោង; as biome: ព្រៃស្រោង
+Acacia,អាកាស្យា,wood,proposal,
+Dark Oak,អុកខ្មៅ,wood,proposal,
+Mangrove,កោងកាង,wood,proposal,
+Cherry,សាគូរ៉ា,wood,proposal,Cherry Leaves = ស្លឹកសាគូរ៉ា
+Pale Oak,អុកស្លេក,wood,proposal,
+Bamboo,ឫស្សី,wood,proposal,
+Crimson,ក្រហមចាស់,wood,proposal,Nether wood type
+Warped,វៀច,wood,proposal,Nether wood type
+Planks,ក្ដារឈើ,shape,proposal,
+Log,កំណាត់ឈើ,shape,proposal,Oak Log = កំណាត់ឈើអុក
+Wood,ឈើ,shape,proposal,the bark block: Oak Wood = ឈើអុក
+Stripped,បកសំបក,modifier,proposal,Stripped Oak Log = កំណាត់ឈើអុកបកសំបក
+Stem,ដើម,shape,proposal,Nether: Crimson Stem = ដើមក្រហមចាស់
+Hyphae,សរសៃផ្សិត,shape,proposal,
+Leaves,ស្លឹក,shape,proposal,
+Sapling,កូនឈើ,shape,proposal,
+Slab,បន្ទះ,shape,proposal,Stone Slab = បន្ទះថ្ម
+Stairs,ជណ្ដើរ,shape,proposal,
+Wall,ជញ្ជាំង,shape,proposal,
+Fence,របង,shape,proposal,
+Fence Gate,ទ្វាររបង,shape,proposal,
+Door,ទ្វារ,shape,proposal,
+Trapdoor,ទ្វារកម្រាល,shape,proposal,
+Button,ប៊ូតុង,shape,proposal,
+Pressure Plate,បន្ទះសង្កត់,shape,proposal,
+Sign,ផ្លាកសញ្ញា,shape,proposal,
+Hanging Sign,ផ្លាកសញ្ញាព្យួរ,shape,proposal,
+Boat,ទូក,shape,proposal,
+Boat with Chest,ទូកមានហិប,shape,proposal,
+Raft,ក្បូន,shape,proposal,Bamboo Raft = ក្បូនឫស្សី
+Block of,ប្លុក,pattern,proposal,Block of Iron = ប្លុកដែក
+Stone,ថ្ម,material,proposal,
+Cobblestone,ថ្មដុំ,material,proposal,
+Mossy,ដុះស្លែ,modifier,proposal,Mossy Cobblestone = ថ្មដុំដុះស្លែ
+Cracked,ប្រេះ,modifier,proposal,
+Chiseled,ឆ្លាក់,modifier,proposal,
+Polished,ខាត់រលោង,modifier,proposal,
+Smooth,រលូន,modifier,proposal,
+Cut,កាត់,modifier,proposal,
+Bricks,ឥដ្ឋ,material,proposal,Stone Bricks = ឥដ្ឋថ្ម
+Brick,ឥដ្ឋ,material,proposal,
+Granite,ថ្មក្រានីត,material,proposal,
+Diorite,ថ្មឌីអូរីត,material,proposal,
+Andesite,ថ្មអង់ដេស៊ីត,material,proposal,
+Deepslate,ថ្មស្លេតជ្រៅ,material,proposal,
+Tuff,ថ្មធូហ្វ,material,proposal,
+Calcite,ថ្មកាល់ស៊ីត,material,proposal,
+Basalt,ថ្មបាសាល់,material,proposal,
+Blackstone,ថ្មខ្មៅ,material,proposal,
+Obsidian,ថ្មអុបស៊ីឌៀន,material,proposal,
+Sandstone,ថ្មខ្សាច់,material,proposal,
+Sand,ខ្សាច់,material,proposal,
+Gravel,ក្រួស,material,proposal,
+Dirt,ដី,material,proposal,
+Grass Block,ប្លុកស្មៅ,material,proposal,
+Clay,ដីឥដ្ឋ,material,proposal,
+Mud,ភក់,material,proposal,
+Terracotta,ដីដុត,material,proposal,
+Glazed Terracotta,ដីដុតលាបថ្នាំ,material,proposal,
+Concrete,បេតុង,material,proposal,
+Concrete Powder,ម្សៅបេតុង,material,proposal,
+Glass,កញ្ចក់,material,proposal,
+Stained Glass,កញ្ចក់ពណ៌,material,proposal,
+Glass Pane,បន្ទះកញ្ចក់,material,proposal,
+Wool,រោមចៀម,material,proposal,
+Carpet,កម្រាលព្រំ,material,proposal,
+Bed,គ្រែ,material,proposal,
+Banner,ទង់,material,proposal,
+Candle,ទៀន,material,proposal,
+Dye,ថ្នាំពណ៌,material,proposal,Red Dye = ថ្នាំពណ៌ក្រហម
+Ice,ទឹកកក,material,proposal,
+Snow,ព្រិល,material,proposal,
+Water,ទឹក,material,proposal,
+Lava,កម្អែភ្នំភ្លើង,material,proposal,
+Iron,ដែក,metal,proposal,
+Gold,មាស,metal,proposal,
+Golden,មាស,metal,proposal,Golden Apple = ផ្លែប៉ោមមាស
+Copper,ស្ពាន់,metal,proposal,
+Diamond,ពេជ្រ,metal,proposal,
+Emerald,ត្បូងមរកត,metal,proposal,
+Lapis Lazuli,ត្បូងឡាពីស,metal,proposal,
+Netherite,Netherite,keep,keep,invented material: keep Latin
+Amethyst,ត្បូងអាមេទីស្ត,metal,proposal,
+Coal,ធ្យូងថ្ម,metal,proposal,
+Charcoal,ធ្យូង,metal,proposal,
+Quartz,ថ្មក្វាត,metal,proposal,
+Ore,រ៉ែ,pattern,proposal,Iron Ore = រ៉ែដែក; Deepslate Iron Ore = រ៉ែដែកថ្មស្លេតជ្រៅ
+Raw,ឆៅ,modifier,proposal,Raw Iron = ដែកឆៅ
+Ingot,ដុំ,pattern,proposal,Iron Ingot = ដុំដែក
+Nugget,គ្រាប់,pattern,proposal,Gold Nugget = គ្រាប់មាស
+Exposed,ប៉ះខ្យល់,modifier,proposal,copper ageing stage 1
+Weathered,ទ្រុឌទ្រោម,modifier,proposal,copper ageing stage 2
+Oxidized,ច្រែះស៊ី,modifier,proposal,copper ageing stage 3
+Waxed,លាបក្រមួន,modifier,proposal,Waxed Copper Block = ប្លុកស្ពាន់លាបក្រមួន
+Sword,ដាវ,tool,proposal,Iron Sword = ដាវដែក
+Pickaxe,ចបជីកថ្ម,tool,proposal,
+Axe,ពូថៅ,tool,proposal,
+Shovel,ប៉ែល,tool,proposal,
+Hoe,ចប,tool,proposal,
+Bow,ធ្នូ,tool,proposal,
+Crossbow,ស្នា,tool,proposal,
+Arrow,ព្រួញ,tool,proposal,
+Trident,លំពែងបីមុខ,tool,proposal,
+Mace,ដំបង,tool,proposal,
+Shield,ខែល,tool,proposal,
+Fishing Rod,ដងសន្ទូច,tool,proposal,
+Shears,កន្ត្រៃ,tool,proposal,
+Helmet,មួកសុវត្ថិភាព,armor,proposal,Iron Helmet = មួកសុវត្ថិភាពដែក
+Chestplate,អាវក្រោះ,armor,proposal,
+Leggings,ខោក្រោះ,armor,proposal,
+Boots,ស្បែកជើងកវែង,armor,proposal,
+Leather,ស្បែក,armor,proposal,Leather Boots = ស្បែកជើងកវែងស្បែក
+Chainmail,ច្រវាក់,armor,proposal,Chainmail Helmet = មួកសុវត្ថិភាពច្រវាក់
+Armor,គ្រឿងការពារ,armor,proposal,
+Spawn Egg,ពងបង្កើត,pattern,proposal,Cow Spawn Egg = ពងបង្កើតគោ
+Cow,គោ,animal,proposal,
+Pig,ជ្រូក,animal,proposal,
+Sheep,ចៀម,animal,proposal,
+Chicken,មាន់,animal,proposal,
+Horse,សេះ,animal,proposal,
+Donkey,លា,animal,proposal,
+Mule,សេះលា,animal,proposal,
+Wolf,ចចក,animal,proposal,
+Cat,ឆ្មា,animal,proposal,
+Fox,កញ្ជ្រោង,animal,proposal,
+Rabbit,ទន្សាយ,animal,proposal,
+Bee,ឃ្មុំ,animal,proposal,
+Bat,ប្រចៀវ,animal,proposal,
+Squid,មឹក,animal,proposal,
+Glow Squid,មឹកភ្លឺ,animal,proposal,
+Dolphin,ផ្សោត,animal,proposal,
+Turtle,អណ្ដើក,animal,proposal,
+Panda,ផេនដា,animal,proposal,
+Polar Bear,ខ្លាឃ្មុំស,animal,proposal,
+Parrot,សេក,animal,proposal,
+Llama,ឡាម៉ា,animal,proposal,
+Goat,ពពែ,animal,proposal,
+Frog,កង្កែប,animal,proposal,
+Tadpole,កូនកង្កែប,animal,proposal,
+Camel,អូដ្ឋ,animal,proposal,
+Cod,ត្រីកូដ,animal,proposal,
+Salmon,ត្រីសាម៉ុង,animal,proposal,
+Tropical Fish,ត្រីត្រូពិច,animal,proposal,
+Pufferfish,ត្រីប៉ោង,animal,proposal,
+Spider,ពីងពាង,mob,proposal,
+Cave Spider,ពីងពាងរូងភ្នំ,mob,proposal,
+Zombie,ខ្មោចឆៅ,mob,proposal,
+Skeleton,គ្រោងឆ្អឹង,mob,proposal,
+Witch,មេធ្មប់,mob,proposal,
+Villager,អ្នកភូមិ,mob,proposal,
+Wandering Trader,ឈ្មួញចល័ត,mob,proposal,
+Iron Golem,Golem ដែក,mob,proposal,invented creature + Khmer material
+Snow Golem,Golem ព្រិល,mob,proposal,
+Ender Dragon,នាគ Ender,mob,proposal,
+Creeper,Creeper,keep,keep,"Invented creature names stay in Latin letters: Creeper, Enderman, Ghast, Blaze, Wither, Warden, Piglin, Hoglin, Strider, Shulker, Slime, Phantom, Guardian, Allay, Sniffer, Breeze, Bogged, Creaking, Vex, Evoker, Vindicator, Pillager, Ravager, Illager, Endermite, Silverfish (Khmer descriptor allowed when the English has one)"
+Shulker Box,ប្រអប់ Shulker,pattern,proposal,
+Nether,Nether,keep,keep,dimension name
+The End,The End,keep,keep,"dimension name; ""End Stone"" = ថ្ម End"
+End,End,keep,keep,
+Overworld,ពិភពលើ,concept,proposal,
+Redstone,Redstone,keep,keep,mechanic name; Redstone Dust = ធូលី Redstone
+Minecraft,Minecraft,keep,keep,brand
+Realms,Realms,keep,keep,product: Minecraft Realms; Realm (one server) = Realm
+Marketplace,Marketplace,keep,keep,product
+Minecoins,Minecoins,keep,keep,currency
+Xbox,Xbox,keep,keep,brand
+Microsoft account,គណនី Microsoft,concept,proposal,
+Block,ប្លុក,concept,proposal,
+Item,វត្ថុ,concept,proposal,
+Mob,សត្វ,concept,proposal,hostile mob = សត្វកាច; passive mob = សត្វស្លូត
+Player,អ្នកលេង,concept,proposal,
+World,ពិភព,concept,proposal,
+Seed,គ្រាប់ពូជ,concept,proposal,
+Inventory,សារពើភ័ណ្ឌ,concept,proposal,
+Hotbar,របាររហ័ស,concept,proposal,
+Crafting,ការផលិត,concept,proposal,
+Crafting Table,តុផលិត,block,proposal,
+Furnace,ឡដុត,block,proposal,
+Blast Furnace,ឡរំលាយ,block,proposal,
+Smoker,ឡជក់,block,proposal,
+Chest,ហិប,block,proposal,
+Barrel,ធុង,block,proposal,
+Anvil,ទ្រនាប់ដែក,block,proposal,
+Enchanting Table,តុដាក់មន្ត,block,proposal,
+Bookshelf,ធ្នើសៀវភៅ,block,proposal,
+Torch,ចន្លុះ,block,proposal,
+Lantern,គោម,block,proposal,
+Hopper,ចីវលោ,block,proposal,
+Enchantment,មន្តអាគម,concept,proposal,
+Enchanted,មានមន្ត,modifier,proposal,Enchanted Book = សៀវភៅមានមន្ត
+Potion,ថ្នាំវេទមន្ត,concept,proposal,Potion of Healing = ថ្នាំវេទមន្តព្យាបាល
+Splash Potion,ថ្នាំវេទមន្តបោះ,concept,proposal,
+Lingering Potion,ថ្នាំវេទមន្តជាប់យូរ,concept,proposal,
+Experience,បទពិសោធន៍,concept,proposal,
+Level,កម្រិត,concept,proposal,
+Health,សុខភាព,concept,proposal,
+Hunger,ភាពឃ្លាន,concept,proposal,
+Respawn,កើតឡើងវិញ,concept,proposal,
+Spawn,កើត,concept,proposal,
+Difficulty,កម្រិតលំបាក,concept,proposal,
+Game Mode,របៀបហ្គេម,concept,proposal,
+Survival,រស់រានមានជីវិត,concept,proposal,
+Creative,ច្នៃប្រឌិត,concept,proposal,
+Adventure,ផ្សងព្រេង,concept,proposal,
+Spectator,អ្នកមើល,concept,proposal,
+Hardcore,លំបាកបំផុត,concept,proposal,
+Server,Server,keep,keep,
+Chat,ការជជែក,concept,proposal,
+Command,ពាក្យបញ្ជា,concept,proposal,
+Settings,ការកំណត់,ui,proposal,also Options
+Done,រួចរាល់,ui,proposal,
+Cancel,បោះបង់,ui,proposal,
+Back,ថយក្រោយ,ui,proposal,
+OK,យល់ព្រម,ui,proposal,
+Yes,បាទ/ចាស,avoid,avoid,Do not use; Yes = យល់ព្រម (button) or ត្រូវ (state)
+No,ទេ,ui,proposal,
+On,បើក,ui,proposal,setting value ON
+Off,បិទ,ui,proposal,setting value OFF
+Save,រក្សាទុក,ui,proposal,
+Delete,លុប,ui,proposal,
+Edit,កែ,ui,proposal,
+Close,បិទ,ui,proposal,
+Continue,បន្ត,ui,proposal,
+Loading,កំពុងផ្ទុក,ui,proposal,
+Download,ទាញយក,ui,proposal,
+Sign in,ចូលគណនី,ui,proposal,
+Sign out,ចាកចេញពីគណនី,ui,proposal,
+Friends,មិត្តភក្តិ,ui,proposal,
+Skin,Skin,keep,keep,
+Resource Pack,កញ្ចប់ធនធាន,ui,proposal,
+Behavior Pack,កញ្ចប់ឥរិយាបថ,ui,proposal,
+Add-On,Add-On,keep,keep,
+Achievement,សមិទ្ធផល,ui,proposal,Bedrock
+Advancement,ការរីកចម្រើន,ui,proposal,Java
+chunk,chunk,coined,keep,Aligned across translation batches
+slot,រន្ធ,coined,proposal,Aligned across translation batches
+cheats,ការបន្លំ,coined,proposal,Aligned across translation batches
+multiplayer,ការលេងច្រើននាក់,coined,proposal,Aligned across translation batches
+woodland mansion,ផ្ទះធំក្នុងព្រៃ,coined,proposal,Aligned across translation batches
+thumbnail,រូបតូច,coined,proposal,Aligned across translation batches
+party,ក្រុម,coined,proposal,Aligned across translation batches
+beacon,ភ្លើងសញ្ញា,coined,proposal,Aligned across translation batches
+host,ម្ចាស់ហ្គេម,coined,proposal,Aligned across translation batches
+stronghold,បន្ទាយក្រោមដី,coined,proposal,Aligned across translation batches
+structure,រចនាសម្ព័ន្ធ,coined,proposal,Aligned across translation batches
+namespace,ដែនឈ្មោះ,coined,proposal,Aligned across translation batches
+experiments,ការពិសោធន៍,coined,proposal,Aligned across translation batches
+text to speech,អានអត្ថបទជាសំឡេង,coined,proposal,Aligned across translation batches
+social drawer,ផ្ទាំងសង្គម,coined,proposal,Aligned across translation batches
+crosshair,សញ្ញាគោលដៅ,coined,proposal,Aligned across translation batches
+entity,អង្គភាព,coined,proposal,Aligned across translation batches
+biome,ជីវតំបន់,coined,proposal,Aligned across translation batches
+narrator,អ្នកអានអេក្រង់,coined,proposal,Aligned across translation batches
+accessibility,ភាពងាយស្រួលប្រើ,coined,proposal,Aligned across translation batches
+sneak,លបដើរ,coined,proposal,Aligned across translation batches
+operator,ប្រតិបត្តិករ,coined,proposal,Aligned across translation batches
+joystick,ដងបញ្ជា,coined,proposal,Aligned across translation batches
+vibrant visuals,Vibrant Visuals,coined,keep,Aligned across translation batches
+teleport,ផ្លាស់ទីភ្លាមៗ,coined,proposal,Aligned across translation batches
+bastion remnant,សំណល់បន្ទាយ,coined,proposal,Aligned across translation batches
+cape,ក្រណាត់ពាក់ខ្នង,coined,proposal,Aligned across translation batches
+backup,ច្បាប់បម្រុងទុក,coined,proposal,Aligned across translation batches
+story feed,ផ្ទាំងរឿង,coined,proposal,Aligned across translation batches
+Mojang Studios,Mojang Studios,proper noun,keep,Brand name.
+Microsoft,Microsoft,proper noun,keep,Brand name.
+Minecraft Realms,Minecraft Realms,proper noun,keep,Product name.
+Java Edition,Java Edition,proper noun,keep,Product name.
+Bedrock Edition,Bedrock Edition,proper noun,keep,Product name.
+Singleplayer,លេងម្នាក់ឯង,noun,proposal,Main menu button.
+Options,ការកំណត់,noun,proposal,Same Khmer word as Settings.
+Language,ភាសា,noun,proposal,
+Controls,ការបញ្ជា,noun,proposal,Key bindings screen.
+Music & Sounds,តន្ត្រី និងសំឡេង,noun,proposal,
+Video Settings,ការកំណត់រូបភាព,noun,proposal,
+Create New World,បង្កើតពិភពថ្មី,verb phrase,proposal,
+Peaceful,សន្តិភាព,adjective,proposal,Difficulty.
+Easy,ងាយ,adjective,proposal,Difficulty.
+Normal,ធម្មតា,adjective,proposal,Difficulty.
+Hard,ពិបាក,adjective,proposal,Difficulty.
+Enchanting,ការដាក់មន្តអាគម,noun,proposal,
+Trade,ដោះដូរ,verb,proposal,
+You Died!,អ្នកបានស្លាប់!,sentence,proposal,Death screen title.
+Advancements,ការរីកចម្រើន,noun,proposal,
+Statistics,ស្ថិតិ,noun,proposal,
+Recipe Book,សៀវភៅរូបមន្ត,noun,proposal,

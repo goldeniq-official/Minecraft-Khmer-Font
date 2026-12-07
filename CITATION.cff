@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you refer to this work, please cite it as below."
+title: "Khmer language support for Minecraft: an independent study with a tested approach and draft translations"
+abstract: >-
+  Root-cause analysis of why Minecraft: Java Edition 26.2 cannot display the Khmer script, an assessment
+  of Bedrock Edition 1.26.65's font files, a tested approach using the HarfBuzz library already shipped with Java Edition,
+  a design for complex-script text shaping, a font recommendation, Khmer translations of Java and
+  Bedrock strings with per-string review status, and a language readiness checklist.
+type: software
+authors:
+  - family-names: Chhit
+    given-names: Sungchhay
+    alias: GoldenIQ
+    country: KH
+version: "1.0"
+date-released: "2026-12-08"
+keywords:
+  - Khmer
+  - Minecraft
+  - localization
+  - text shaping
+  - HarfBuzz
+  - complex scripts

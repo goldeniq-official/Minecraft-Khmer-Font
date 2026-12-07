@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Khmer (km_KH) language - test pack",
+    "description": "Khmer translation draft for Minecraft: Bedrock Edition 1.26.65. Chhit Sungchhay (GoldenIQ)",
+    "uuid": "521c4835-37cb-54a2-83de-d537d2ac2dea",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "4765a84e-49cc-5eaa-9d33-a05a03f49e65",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

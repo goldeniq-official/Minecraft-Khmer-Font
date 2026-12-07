@@ -1,0 +1,14 @@
+{
+  "pack": {
+    "description": "Khmer (km_kh) language for Minecraft: Java Edition 26.2 - Chhit Sungchhay (GoldenIQ)",
+    "min_format": 88,
+    "max_format": 88
+  },
+  "language": {
+    "km_kh": {
+      "name": "ខ្មែរ",
+      "region": "កម្ពុជា",
+      "bidirectional": false
+    }
+  }
+}

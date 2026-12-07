@@ -1,0 +1,124 @@
+# Java Edition: why Khmer is drawn incorrectly
+
+| | |
+|---|---|
+| Build examined | Minecraft: Java Edition 26.2 (`version.json`: released 2026-06-16, protocol 776, resource pack format 88), Windows 11 x64 |
+| Why 26.2 | Every measurement in this repository was made on one build so that the results agree. For a later version, rerun the probe and compare the strings with `check_km_lang.py --diff`. |
+| Method | The client was read with Mojang's official mappings, for analysis only. This document quotes class and method names and short constants; it reproduces no Mojang source code. |
+| Evidence labels | [B] read in the 26.2 client bytecode · [P] measured by the probe in [reference-code/java-probe](../reference-code/README.md) · [A] read in the 26.2 asset index or library manifest · [R] reported by others, not re-tested |
+
+## 1. The text pipeline
+
+```mermaid
+flowchart TD
+    A["Component or String"]:::base --> B["StringDecomposer.iterateFormatted<br/>one call per code point"]:::base
+    B --> C["FormattedCharSequence<br/>(bidi reordering for RTL languages only)"]:::base
+    C --> D["Font.prepareText → PreparedTextBuilder.accept<br/>glyph = FontSet.getGlyph(code point)<br/>x += advance"]:::bad
+    C --> E["StringSplitter<br/>width = sum of advances<br/>break only after a space or at a newline"]:::bad
+    C --> F["TextFieldHelper / EditBox<br/>cursor = Util.offsetByCodepoints(±1)"]:::bad
+    classDef base fill:#e8edf3,color:#111,stroke-width:0px
+    classDef bad fill:#f9dcdc,color:#111,stroke-width:0px
+```
+
+At every stage the unit of text is a single Unicode code point [B]. Nothing in the pipeline represents a syllable, a grapheme cluster or a shaped glyph. The red steps are where Khmer fails; sections 2.1 to 2.5 explain each one.
+
+## 2. Five root causes
+
+### 2.1 One glyph per code point, no shaping [B]
+
+`Font.PreparedTextBuilder.accept(int position, Style style, int c)` looks up the glyph for `c` and advances the pen by its width. There is no reordering, no mark attachment (OpenType GPOS), no substitution (GSUB) and no kerning. For Khmer this has four visible effects:
+
+- Pre-base vowels appear on the wrong side. In `កេ` (U+1780 U+17C1) the vowel belongs to the left of the consonant; Minecraft draws it on the right.
+- Subscripts never form. In `ក្ក` (KA, COENG, KA) the second KA should become a small form under the first; Minecraft draws the COENG sign as its own glyph followed by a full-size KA.
+- Split vowels and above or below marks take their own advance and sit beside the consonant.
+- COENG RO (`្រ`) belongs before the base consonant (`ក្រ`); Minecraft draws it after.
+
+Mazer Client Mod's `KhmerShapingSpikeTest` (5 October 2026) recorded that `StringDecomposer` passes `កេ` to the renderer as `[U+1780, U+17C1]` and `ក្ក` as `[U+1780, U+17D2, U+1780]`, in typed order.
+
+### 2.2 Only glyphs listed in the `cmap` can be drawn [B][P]
+
+`com.mojang.blaze3d.font.TrueTypeGlyphProvider` builds its code point → glyph index map by walking the font's character map (`FT_Get_First_Char`, `FT_Get_Next_Char`) and loads glyphs with `FT_Load_Glyph(face, index, …)`. A glyph that has no code point of its own can never be drawn. In a Khmer OpenType font those are the glyphs Khmer needs most: subscript consonants, ligatures and contextual vowel forms, which a shaper reaches through the font's GSUB table.
+
+| Font | Glyphs | In the `cmap` (drawable by Minecraft) | Not in the `cmap` | Of those, produced by GSUB |
+|---|---|---|---|---|
+| Battambang 8.001 (OFL) | 360 | 203 | 157 | 152 |
+| Kantumruy Pro (OFL) | 531 | 363 | 168 | 163 |
+
+GSUB outputs were counted with fontTools over single, multiple, alternate and ligature lookups; the remainder are `.notdef` and a few forms no lookup produces. Each of the probe's eight test words needs between 1 and 12 of these glyphs (`ព្រះរាជាណាចក្រកម្ពុជា`, "Kingdom of Cambodia", needs 12). A resource pack therefore cannot fix Khmer by supplying a better font. [khmer-ttf-repro-pack](../reference-code/khmer-ttf-repro-pack/) is provided to reproduce this in game; it has not yet been run in game.
+
+### 2.3 The default font has Khmer only as Unifont cells [A][P]
+
+`assets/minecraft/font/default.json` includes `space`, then `default` (bitmap, `uniform: false`), then `unifont`. The `unifont` definition loads GNU Unifont 17.0.01 (`font/unifont.zip`, 114,432 code points) through the `unihex` provider. The Khmer and Khmer Symbols blocks are covered with 16 × 16 bitmaps. `UnihexProvider` trims empty columns and gives each glyph an advance of `width / 2 + 1` GUI units, so every dependent vowel and every COENG occupies its own cell. This is the yellow row in [the evidence image](../evidence/java-26.2-khmer-before-after.png).
+
+### 2.4 Lines break only at spaces [B][P]
+
+`StringSplitter.LineBreakFinder.accept` records a break opportunity only at a space and forces one at a newline. When a line has no space, it breaks at whichever code point overflows. Khmer separates phrases with spaces but writes the words of a phrase together. As a result:
+
+- a long Khmer phrase breaks at an arbitrary code point, often inside a syllable, so a COENG can end one line and its consonant begin the next;
+- the width used for wrapping is the sum of unshaped advances, which is wrong (2.1).
+
+ICU4J 78.3 is already on the 26.2 classpath (`com.ibm.icu:icu4j:78.3`) and contains `brkitr/khmerdict.dict`. In the probe's test sentence it finds 17 break opportunities; `LineBreakFinder` finds 1.
+
+### 2.5 The cursor moves by code point [B]
+
+`TextFieldHelper` (signs, books) and `EditBox` (chat, anvil, command block, search fields) move the cursor with `Util.offsetByCodepoints(text, cursor, delta)`. In Khmer the cursor can stop inside a syllable, for example between COENG and the consonant it subscripts. Backspace then deletes half a syllable and leaves an orphan COENG. Selection highlighting and hit-testing (`Font.width` of a substring) inherit the same error.
+
+## 3. What is not the problem
+
+| Area | Status |
+|---|---|
+| Encoding | Khmer is in the Basic Multilingual Plane (U+1780–17FF, U+19E0–19FF). Chat, signs, books and commands carry it unchanged. |
+| Network protocol | No change needed. Length limits count UTF-16 units, and a Khmer word uses 2–3 times as many code units as it has visible syllables, so players fit less text on a sign or a book page. It does not block Khmer. |
+| Text direction | Khmer is left to right; `bidirectional` stays `false`. |
+| Language registration | `pack.mcmeta` (`language` map) → `LanguageInfo(region, name, bidirectional)` → `LanguageManager`. A resource pack can already add `km_kh`, so Khmer strings can be loaded today. Only their rendering is wrong. |
+
+## 4. Precedent inside the game
+
+`FormattedBidiReorder.reorder` and `Font.bidirectionalShaping` already run ICU4J's `Bidi` and `ArabicShaping` for right-to-left languages [B]. That works because Unicode encodes Arabic contextual forms as presentation forms (U+FB50–FEFF), which can be drawn one code point at a time. Khmer has no presentation forms: its subscripts, reordered vowels and ligatures exist only as glyphs inside OpenType fonts. The same is true of Devanagari, Kannada, Tamil, Myanmar and Sinhala. These scripts need a shaping engine.
+
+The font system also supports language-specific glyph choices (`FontOption.JAPANESE_VARIANTS`, filter `"jp"`, with the option `japaneseGlyphVariants`). The same mechanism could serve a Khmer font option later if one were needed.
+
+## 5. The shaping engine is already in the game [A][P]
+
+The 26.2 version manifest lists `org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3`. Its native libraries export the HarfBuzz API next to FreeType:
+
+| Platform | Library | Exported `hb_*` symbols | `hb_shape` | `hb_ft_font_create` | Tool used |
+|---|---|---|---|---|---|
+| Windows x64 | `freetype.dll` | 563 | yes | yes | PE export names |
+| Linux x64 | `libfreetype.so` | 551 | yes | yes | `llvm-nm -D --defined-only` |
+| macOS arm64 | `libfreetype.dylib` | 558 | yes | yes | `llvm-objdump --macho --exports-trie` |
+
+`hb_version_string()` returns `14.4.0` when called through these natives (Windows x64).
+
+LWJGL publishes Java bindings for HarfBuzz as `org.lwjgl:lwjgl-harfbuzz` (version 3.4.1 matches the game's LWJGL; Java classes only; BSD-3-Clause). With `Configuration.HARFBUZZ_LIBRARY_NAME` set to `"freetype"`, the bindings use the FreeType library the game has already loaded, so no new native code is needed. [KhmerProbe.java](../reference-code/java-probe/KhmerProbe.java) opens the font the way `TrueTypeGlyphProvider` does (`FT_New_Memory_Face`), wraps the `FT_Face` with `hb_ft_font_create_referenced`, and shapes all eight test words correctly.
+
+```mermaid
+flowchart LR
+    M["Minecraft 26.2 manifest"]:::base --> N["lwjgl-freetype 3.4.1-mojang<br/>natives: FreeType + HarfBuzz 14.4.0"]:::good
+    J["lwjgl-harfbuzz 3.4.1<br/>(Java classes only, new)"]:::new --> N
+    N --> S["hb_shape on the game's own FT_Face"]:::good
+    I["ICU4J 78.3 (already shipped)<br/>line breaks, grapheme clusters"]:::good
+    classDef base fill:#e8edf3,color:#111,stroke-width:0px
+    classDef good fill:#d9f0df,color:#111,stroke-width:0px
+    classDef new fill:#fff1c7,color:#111,stroke-width:0px
+```
+
+### Limits of this finding
+
+- It shows that the shipped binaries can be used this way. It does not show that Mojang's build configuration guarantees the HarfBuzz exports in future builds, or that this is the integration Mojang should choose. Mojang controls that build.
+- `TrueTypeGlyphProvider` serialises glyph loading with `synchronized (face)`, which only coordinates Java callers using the same monitor. A HarfBuzz font that shares the `FT_Face` must follow the same lock (or use its own face) and must be destroyed before `FT_Done_Face`. See [03 §6](03-java-design-proposal.md).
+- Shaping was run on Windows x64 only. On Linux and macOS the exports were listed, not called.
+- HarfBuzz (Old MIT licence), FreeType (FTL) and ICU (Unicode licence) are already shipped with the game. `lwjgl-harfbuzz` is BSD-3-Clause, like the other LWJGL modules.
+
+## 6. How to reproduce
+
+1. In [reference-code/java-probe](../reference-code/README.md), run `java Fetch.java`, then `java -Dstdout.encoding=UTF-8 -cp "lib/*" KhmerProbe.java` (JDK 21 or newer). `Fetch` downloads the libraries from `libraries.minecraft.net` and checks each file against the SHA-1 in the 26.2 manifest.
+2. Install the [Khmer language pack](../translations/java/resource-pack/) as a resource pack and choose ខ្មែរ (កម្ពុជា) under Options › Language. Expected: the translated menus appear in unshaped Unifont Khmer.
+3. Add [khmer-ttf-repro-pack](../reference-code/khmer-ttf-repro-pack/) on top. Expected: Khmer now comes from Battambang through a `ttf` provider and is still unshaped (2.2).
+4. Type `ស្ត្រី` or `ក្រុមហ៊ុន` in chat or on a sign, move the cursor with the arrow keys and press Backspace (2.5).
+
+Steps 2 and 3 describe expected results; the packs have not yet been run in game for this report.
+
+---
+
+Copyright © 2026 Chhit Sungchhay (GoldenIQ). All rights reserved. Terms: [LICENSE.md](../LICENSE.md).

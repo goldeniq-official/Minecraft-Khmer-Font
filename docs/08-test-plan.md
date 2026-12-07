@@ -1,0 +1,67 @@
+# Test corpus and acceptance criteria
+
+The plain-text corpus (UTF-8, one case per line, `#` = comment) is [test-corpus.txt](../test/test-corpus.txt). Copy and paste it into chat, signs, books, anvils and command blocks, or load it in automated golden-image tests.
+
+## 1. Rendering cases
+
+| ID | Text | Shows | Correct result |
+|---|---|---|---|
+| R01 | កេ | pre-base vowel | េ drawn left of ក |
+| R02 | ក្ក | subscript | small ក under ក, one advance |
+| R03 | ក្រុមហ៊ុន | COENG RO + register shifter + below vowel | ្រ bracket left of ក; ៊ in its alternate form with ុ |
+| R04 | ស្ត្រី | two subscripts + above vowel | ត subscript, រ bracket, ី above, all one syllable |
+| R05 | ខ្មែរ | subscript + pre-base vowel | ែ left of the whole cluster ខ្ម |
+| R06 | កោ កៅ កើ កឿ កៀ | split vowels | each drawn in two parts around the base |
+| R07 | ព្រះរាជាណាចក្រកម្ពុជា | long word, 12 GSUB-only glyphs in Battambang | matches the green row in `evidence/java-26.2-khmer-before-after.png` |
+| R08 | ភាសាខ្មែរ | the language name | |
+| R09 | ០១២៣៤៥៦៧៨៩ ៛ ។ ៕ ៖ ៗ | digits and punctuation | standalone glyphs |
+| R10 | Minecraft ១២៣ ខ្ញុំចូលចិត្តសាងសង់ផ្ទះ | mixed Latin + Khmer in one line | Khmer shaped (itemization, see `evidence/mixed-script-line-shaped-as-one-run-WRONG.png` for the failure mode) |
+| R11 | §cក្រុម§aហ៊ុន | style change inside a word | both parts shaped and coloured; a colour change may split a syllable, which must still not crash |
+| R12 | ា ្ក ៊ | marks without a base | dotted circle ◌ + mark (standard behaviour) |
+| R13 | ក្ក្ក្ក្ក្ក្ក្ក | over-long COENG chain | renders without a crash, within the run length cap |
+| R14 | ក​ខ (U+200B between) | zero-width space | invisible, break opportunity |
+| R15 | ក‌ខ (U+200C) / ក‍ខ (U+200D) | ZWNJ / ZWJ | invisible, no extra advance |
+| R16 | bold, *shadow*, underline, strikethrough, `§k` obfuscated on R03 | effects | effects span the shaped advance; `§k` scrambles whole syllables |
+
+## 2. Layout and editing cases
+
+| ID | Surface | Steps | Correct result |
+|---|---|---|---|
+| L01 | Chat (width 320) | paste the long sentence from test-corpus.txt (no spaces inside words) | wraps at word boundaries (ICU), never inside a syllable |
+| L02 | Sign | type ស្ត្រី, press ← once | cursor jumps to before ស (one stop for the syllable) |
+| L03 | Sign / book | cursor after ស្ត្រី, Backspace | removes ី only (or the whole syllable, per Mojang's decision); never leaves an orphan ្ |
+| L04 | EditBox (anvil) | shift+← to select ក្រុ in ក្រុមហ៊ុន | highlight covers exactly ក្រុ |
+| L05 | Book | write a full page of Khmer prose | page breaks between words; page counter correct |
+| L06 | Name tag / scoreboard | name an entity ព្រះរាជាណាចក្រ | centred correctly (width = shaped width) |
+| L07 | Tooltip / item name | rename an item via anvil to R07 | tooltip box fits the text |
+| L08 | GUI scale 1, 2, 3, 4 | all of the above | no clipping of subscripts or above-vowels; lines do not overlap at default Chat Line Spacing (or the overlap is accepted and documented) |
+| L09 | Force Unicode Font ON | menus in km_kh | Khmer still shaped (Khmer provider before Unifont) |
+
+## 3. Robustness cases (server-sent text)
+
+| ID | Input | Correct result |
+|---|---|---|
+| S01 | 10,000 random code points from U+1780–17FF + U+200B–200D | no crash; frame time stays under budget; memory bounded |
+| S02 | 32 KB book page of COENG + consonant pairs | as S01 |
+| S03 | 1,000 distinct Khmer syllables in chat within 1 second | atlas growth bounded by the font's glyph count (glyph-id caching) |
+| S04 | Khmer in a `/tellraw` JSON with nested styles and `translate` arguments | same rendering as plain text |
+
+## 4. Regression (must not change)
+
+| ID | Check |
+|---|---|
+| G01 | Every vanilla menu in `en_us`, `ja_jp`, `zh_cn`, `ko_kr`, `ru_ru`, `ar_sa` is pixel-identical before and after (Mazer Client Mod measured 0 differing pixels on its English pages after adding Khmer shaping) |
+| G02 | Frame time of a chat-heavy scene in `en_us` is unchanged within noise |
+| G03 | Arabic and Hebrew bidi behaviour is unchanged |
+
+## 5. Acceptance criteria
+
+1. All R and L cases match the "correct result" column with Battambang, at GUI scales 1–4.
+2. All S cases: no crash, no disconnect, no unbounded memory, worst frame within the agreed budget.
+3. All G cases pass.
+4. A native Khmer reviewer signs off on R01–R10 screenshots.
+5. The same corpus, with Hindi, Kannada, Tamil, Thai and Lao samples added by their own reviewers, passes for those languages.
+
+---
+
+Copyright © 2026 Chhit Sungchhay (GoldenIQ). All rights reserved. Terms: [LICENSE.md](../LICENSE.md).
