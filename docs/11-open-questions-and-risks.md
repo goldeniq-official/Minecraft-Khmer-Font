@@ -7,9 +7,9 @@ This page lists what the report does not settle, and the risks a team adding Khm
 | # | Question | Why it matters | Who can answer |
 |---|---|---|---|
 | Q1 | Is the HarfBuzz API in the `lwjgl-freetype` natives a supported dependency, or a by-product of the FreeType build? | The Java design in [03](03-java-design-proposal.md) relies on it. If it is a by-product, Mojang would add `lwjgl-harfbuzz` explicitly. | Java Edition engine team |
-| Q2 | Does Bedrock's UI layer (Gameface, `RenoirCore`) shape text with HarfBuzz for every script, or only some? | Decides whether Bedrock needs new shaping work or only fonts and translations. | Bedrock UI team |
-| Q3 | Which Bedrock text paths bypass that layer (signs, books, chat, nametags, the legacy bitmap font)? | Each such path would show unshaped Khmer. | Bedrock rendering team |
-| Q4 | Is the Khmer bitmap page in `font.brarchive` used anywhere, and how? | It draws vowels on dotted circles, which would look broken in game text. | Bedrock rendering team |
+| Q2 | Gameface shapes Khmer on Windows ([04 §4](04-bedrock-assessment.md)). Does it on every platform? | Decides how much of Bedrock needs new shaping work. | Bedrock UI team |
+| Q3 | The older screens and chat bypass that layer ([04 §4](04-bedrock-assessment.md)). Which other paths do (signs, books, name tags)? | Each such path shows unshaped Khmer. | Bedrock rendering team |
+| Q4 | The older text path uses the Khmer bitmap page ([04 §4](04-bedrock-assessment.md)). Should it be replaced by a TrueType font with shaping? | It draws vowels on dotted circles and subscripts in dotted boxes. | Bedrock rendering team |
 | Q5 | Which ICU data file does Bedrock load on each platform? | Only `full.dat` contains the Khmer line-break dictionary. | Bedrock platform team |
 | Q6 | Would Khmer be opened on Crowdin for Java Edition first, with Bedrock following through the vendor process? | The two editions are localised differently. | Localization team |
 

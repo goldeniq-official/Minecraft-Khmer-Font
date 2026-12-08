@@ -44,7 +44,7 @@ Mazer Client Mod's `KhmerShapingSpikeTest` (5 October 2026) recorded that `Strin
 | Battambang 8.001 (OFL) | 360 | 203 | 157 | 152 |
 | Kantumruy Pro (OFL) | 531 | 363 | 168 | 163 |
 
-GSUB outputs were counted with fontTools over single, multiple, alternate and ligature lookups; the remainder are `.notdef` and a few forms no lookup produces. Each of the probe's eight test words needs between 1 and 12 of these glyphs (`ព្រះរាជាណាចក្រកម្ពុជា`, "Kingdom of Cambodia", needs 12). A resource pack therefore cannot fix Khmer by supplying a better font. [khmer-ttf-repro-pack](../reference-code/khmer-ttf-repro-pack/) is provided to reproduce this in game; it has not yet been run in game.
+GSUB outputs were counted with fontTools over single, multiple, alternate and ligature lookups; the remainder are `.notdef` and a few forms no lookup produces. Each of the probe's eight test words needs between 1 and 12 of these glyphs (`ព្រះរាជាណាចក្រកម្ពុជា`, "Kingdom of Cambodia", needs 12). A resource pack therefore cannot fix Khmer by supplying a better font. [khmer-ttf-repro-pack](../reference-code/khmer-ttf-repro-pack/) reproduces this in game; it was run on 8 December 2026 and the Khmer stayed unshaped ([image](../evidence/java-26.2-km_kh-with-ttf-pack-x3.png)).
 
 ### 2.3 The default font has Khmer only as Unifont cells [A][P]
 
@@ -113,11 +113,11 @@ flowchart LR
 ## 6. How to reproduce
 
 1. In [reference-code/java-probe](../reference-code/README.md), run `java Fetch.java`, then `java -Dstdout.encoding=UTF-8 -cp "lib/*" KhmerProbe.java` (JDK 21 or newer). `Fetch` downloads the libraries from `libraries.minecraft.net` and checks each file against the SHA-1 in the 26.2 manifest.
-2. Install the [Khmer language pack](../translations/java/resource-pack/) as a resource pack and choose ខ្មែរ (កម្ពុជា) under Options › Language. Expected: the translated menus appear in unshaped Unifont Khmer.
-3. Add [khmer-ttf-repro-pack](../reference-code/khmer-ttf-repro-pack/) on top. Expected: Khmer now comes from Battambang through a `ttf` provider and is still unshaped (2.2).
+2. Install the [Khmer language pack](../translations/java/resource-pack/) as a resource pack and choose ខ្មែរ (កម្ពុជា) under Options › Language. Result: the language appears in the list and the menus, chat, tooltips, toasts and the death screen appear in unshaped Unifont Khmer ([image](../evidence/java-26.2-km_kh-pack-in-game.png)).
+3. Add [khmer-ttf-repro-pack](../reference-code/khmer-ttf-repro-pack/) on top. Result: Khmer now comes from Battambang through a `ttf` provider and is still unshaped (2.2): vowels are not reordered and subscripts are not formed ([image](../evidence/java-26.2-km_kh-with-ttf-pack-x3.png)).
 4. Type `ស្ត្រី` or `ក្រុមហ៊ុន` in chat or on a sign, move the cursor with the arrow keys and press Backspace (2.5).
 
-Steps 2 and 3 describe expected results; the packs have not yet been run in game for this report.
+Steps 2 to 4 were run on Java Edition 26.2 without mods on Windows 11 on 8 December 2026. Khmer typed in chat arrives as ordinary characters and is drawn unshaped.
 
 ---
 

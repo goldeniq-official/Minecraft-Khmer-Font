@@ -50,7 +50,7 @@ The third command lists keys added, changed or removed between two versions, so 
 
 ## Trying the Java pack
 
-Copy `java/resource-pack/` into `.minecraft/resourcepacks/`, enable it, and choose ខ្មែរ (កម្ពុជា) in Options › Language. Java Edition 26.2 will show the Khmer text unshaped, as explained in [docs/02](../docs/02-java-root-cause.md). That is the problem this repository describes, not a fault in the translation.
+Copy `java/resource-pack/` into `.minecraft/resourcepacks/`, enable it, and choose ខ្មែរ (កម្ពុជា) in Options › Language. Tested on Java Edition 26.2 on 8 December 2026: the language and its strings load, and the text is drawn unshaped, as explained in [docs/02](../docs/02-java-root-cause.md). That is the problem this repository describes, not a fault in the translation.
 
 ## Trying the Bedrock pack
 
@@ -61,7 +61,7 @@ Copy `java/resource-pack/` into `.minecraft/resourcepacks/`, enable it, and choo
 3. Choose ខ្មែរ (កម្ពុជា) in Settings › Language.
 4. Before removing the pack, switch back to another language first. The Bedrock Wiki warns that the game crashes otherwise.
 
-The pack has not yet been tested in the game for this repository. What it shows helps answer questions Q2 and Q3 in [docs/11](../docs/11-open-questions-and-risks.md).
+Tested on Bedrock Edition 1.26.65 for Windows on 8 December 2026: the strings load, Ore UI screens draw them correctly, and older screens and chat draw them unshaped ([docs/04 §4](../docs/04-bedrock-assessment.md)).
 
 The per-pack files under `bedrock/resource_packs/` and `bedrock/behavior_packs/` keep the game's own folder layout and are reference material for Mojang's localization process.
 

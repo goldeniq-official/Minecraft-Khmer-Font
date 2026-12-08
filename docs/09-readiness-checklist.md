@@ -34,12 +34,12 @@ States:
 
 | # | Question | Answer | Evidence | State |
 |---|---|---|---|---|
-| C1 | Can the product draw the script? | Not today. Java Edition draws one glyph per code point, so Khmer is unreadable. Bedrock has a Khmer bitmap page; its general text path is unconfirmed. | [02](02-java-root-cause.md), [04](04-bedrock-assessment.md) | Measured |
+| C1 | Can the product draw the script? | Not fully. Java Edition draws one glyph per code point, so Khmer is unreadable. Bedrock draws Khmer correctly in its Ore UI screens and unshaped in its older screens and chat (tested on Windows). | [02](02-java-root-cause.md), [04](04-bedrock-assessment.md) | Measured |
 | C2 | Is there a tested approach? | Yes. HarfBuzz 14.4.0 inside the game's own FreeType natives shapes Khmer correctly in a standalone probe. | [reference code](../reference-code/README.md), [evidence](../evidence/README.md) | Measured |
 | C3 | A font with the needed coverage and a clear licence | Battambang (OFL 1.1, no Reserved Font Name) covers the Khmer letters, signs and digits used in text; it lacks the rare divination numerals U+17F0–17F9 and the Khmer Symbols block. Khmer OS Battambang is compared and explained. | [06](06-font-selection-and-licensing.md) | Provided |
 | C4 | Line breaking | ICU dictionary breaking. `khmerdict.dict` ships with Java Edition (ICU4J) and in Bedrock's `full.dat`. | [03](03-java-design-proposal.md), [05](05-khmer-script-primer.md) §5 | Measured |
 | C5 | Cursor, selection, deletion | ICU grapheme clusters as the editing unit: a candidate, checked on the words listed in 05 §4. Full coverage is part of the test plan. | [05](05-khmer-script-primer.md) §4, [08](08-test-plan.md) | Measured (sample) |
-| C6 | Input | Expected: Khmer keyboards on Windows, macOS and Linux send ordinary characters without a composition window. Not yet tested in Minecraft on each platform. | [locale data](../translations/locale-data.md) §8 | Proposed |
+| C6 | Input | On Windows, Khmer typed into chat arrives as ordinary characters in both editions. macOS, Linux and mobile are not yet tested. | [02 §6](02-java-root-cause.md), [04 §4](04-bedrock-assessment.md) | Measured (Windows) |
 | C7 | Test cases and acceptance criteria | A 27-line corpus; rendering, editing, robustness and regression cases | [08](08-test-plan.md), [test corpus](../test/test-corpus.txt) | Provided |
 | C8 | No harm to other languages | In Mazer Client Mod, adding Khmer shaping left English screens pixel-identical (0 changed pixels). Cases G01–G03 define the same check for Mojang's implementation. | [08](08-test-plan.md) §4 | Measured in the mod |
 | C9 | Untrusted text: security and performance | Run length cap, cache limits, glyph-id cache; robustness cases S01–S04 | [03](03-java-design-proposal.md), [08](08-test-plan.md) §3 | Provided |

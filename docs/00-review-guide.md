@@ -93,7 +93,7 @@ Blue steps would be decisions or work for Mojang; green steps can be done by the
 
 ## 4. Conventions in this repository
 
-- Evidence labels: [B] read in the client bytecode, [P] measured by the probe, [A] read in the asset index or library manifest, [F] read in Bedrock's shipped files, [R] reported by others, [Q] question for Mojang.
+- Evidence labels: [B] read in the client bytecode, [P] measured by the probe, [A] read in the asset index or library manifest, [F] read in Bedrock's shipped files, [R] reported by others, [T] seen in an in-game test, [Q] question for Mojang.
 - "Tested" means a program was run and its output inspected. Anything only inferred is stated as expected or open.
 - Builds: Java Edition 26.2 and Bedrock Edition 1.26.65 for Windows, as installed on 8 December 2026.
 - Every claim, its evidence and its limits are listed in [10 Claims and evidence](10-claims-and-evidence.md).

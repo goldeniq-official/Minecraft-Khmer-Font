@@ -1,4 +1,4 @@
-# Bedrock Edition: assessment (provisional)
+# Bedrock Edition: assessment
 
 | | |
 |---|---|
@@ -26,7 +26,7 @@ Apart from Indonesian, no South or Southeast Asian language is present (no Thai,
 
 *Excerpt of a Mojang asset, shown for analysis: three of the page's sixteen rows.*
 
-In `glyph_17.png`, consonants, independent vowels and digits are 16-pixel bitmaps, and every dependent vowel and sign is drawn on a dotted circle (◌). A bitmap page is addressed one code point per cell. If Bedrock draws Khmer from this page, as it does for other bitmap pages, the result is a row of separate cells with a dotted circle at every vowel. This was not checked in game.
+In `glyph_17.png`, consonants, independent vowels and digits are 16-pixel bitmaps, and every dependent vowel and sign is drawn on a dotted circle (◌). A bitmap page is addressed one code point per cell. In game, the older screens draw Khmer from this page: a row of separate cells, with a dotted circle at every dependent vowel and a dotted box at every subscript (§4, in-game test).
 
 ## 3. Text engines in the client [F]
 
@@ -38,15 +38,15 @@ Bedrock draws its interface with two systems.
 ```mermaid
 flowchart LR
     T["Khmer text"]:::base --> L["Legacy JSON UI<br/>bitmap / MSDF pages<br/>(glyph_17: one cell per code point)"]:::bad
-    T --> O["Ore UI: Gameface + Renoir<br/>contains HarfBuzz symbols"]:::unknown
-    O -.->|"complex shaping? [BQ1]"| R["Correct Khmer<br/>if shaping runs and a Khmer font is available"]:::good
+    T --> O["Ore UI: Gameface + Renoir<br/>HarfBuzz inside"]:::good
+    O --> R["Correct Khmer<br/>(seen in game, Windows)"]:::good
     classDef base fill:#e8edf3,color:#111,stroke-width:0px
     classDef bad fill:#f9dcdc,color:#111,stroke-width:0px
     classDef unknown fill:#fff1c7,color:#111,stroke-width:0px
     classDef good fill:#d9f0df,color:#111,stroke-width:0px
 ```
 
-If Gameface shapes complex scripts, Ore UI screens could display Khmer correctly once a Khmer font is available to them. The legacy JSON UI and in-world text (signs, books, name tags, chat) would still need the work described for Java Edition in [03](03-java-design-proposal.md): run shaping, glyphs addressed by glyph id, and cluster-aware wrapping and cursor movement.
+The in-game test (§4) shows that Gameface shapes Khmer on Windows. The legacy JSON UI and in-world text (signs, books, name tags, chat) would still need the work described for Java Edition in [03](03-java-design-proposal.md): run shaping, glyphs addressed by glyph id, and cluster-aware wrapping and cursor movement.
 
 ## 4. What a resource pack can do today [F][R]
 
@@ -56,7 +56,20 @@ If Gameface shapes complex scripts, Ore UI screens could display Khmer correctly
 | Replace `glyph_17.png` | Can remove the dotted circles and adjust shapes | Still one cell per code point: no reordering, no subscripts |
 | Map common syllables to Private Use Area code points drawn as pictures | Partial | The text is no longer real Khmer, so search, chat and copy and paste break; not a solution |
 
-The Khmer `.lang` files in [translations/bedrock](../translations/README.md) follow the first approach; they have not been loaded in game.
+The Khmer `.lang` files in [translations/bedrock](../translations/README.md) follow the first approach.
+
+### In-game test, 8 December 2026 [T]
+
+The test pack in [translations/bedrock/resource-pack/](../translations/bedrock/resource-pack/) was applied as a global resource pack in Bedrock Edition 1.26.65 for Windows, with the language set to `km_KH`. Results:
+
+| Where | What was seen |
+|---|---|
+| Language | The game loaded the Khmer strings from the pack. With the content log turned on, loading a world reported no pack errors. |
+| Ore UI screens (Play, Create New World, Marketplace) | Khmer drawn correctly: vowels before the consonant, subscripts formed, long lines wrapped ([image](../evidence/bedrock-1.26.65-km_KH-ore-ui.png)) |
+| Older screens (title buttons, pause menu), chat and in-game messages | Khmer drawn from `glyph_17.png`: one cell per code point, dotted circles and dotted boxes ([image](../evidence/bedrock-1.26.65-km_KH-legacy-ui-x2.png)) |
+| Typing in chat | Khmer characters from the Windows keyboard arrive and are drawn as above |
+
+So Bedrock needs shaping only in its older text path, and a Khmer font there. Android, iOS and consoles were not tested.
 
 ## 5. Requirements for Bedrock Edition (proposal)
 
@@ -66,14 +79,14 @@ The Khmer `.lang` files in [translations/bedrock](../translations/README.md) fol
 | R-B2 | Run shaping with HarfBuzz in the legacy text renderer, with itemization by script and font ([03 §3](03-java-design-proposal.md)) |
 | R-B3 | Line breaking with ICU (`km` locale). `data/icu/full.dat` contains `khmerdict.dict` (with `thaidict`, `laodict`, `burmesedict`, `cjdict`); the smaller `partial.dat` contains only `cjdict` and `thaidict`. Which file each platform loads is open [Q3]. |
 | R-B4 | Cursor and deletion by cluster in every text field. The operating system's keyboard supplies Khmer characters; the client must display and edit them correctly. |
-| R-B5 | Ore UI: confirm complex shaping in Gameface [BQ1] and add the Khmer font to its font stack |
+| R-B5 | Ore UI: shaping already works on Windows (§4). Confirm on the other platforms [BQ1] and use the same Khmer font as the legacy path |
 | R-B6 | `km_KH` in `languages.json`, with professional translation and Khmer community terminology review ([07](07-localization-plan.md)) |
 
 ## 6. Questions for Mojang
 
 | ID | Question |
 |---|---|
-| BQ1 | Does Gameface/Renoir in Bedrock run full HarfBuzz shaping for all scripts, or only GPOS kerning? |
+| BQ1 | Gameface shapes Khmer on Windows (§4). Does it do so on every platform, and which font does it use for Khmer? |
 | BQ2 | Do the legacy text renderer and Ore UI share a glyph cache or atlas, and is it keyed by code point? |
 | BQ3 | `full.dat` includes the Khmer break dictionary and `partial.dat` does not. Which file do the text engines load on each platform, and is `full.dat` available on mobile and consoles? |
 | BQ4 | Do console certification rules or memory budgets limit adding a TrueType font of about 116 KB per weight? |
