@@ -43,11 +43,11 @@ Language identity: code `km_kh` (Java) and `km_KH` (Bedrock), name ខ្មែ�
 
 1. Source. The English text was read from the shipped files of Java Edition 26.2 and Bedrock Edition 1.26.65. Identical English texts were translated once and reused for every key that has them, so that the same text reads the same everywhere.
 2. Terms first. A base glossary of about 230 terms (colours, materials, block shapes, tools, animals, interface words) was fixed first; with the terms aligned later, the published glossary has 305. Then every block, item, mob, biome, effect and enchantment name (2,775 names) was translated by composition from the glossary, for example ក្ដារឈើអុក for Oak Planks. Sentences were translated last, using those names.
-3. Draft. Sentences were drafted with a general-purpose AI language model, batch by batch, under the glossary and the style guide.
+3. Draft. Sentences were drafted by Chhit Sungchhay with machine assistance, batch by batch, under the glossary and the style guide.
 4. Checks. Each batch was checked mechanically: placeholders, formatting codes, line breaks, icons, typed zero-width spaces, broken subscripts, marks without a base. A batch was accepted only with no errors.
 5. Consistency. Terms coined in different batches were compared and aligned.
 
-The draft is a starting point for native review and does not replace it.
+The draft is a starting point for native review and does not replace it. Chhit Sungchhay reviews every string first and corrects it where needed; other native reviewers then check it.
 
 ## 4. Review status per string
 
