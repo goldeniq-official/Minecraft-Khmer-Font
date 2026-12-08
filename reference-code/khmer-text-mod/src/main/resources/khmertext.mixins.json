@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.goldeniq.khmertext.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "FontMixin",
+    "FontSetMixin",
+    "MinecraftMixin",
+    "StringSplitterMixin",
+    "StringSplitterTrimMixin",
+    "UtilCursorMixin",
+    "WindowMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

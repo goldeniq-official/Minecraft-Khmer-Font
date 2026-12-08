@@ -53,7 +53,7 @@ Shape each run of text with HarfBuzz before it is measured, drawn, wrapped or ed
 
 - Java Edition: enable Khmer on the Minecraft Crowdin project. A machine-assisted draft of every string is available for evaluation, for example as suggestions; Khmer volunteers would review and proofread it ([07](07-localization-plan.md)).
 - Bedrock Edition: consider Khmer for professional localization. The draft, glossary and style guide are available to the vendor as reference, with community terminology review.
-- Font: Battambang by Danh Hong (SIL Open Font License 1.1, public design sources). Its design comes from the same designer as Khmer OS Battambang, a Khmer text face widely used in Cambodia ([06](06-font-selection-and-licensing.md)).
+- Font: Battambang by Danh Hong (SIL Open Font License 1.1, public design sources). Its design comes from the same designer as Khmer OS Battambang, a Khmer text face widely used in Cambodia. Tested in the game, Battambang needs a taller line than Minecraft's 9 units; while the line stays at 9 units, Kantumruy Pro (also SIL OFL 1.1) fits and is recommended ([06 §7](06-font-selection-and-licensing.md)).
 
 ## 4. Contents of this repository
 
@@ -71,6 +71,7 @@ Shape each run of text with HarfBuzz before it is measured, drawn, wrapped or ed
 | Open questions and risks (moderation, narrator, Education, platforms) | [11](11-open-questions-and-risks.md) |
 | Khmer translations of Java and Bedrock strings, with status per string | [translations/](../translations/README.md) |
 | Runnable probe programs and test resource packs | [reference-code/](../reference-code/README.md) |
+| A demonstration mod for Java Edition 26.2 that anyone can install and test, with its source | [reference-code/khmer-text-mod/](../reference-code/khmer-text-mod/README.md) |
 | Working implementation in a released mod (Mazer Client Mod) | [reference-code/mazer-client-mod-poc.md](../reference-code/mazer-client-mod-poc.md) |
 
 ## 5. Translation status in brief

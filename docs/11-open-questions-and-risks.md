@@ -18,12 +18,13 @@ This page lists what the report does not settle, and the risks a team adding Khm
 | Risk | Effect | Mitigation proposed | Status |
 |---|---|---|---|
 | Text shaping changes layout code used by every language | Regressions in other languages | Pixel comparison of every shipped language before and after ([08](08-test-plan.md)); in the Mazer Client Mod proof of concept English screens were pixel-identical | Method tested in the mod, not in the game |
-| Wider and taller Khmer text | Clipped buttons and tooltips | Short labels in the translation; font size tested in the snapshot ([08](08-test-plan.md)) | Open |
+| Wider and taller Khmer text | Clipped buttons and tooltips; lines running into each other | Short labels in the translation; a font that fits the 9-unit line (Kantumruy Pro, measured in the game, [06 §7](06-font-selection-and-licensing.md)); font size tested in the snapshot ([08](08-test-plan.md)) | Tested with the demonstration mod |
+| GUI scale 1 | Khmer shaped but too small to read well (8-pixel em) | A taller line for complex scripts, or suggesting GUI scale 2 or more when Khmer is chosen ([03 §10](03-java-design-proposal.md)) | Open |
 | Line breaking without spaces | Long lines overflow | ICU word breaks, already bundled with Java Edition ([02 §2.4](02-java-root-cause.md)) | Tested outside the game |
-| Text input and cursor | Cursor inside a syllable; deleting half a syllable | Move the cursor by grapheme cluster ([03](03-java-design-proposal.md)) | Proposed |
+| Text input and cursor | Cursor inside a syllable; deleting half a syllable | Move the cursor by grapheme cluster ([03](03-java-design-proposal.md)) | Tested with the demonstration mod (signs, chat) |
 | Chat moderation | Khmer chat is not covered by the profanity filter | A Khmer word list built by native moderators, not machine-translated (section 3) | Open |
 | Narrator | Khmer menus may be read in the wrong voice or not at all | Check platform text-to-speech support for Khmer per platform | Open |
-| Font licence | Licence terms unsuitable for the game | Battambang is under the SIL OFL 1.1 with no Reserved Font Name ([06](06-font-selection-and-licensing.md)) | Settled for the recommended font |
+| Font licence | Licence terms unsuitable for the game | Battambang and Kantumruy Pro are both under the SIL OFL 1.1 with no Reserved Font Name ([06](06-font-selection-and-licensing.md)) | Settled for both fonts |
 | Translation quality | Wrong or inconsistent terms | Native review per string; agreed glossary; style guide ([07](07-localization-plan.md)) | Not started |
 | Terminology disputes | Players prefer English or Latin names for game words | Glossary keeps invented names in Latin letters and asks players during review | Open |
 

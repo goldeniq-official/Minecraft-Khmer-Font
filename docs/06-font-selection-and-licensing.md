@@ -4,6 +4,8 @@ Recommendation: Battambang by Danh Hong (version 8.001), under the SIL Open Font
 
 Battambang belongs to the same design family as *Khmer OS Battambang*, a body-text face widely used in Cambodia. It is by the same designer, its sources are public, it comes in five weights, and it has no Reserved Font Name.
 
+One condition, found in the game (§7): Battambang needs more height than Minecraft's 9-unit line gives. If the line stays at 9 units ([03 §10](03-java-design-proposal.md), option B), Kantumruy Pro, also under the SIL Open Font License 1.1, fitted on every Java Edition 26.2 screen tested and is the better choice. Battambang stays the recommendation for a taller line (option C) and as the base of a pixel face (option D).
+
 > This document records facts read from the font files and their licence texts on 8 December 2026. It is not legal advice; Mojang's and Microsoft's legal review decides.
 
 ## 1. Candidates
@@ -68,9 +70,28 @@ The author can coordinate Cambodian type designers and native reviewers for this
 
 ## 6. The font in Mazer Client Mod
 
-Mazer Client Mod (the proof of concept) ships Kantumruy Pro (OFL 1.1) with its licence in `mazerclient/font-licenses/OFL-KantumruyPro.txt`. Nothing in this report depends on that choice; Battambang is the recommendation for Minecraft.
+Mazer Client Mod (the proof of concept) ships Kantumruy Pro (OFL 1.1) with its licence in `mazerclient/font-licenses/OFL-KantumruyPro.txt`. The demonstration mod in this repository ([khmer-text-mod](../reference-code/khmer-text-mod/README.md)) uses the same font, for the reason measured in §7.
+
+## 7. Fit in Minecraft's 9-unit line
+
+Minecraft lays text out on lines 9 units apart, with the baseline 7 units down. Khmer stacks vowels above and subscripts below the base letter, so what matters is how far the ink reaches above and below the baseline. Measured by [LineFit](../reference-code/java-probe/LineFit.java) with Java's text layout, which shapes Khmer: each of the 7,428 distinct Khmer words (runs without spaces) in the Java translation is laid out on its own, and the table gives the 95th percentile over words, in ems. The base consonant height is the ink height of ក alone. Fonts: the files in `reference-code/java-probe/fonts/`.
+
+| Font | Ink above baseline | Ink below baseline | Base consonant height |
+|---|---|---|---|
+| Battambang 8.001 | 1.048 | 0.511 | 0.639 |
+| Kantumruy Pro | 0.910 | 0.468 | 0.594 |
+
+Kantumruy Pro is about 12 % shorter from top to bottom for a base letter of nearly the same size. In the game, with the demonstration mod:
+
+- Battambang at 9 units to the em: in the world list, subscripts and the line below run into each other.
+- Kantumruy Pro at 8 units to the em: the lines stay apart on every screen tested, and base letters are about 5 units tall, which reads clearly at GUI scale 2 and above.
+
+![The world list drawn with Battambang at 9 units to the em and with Kantumruy Pro at 8](../evidence/java-26.2-line-fit-battambang-vs-kantumruy-x3.png)
+
+Coverage: Kantumruy Pro lacks U+17A3 and U+17A4, two independent vowels that Unicode deprecates, and the Lek Attak numerals U+17F0–17F9, which Battambang also lacks. Unifont, already in the font stack, still provides fallback glyphs for them. Its licence obligations are the same as Battambang's (§4), with the copyright line "Copyright 2022 The Kantumruy Project Authors".
 
 ## Sources
+- Kantumruy Pro: https://github.com/google/fonts/tree/main/ofl/kantumruypro
 - Battambang repository and licence: https://github.com/danhhong/Battambang (`OFL.txt`, `Release/ttf/*`, `Source/Battambang.glyphs`)
 - Google Fonts metadata: https://github.com/google/fonts/blob/main/ofl/battambang/METADATA.pb
 - Khmer OS fonts: https://github.com/KhmerSoftwareInitiative/khmer-unicode-fonts (README, LICENSE, `fonts/v5.0/KhmerOS_battambang.ttf`; the repository's v5.0 folder holds font version 1.10)

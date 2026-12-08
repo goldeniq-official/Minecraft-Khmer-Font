@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Build examined | Minecraft: Bedrock Edition for Windows (GDK), package 1.26.6501.0 (1.26.65), installed under `C:\XboxGames\Minecraft for Windows\Content` |
-| Method | Reading the shipped data files and the symbol names in the shipped binaries. Bedrock's source code is not public, so this document separates [F] facts read from shipped files from [Q] questions only Mojang can answer. Android, iOS and consoles were not examined, and nothing here was tested in game. |
+| Method | Reading the shipped data files and the symbol names in the shipped binaries. Bedrock's source code is not public, so this document separates [F] facts read from shipped files from [Q] questions only Mojang can answer. Android, iOS and consoles were not examined. Section 4 records an in-game test on Windows [T]. |
 
 ## 1. Languages [F]
 
@@ -71,11 +71,13 @@ The test pack in [translations/bedrock/resource-pack/](../translations/bedrock/r
 
 So Bedrock needs shaping only in its older text path, and a Khmer font there. Android, iOS and consoles were not tested.
 
+**What a pack cannot fix.** The pack mechanisms examined here (language files, tested in the game; the `glyph_17.png` page and the smooth font, which has no Khmer page, read from the shipped files) all map one code point to one picture. None of them offers a step where letters could be reordered or stacked, so none of them can make the older screens and chat read correctly. The third approach in the table above would only hide the problem: text stored as private code points is no longer Khmer, so copied text, search, typed input and screen readers would not work with it, and the Ore UI screens that already work would break. The fix has to be in the engine: R-B2 below, for example by sending legacy text through the shaping that Gameface already performs for Ore UI. This conclusion covers supported pack mechanisms; it does not rule out changes only Mojang can make.
+
 ## 5. Requirements for Bedrock Edition (proposal)
 
 | ID | Requirement |
 |---|---|
-| R-B1 | A Khmer TrueType font available to every text engine (Battambang, OFL; about 116 KB for the regular weight), registered in `font_metadata.json` as a fallback for U+1780–17FF and U+19E0–19FF before `UnicodeFont` ([06](06-font-selection-and-licensing.md)) |
+| R-B1 | A Khmer TrueType font available to every text engine (Battambang, OFL; about 116 KB for the regular weight; or Kantumruy Pro, OFL, where lines are as tight as Java's, see [06 §7](06-font-selection-and-licensing.md)), registered in `font_metadata.json` as a fallback for U+1780–17FF and U+19E0–19FF before `UnicodeFont` ([06](06-font-selection-and-licensing.md)) |
 | R-B2 | Run shaping with HarfBuzz in the legacy text renderer, with itemization by script and font ([03 §3](03-java-design-proposal.md)) |
 | R-B3 | Line breaking with ICU (`km` locale). `data/icu/full.dat` contains `khmerdict.dict` (with `thaidict`, `laodict`, `burmesedict`, `cjdict`); the smaller `partial.dat` contains only `cjdict` and `thaidict`. Which file each platform loads is open [Q3]. |
 | R-B4 | Cursor and deletion by cluster in every text field. The operating system's keyboard supplies Khmer characters; the client must display and edit them correctly. |

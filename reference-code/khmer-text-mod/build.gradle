@@ -1,0 +1,33 @@
+// Khmer Text: a demonstration that shaped Khmer works in Minecraft: Java Edition 26.2's own text renderer.
+// Needs only Fabric Loader (no Fabric API). Build: ./gradlew build  ->  build/libs/khmer-text-1.0.0-mc26.2.jar
+plugins {
+    id 'net.fabricmc.fabric-loom'   // 26.x is unobfuscated: Mojang's names, no mappings layer
+    id 'java'
+}
+
+version = project.mod_version
+base { archivesName = 'khmer-text' }
+
+repositories { mavenCentral() }
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
+tasks.withType(JavaCompile).configureEach { it.options.release = 25; it.options.encoding = 'UTF-8' }
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand 'version': project.version }
+}
+
+jar {
+    archiveFileName = "khmer-text-${project.version}-mc${project.minecraft_version}.jar"
+}
+
+test { useJUnitPlatform() }

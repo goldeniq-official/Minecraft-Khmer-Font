@@ -5,7 +5,7 @@ An independent study, with a tested approach and draft translations, for adding 
 | | |
 |---|---|
 | Author | Chhit Sungchhay (GoldenIQ), Cambodia · Minecraft name Golden_IQ |
-| Version | 1.0, 8 December 2026 ([changelog](CHANGELOG.md)) |
+| Version | 1.1, 8 December 2026 ([changelog](CHANGELOG.md)) |
 | Builds examined | Java Edition 26.2 · Bedrock Edition 1.26.65 for Windows |
 | Licence | All rights reserved, with permission for Mojang and Microsoft ([LICENSE.md](LICENSE.md)) |
 
@@ -19,7 +19,8 @@ This repository shows the cause in the game's code and tests an approach. It als
 
 - The text shaping library HarfBuzz is already inside the FreeType library that Java Edition 26.2 ships. Through it, Khmer shapes correctly (green rows above).
 - A design for discussion covers shaping, line breaking without spaces, and cursor movement by syllable. Other scripts that need shaping, such as Hindi, Kannada, Tamil and Thai, may also benefit; each needs its own testing.
-- A font is recommended: Battambang, under the SIL Open Font License 1.1.
+- A font is recommended: Battambang, under the SIL Open Font License 1.1, for a taller line; Kantumruy Pro, under the same licence, while Minecraft's line stays at 9 units, as measured in the game.
+- A small demonstration mod makes Java Edition 26.2 draw Khmer correctly today, so reviewers can install it and test ([reference-code/khmer-text-mod](reference-code/khmer-text-mod/README.md)).
 - Draft Khmer translations cover every string of Java Edition 26.2 and Bedrock Edition 1.26.65, with a glossary, a style guide and a review status for each string. They are machine-assisted and have not yet had native review.
 
 Start with the [executive summary](docs/01-executive-summary.md) (5 minutes), or use the [review guide](docs/00-review-guide.md) to find the path for your role.
@@ -78,11 +79,13 @@ Verified by running code:
 - ICU 78.3 finds 17 line breaks in a test sentence where the game's rule finds 1.
 - The translation files pass the mechanical checks against the English files.
 - The main evidence image was regenerated from the probe on 8 December 2026 and was byte-identical.
-- Both language packs load in the real games on Windows (8 December 2026). Java Edition 26.2 shows every tested screen in Khmer, but drawn wrongly: subscripts look like vowels, so `ម្នាក់` reads as `មុនាក់`. Bedrock Edition 1.26.65 draws Khmer correctly in its newer Ore UI screens; its older screens and chat cannot be read ([evidence](evidence/README.md)).
+- Both language packs load in the real games on Windows (8 December 2026). Java Edition 26.2 shows every tested screen in Khmer, but drawn wrongly: subscripts look like vowels, so `ម្នាក់` reads as `មុនាក់`. Bedrock Edition 1.26.65 draws Khmer correctly in its newer Ore UI screens; its older screens and chat cannot be read, and the supported resource pack mechanisms cannot fix that: it needs an engine change ([evidence](evidence/README.md), [04 §4](docs/04-bedrock-assessment.md)).
+- With the demonstration mod, Java Edition 26.2 draws Khmer correctly in menus, chat (including bold and italic), signs, books, tooltips, the boss bar and the scoreboard, and the cursor and Backspace work by syllable. Tested at GUI scales 1 to 3; at GUI scale 1 the text is correct but too small to read well ([mod README](reference-code/khmer-text-mod/README.md)).
+- After the in-game test, 300 translated strings were revised (42 Java, 258 Bedrock), mostly the spelling ឲ្យ → ឱ្យ and clearer wording; the checks still pass with 0 errors.
 
 Not verified:
 
-- The Java design has not been built inside Minecraft. A working implementation exists in the author's Mazer Client Mod.
+- The Java design (per-run shaping) has not been built inside Minecraft. The demonstration mod and the author's Mazer Client Mod use a different, mod-only method (one glyph per syllable).
 - Bedrock was examined and tested on Windows only. Android, iOS and consoles were not tested.
 - The translations are a machine-assisted draft. Native review is tracked per string and has not started.
 

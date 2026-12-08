@@ -50,7 +50,7 @@ The third command lists keys added, changed or removed between two versions, so 
 
 ## Trying the Java pack
 
-Copy `java/resource-pack/` into `.minecraft/resourcepacks/`, enable it, and choose ខ្មែរ (កម្ពុជា) in Options › Language. Tested on Java Edition 26.2 on 8 December 2026: the language and its strings load, and the text is drawn unshaped, as explained in [docs/02](../docs/02-java-root-cause.md). That is the problem this repository describes, not a fault in the translation.
+Copy `java/resource-pack/` into `.minecraft/resourcepacks/`, enable it, and choose ខ្មែរ (កម្ពុជា) in Options › Language. Tested on Java Edition 26.2 on 8 December 2026: the language and its strings load, and the text is drawn unshaped, as explained in [docs/02](../docs/02-java-root-cause.md). That is the problem this repository describes, not a fault in the translation. With the [demonstration mod](../reference-code/khmer-text-mod/README.md) installed, the same strings are drawn correctly.
 
 ## Trying the Bedrock pack
 

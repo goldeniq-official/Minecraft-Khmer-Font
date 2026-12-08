@@ -124,7 +124,9 @@ flowchart LR
 The strings in the file are correct; the fault is in drawing.
 4. Type `ស្ត្រី` or `ក្រុមហ៊ុន` in chat or on a sign, move the cursor with the arrow keys and press Backspace (2.5).
 
-Steps 2 to 4 were run on Java Edition 26.2 without mods on Windows 11 on 8 December 2026. Khmer typed in chat arrives as ordinary characters and is drawn unshaped.
+5. To see the same screens drawn correctly, remove `khmer-ttf-repro-pack`, install Fabric Loader and put the [demonstration mod](../reference-code/khmer-text-mod/README.md) in `mods`. Result: menus, chat, signs and books are shaped, the cursor and Backspace step over whole syllables, and lines no longer cut a syllable ([image](../evidence/java-26.2-khmer-text-mod-in-game.png)). The mod changes only how text is drawn, measured and edited, which confirms that the five causes above are the whole problem.
+
+Steps 2 to 4 were run on Java Edition 26.2 without mods, and step 5 with Fabric Loader 0.19.5, on Windows 11 on 8 December 2026. Khmer typed in chat arrives as ordinary characters and is drawn unshaped until step 5.
 
 ---
 

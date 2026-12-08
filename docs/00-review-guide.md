@@ -81,7 +81,7 @@ flowchart LR
     S2 --> S3["3. Community translation<br/>and proofreading"]:::community
     S1 --> S4["4. Text shaping<br/>behind a hidden option"]:::mojang
     S4 --> S5["5. Snapshot: Khmer and other<br/>complex scripts shaped"]:::mojang
-    S3 --> S6["6. km_kh in a release<br/>with Battambang"]:::mojang
+    S3 --> S6["6. km_kh in a release<br/>with a Khmer font"]:::mojang
     S5 --> S6
     S5 --> S7["7. Native-speaker testing"]:::community
     S7 --> S6

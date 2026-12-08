@@ -1,0 +1,11 @@
+pluginManagement {
+    repositories {
+        maven { url = 'https://maven.fabricmc.net/' }
+        gradlePluginPortal()
+        mavenCentral()
+    }
+    plugins { id 'net.fabricmc.fabric-loom' version '1.17.21' }
+}
+plugins { id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0' }   // fetches JDK 25 if missing
+
+rootProject.name = 'khmer-text'

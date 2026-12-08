@@ -85,7 +85,7 @@ States:
 |---|---|---|---|
 | G1 | Neutral, respectful register | No gendered particles (បាទ, ចាស) in the interface; អ្នក for "you" | Provided |
 | G2 | Sensitive terms | The country name follows the official forms (ព្រះរាជាណាចក្រកម្ពុជា, កម្ពុជា). Words with religious weight are checked by the linguist reviewers before a term is confirmed. | Proposed |
-| G3 | Proposed text face | Battambang, by Danh Hong, the designer of the Khmer OS fonts widely used in Cambodian documents. Its suitability is for native reviewers to confirm. | Proposed |
+| G3 | Proposed text face | Battambang, by Danh Hong, the designer of the Khmer OS fonts widely used in Cambodian documents, for a taller line; Kantumruy Pro while the line stays at 9 units, as measured in the game ([06 §7](06-font-selection-and-licensing.md)). Their suitability is for native reviewers to confirm. | Proposed |
 
 ## Author's declaration
 

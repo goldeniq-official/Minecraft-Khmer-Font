@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "khmertext",
+  "version": "${version}",
+  "name": "Khmer Text",
+  "description": "Draws Khmer shaped in Minecraft's own text renderer: menus, chat, signs, books, name tags and tooltips. A working demonstration for the Khmer language proposal.",
+  "authors": ["Chhit Sungchhay (GoldenIQ)"],
+  "license": "LicenseRef-All-Rights-Reserved (see LICENSE.md); Kantumruy Pro font: OFL-1.1",
+  "environment": "client",
+  "mixins": ["khmertext.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.2",
+    "java": ">=25"
+  }
+}

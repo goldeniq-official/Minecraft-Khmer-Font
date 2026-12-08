@@ -98,11 +98,16 @@ The Minecraft look is a pixel font (`default` bitmap, Unifont). Khmer cannot be 
 | Option | Result |
 |---|---|
 | A. Shrink Khmer to fit 9 units | Base consonants about 3–4 px tall: unreadable at GUI scale 2. |
-| B. Allow ink outside the line box (TrueType at about 9–11 units/em, as `uniform`/Unifont already overflow slightly) | Readable. Adjacent lines may touch in dense chat, which the existing *Chat Line Spacing* accessibility option mitigates. Used today by Mazer Client Mod (9 units/em, baseline 7). |
+| B. Allow ink outside the line box (TrueType at about 8–9 units/em, as `uniform`/Unifont already overflow slightly) | Readable. Measured in the game with the demonstration mod ([06 §7](06-font-selection-and-licensing.md)): Kantumruy Pro at 8 units/em keeps lines apart on every screen tested; Battambang at 9 units/em makes lines run into each other. In dense chat the existing *Chat Line Spacing* accessibility option adds room. |
 | C. Language-dependent line height (`lineHeight` 9 → 12 while a complex-script language is selected) | Cleanest look, but `lineHeight` is a public constant used across all screens. Larger change. |
 | D. A commissioned pixel Khmer font (OpenType with pixel-grid outlines, GSUB/GPOS) on a 12–16 px grid | Most "Minecraft". Needs a type designer. Battambang's OFL licence allows a pixel derivative under the OFL ([06](06-font-selection-and-licensing.md)). |
 
-Recommendation: ship B with Battambang first (it works with the existing TTF pipeline plus shaping), and consider D as a follow-up art task. `options.forceUnicodeFont` should keep its meaning (Unifont), with the shaped TrueType Khmer provider placed before Unifont for Khmer code points.
+Recommendation: ship B first, with Kantumruy Pro at 8 units to the em (it works with the existing TTF pipeline plus shaping, and fitted the 9-unit line on every screen tested); use Battambang if the line is made taller (C), and consider D as a follow-up art task. `options.forceUnicodeFont` should keep its meaning (Unifont), with the shaped TrueType Khmer provider placed before Unifont for Khmer code points.
+
+Two findings from running the demonstration mod ([khmer-text-mod](../reference-code/khmer-text-mod/README.md)) apply to any TrueType Khmer provider:
+
+- **Rasterize at the physical pixel size.** The font atlas is sampled nearest-neighbour (`FilterMode.NEAREST` in 26.2's `FontTexture`). A Khmer glyph rasterized at a fixed oversample and shrunk on screen loses strokes: the mod's first build drew 4 pixels per unit; at GUI scale 1 parts of letters dropped out, and at GUI scale 3 stroke widths became uneven. Rasterize at em × GUI scale and rasterize again when the GUI scale changes, as vanilla already does for the whole font stack when *Force Unicode Font* is switched.
+- **GUI scale 1 is too small for Khmer.** One unit is one pixel, so the em is 8 pixels and base letters are about 5 pixels tall: shaped correctly but hard to read with any renderer ([evidence](../evidence/java-26.2-khmer-text-mod-gui-scale-1-x4.png)). Option C, or a note suggesting GUI scale 2 or more when Khmer is chosen, would address it.
 
 ## 11. Rollout
 
@@ -111,7 +116,7 @@ Recommendation: ship B with Battambang first (it works with the existing TTF pip
 | 0 | Land `lwjgl-harfbuzz` and a `TextShaper` behind a hidden option. Shape only Khmer. | Golden-image tests: all simple-script screens pixel-identical (Mazer Client Mod used exactly this check: 0 differing pixels in English menus). |
 | 1 | Snapshot: shaping on for Khmer, Devanagari, Kannada, Tamil, Thai, Lao. Itemization, glyph-id cache, ICU line breaking. | Test corpus ([08](08-test-plan.md)), frame-time budget (§12), fuzzed server text. |
 | 2 | Cursor and selection by cluster, edit boxes, books, signs. | Native-speaker testers (the author can organise them). |
-| 3 | `km_kh` language enabled (Crowdin), Battambang added to the default font stack. | Crowdin approval threshold. |
+| 3 | `km_kh` language enabled (Crowdin), the Khmer font chosen in §10 added to the default font stack. | Crowdin approval threshold. |
 
 ## 12. Performance budget (suggested acceptance)
 

@@ -34,7 +34,7 @@ The plain-text corpus (UTF-8, one case per line, `#` = comment) is [test-corpus.
 | L05 | Book | write a full page of Khmer prose | page breaks between words; page counter correct |
 | L06 | Name tag / scoreboard | name an entity ព្រះរាជាណាចក្រ | centred correctly (width = shaped width) |
 | L07 | Tooltip / item name | rename an item via anvil to R07 | tooltip box fits the text |
-| L08 | GUI scale 1, 2, 3, 4 | all of the above | no clipping of subscripts or above-vowels; lines do not overlap at default Chat Line Spacing (or the overlap is accepted and documented) |
+| L08 | GUI scale 1, 2, 3, 4 | all of the above | no clipping of subscripts or above-vowels; lines do not overlap at default Chat Line Spacing (or the overlap is accepted and documented); glyphs sharp after changing the GUI scale without a restart. At GUI scale 1 Khmer is expected to be shaped but small ([03 §10](03-java-design-proposal.md)) |
 | L09 | Force Unicode Font ON | menus in km_kh | Khmer still shaped (Khmer provider before Unifont) |
 
 ## 3. Robustness cases (server-sent text)
@@ -56,11 +56,25 @@ The plain-text corpus (UTF-8, one case per line, `#` = comment) is [test-corpus.
 
 ## 5. Acceptance criteria
 
-1. All R and L cases match the "correct result" column with Battambang, at GUI scales 1–4.
+1. All R and L cases match the "correct result" column with the chosen Khmer font ([03 §10](03-java-design-proposal.md)), at GUI scales 2–4, and are shaped at GUI scale 1.
 2. All S cases: no crash, no disconnect, no unbounded memory, worst frame within the agreed budget.
 3. All G cases pass.
 4. A native Khmer reviewer signs off on R01–R10 screenshots.
 5. The same corpus, with Hindi, Kannada, Tamil, Thai and Lao samples added by their own reviewers, passes for those languages.
+
+## 6. Results with the demonstration mod
+
+The demonstration mod ([khmer-text-mod](../reference-code/khmer-text-mod/README.md)) was run against these cases on Java Edition 26.2, Windows 11, 8 December 2026. It is not Mojang's implementation, so this is evidence that the cases can pass, not a sign-off.
+
+| Cases | Result |
+|---|---|
+| R01–R10 in chat, signs and books | Shaped correctly at GUI scales 2 and 3 |
+| L02, L03 (sign: arrow and Backspace) | Pass: the cursor stops between syllables; Backspace removes one syllable |
+| L05 (book) | Pass: lines break between words |
+| L01 (wrapping without spaces) | Not met: the mod wraps at spaces and, in long lines without spaces, between syllables, not at ICU word boundaries |
+| L08 | Pass at GUI scales 2 and 3, including a live change of scale; at GUI scale 1 shaped but small |
+| L09 | Pass (the Khmer glyphs are answered before any font provider) |
+| G01 | Not measured for this mod; Mazer Client Mod measured 0 differing pixels in English |
 
 ---
 
