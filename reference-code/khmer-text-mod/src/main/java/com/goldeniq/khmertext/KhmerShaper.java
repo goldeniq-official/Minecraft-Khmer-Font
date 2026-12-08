@@ -12,7 +12,7 @@ import java.io.InputStream;
 /**
  * Khmer, shaped. Minecraft's text renderer draws one code point after another, so Khmer comes out
  * wrong (a vowel drawn after the consonant it belongs before, COENG + consonant side by side instead
- * of a subscript, no ligatures). This lays a string out with the bundled Kantumruy Pro (SIL OFL 1.1) through
+ * of a subscript, no ligatures). This lays a string out with the bundled Kantumruy Pro Medium (SIL OFL 1.1) through
  * Java's text layout (HarfBuzz since JDK 9, JEP 258; it shapes Khmer) and rasterises it white on transparent, to be
  * uploaded once as a texture and tinted when drawn. Only strings with Khmer in them take this path
  * ({@link #needsShaping}); everything else stays on the normal font. No Minecraft imports.
@@ -20,7 +20,7 @@ import java.io.InputStream;
 public final class KhmerShaper {
     private KhmerShaper() {}
 
-    private static final String REGULAR = "assets/khmertext/font/kantumruypro-regular.ttf",
+    private static final String REGULAR = "assets/khmertext/font/kantumruypro-medium.ttf",
             BOLD = REGULAR;   // Minecraft draws bold by drawing the glyph twice
     private static volatile Font regular, bold;
     private static final FontRenderContext FRC = new FontRenderContext(null, true, true);

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2 (8 December 2026)
+
+- Text size and weight checked for Java ([06 §7](docs/06-font-selection-and-licensing.md)): 8 units to the em stays, since larger sizes make wrapped lines run into each other and smaller ones make Khmer smaller than the Latin beside it. The demonstration mod now uses Kantumruy Pro Medium, which matches the weight of Minecraft's letters, and draws its shadow half a unit away instead of one, which removes a blurred second image behind the text. Checked in the game at GUI scales 2 and 3.
+- [03 §10](docs/03-java-design-proposal.md): recommends Kantumruy Pro Medium and half-unit shadow and bold offsets for smooth Khmer glyphs.
+- Bedrock: no change. Its newer screens (Ore UI) already draw Khmer at a balanced size; its older screens and chat cannot be fixed from a resource pack ([04 §4](docs/04-bedrock-assessment.md)).
+- Evidence: one new image, before and after ([evidence/README.md](evidence/README.md)).
+
 ## 1.1 (8 December 2026)
 
 - A demonstration mod for Java Edition 26.2 ([reference-code/khmer-text-mod](reference-code/khmer-text-mod/README.md)): source, 11 unit tests and a prebuilt jar. Tested in the game: menus, chat, bold and italic, signs, books, tooltips, boss bar, scoreboard, cursor and Backspace by syllable, language switching and GUI scales 1–3.

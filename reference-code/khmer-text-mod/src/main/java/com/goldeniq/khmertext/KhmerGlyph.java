@@ -33,11 +33,13 @@ public final class KhmerGlyph implements UnbakedGlyph, GlyphBitmap {
         this.raster = raster;
         this.oversample = oversample;
         float advance = raster.advance() / oversample;
-        // Bold draws the glyph a second time this far to the right. Vanilla's 1 unit suits its pixel font but
-        // doubles the thin strokes of a smooth one; half a unit thickens them instead.
+        // Bold draws the glyph a second time this far to the right, and the drop shadow is a dark copy this far
+        // down and right. Vanilla's 1 unit suits its pixel font but doubles the thin strokes of a smooth one
+        // (a blurred second image behind the text); half a unit thickens the bold and keeps the shadow tight.
         this.metrics = new GlyphInfo() {
             @Override public float getAdvance() { return advance; }
             @Override public float getBoldOffset() { return 0.5f; }
+            @Override public float getShadowOffset() { return 0.5f; }
         };
     }
 

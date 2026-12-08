@@ -5,7 +5,7 @@ An independent study, with a tested approach and draft translations, for adding 
 | | |
 |---|---|
 | Author | Chhit Sungchhay (GoldenIQ), Cambodia · Minecraft name Golden_IQ |
-| Version | 1.1, 8 December 2026 ([changelog](CHANGELOG.md)) |
+| Version | 1.2, 8 December 2026 ([changelog](CHANGELOG.md)) |
 | Builds examined | Java Edition 26.2 · Bedrock Edition 1.26.65 for Windows |
 | Licence | All rights reserved, with permission for Mojang and Microsoft ([LICENSE.md](LICENSE.md)) |
 
@@ -63,7 +63,7 @@ flowchart LR
 | – | [evidence/](evidence/README.md) | Images, how each was made, SHA-256 |
 | – | [test/test-corpus.txt](test/test-corpus.txt) | Khmer test text |
 | – | [SOURCES.md](SOURCES.md) | Every external source |
-| – | [MANIFEST.sha256](MANIFEST.sha256) | SHA-256 of every file in version 1.0; check with `sha256sum -c MANIFEST.sha256` |
+| – | [MANIFEST.sha256](MANIFEST.sha256) | SHA-256 of every file in this version; check with `sha256sum -c MANIFEST.sha256` |
 
 ## Contact
 

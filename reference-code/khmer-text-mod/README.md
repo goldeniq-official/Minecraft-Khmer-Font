@@ -19,15 +19,15 @@ Minecraft draws one glyph per code point. Khmer reorders and stacks letters only
 
 1. While text is drawn or measured, Khmer is cut into syllables (a base letter with its subscripts, vowels and signs).
 2. Each distinct syllable gets a code point of its own in the Supplementary Private Use Area (from U+F0000), used only inside the drawing and measuring calls.
-3. When Minecraft asks its fonts for that code, the mod answers with a glyph whose picture is the whole syllable, shaped by Java's own text layout (HarfBuzz in the JDK since JDK 9, [JEP 258](https://openjdk.org/jeps/258)) with Kantumruy Pro.
+3. When Minecraft asks its fonts for that code, the mod answers with a glyph whose picture is the whole syllable, shaped by Java's own text layout (HarfBuzz in the JDK since JDK 9, [JEP 258](https://openjdk.org/jeps/258)) with Kantumruy Pro Medium.
 
 Colour, shadow, bold, italic and the glyph atlas keep working because Minecraft treats these glyphs like any other. The text itself is never changed: chat, signs, books and commands keep the real Khmer characters.
 
 | Class | Job |
 |---|---|
 | `KhmerClusters` | Finds syllable boundaries; maps each syllable to its code and back. No Minecraft imports. |
-| `KhmerShaper` | Lays out and rasterizes a syllable with Kantumruy Pro. No Minecraft imports. |
-| `KhmerGlyph` | The syllable as a Minecraft glyph: 8 units to the em, baseline 7 units down, drawn at the screen's real pixel size (the font atlas is sampled nearest-neighbour, so a larger picture shrunk on screen would lose strokes). |
+| `KhmerShaper` | Lays out and rasterizes a syllable with Kantumruy Pro Medium. No Minecraft imports. |
+| `KhmerGlyph` | The syllable as a Minecraft glyph: 8 units to the em, baseline 7 units down, drawn at the screen's real pixel size (the font atlas is sampled nearest-neighbour, so a larger picture shrunk on screen would lose strokes). Shadow and bold are offset by half a unit, not vanilla's one, so thin strokes get a tight shadow instead of a blurred second image ([06 §7](../../docs/06-font-selection-and-licensing.md)). |
 | `FontMixin`, `KhmerVisitor` | Pass Khmer to the renderer one syllable at a time. Strings without Khmer take the original path. |
 | `StringSplitterMixin`, `StringSplitterTrimMixin`, `KhmerMeasure` | Widths, wrapping and trimming by shaped syllable, so a line never cuts a syllable. |
 | `UtilCursorMixin` | Arrow keys, Backspace, Delete and selection step over a whole syllable. |
@@ -38,7 +38,7 @@ About 770 lines of Java. Every hook falls back to vanilla drawing if shaping fai
 
 ## Tested in the game
 
-Minecraft 26.2 with Fabric Loader 0.19.5, Windows 11, 8 December 2026. The jar in `dist/` differs from the build used for the table only in logging its first error; it was checked again in the game (title screen, chat, sign, a live change from GUI scale 2 to 3) with no warnings in the log. Unit tests: 11 of 11 pass.
+Minecraft 26.2 with Fabric Loader 0.19.5, Windows 11, 8 December 2026. The jar in `dist/` differs from the build used for the table in three ways: it logs its first error, it uses Kantumruy Pro Medium instead of Regular, and its shadow is offset by half a unit. It was checked again in the game at GUI scales 2 and 3 (title screen, Multiplayer and world list, chat with bold, italic and colour, sign, boss bar, scoreboard) with no warnings in the log. Unit tests: 11 of 11 pass.
 
 | Area | Result |
 |---|---|
@@ -65,7 +65,7 @@ Not tested: macOS and Linux, multiplayer servers, input methods (IME), clipboard
 
 ## Licences
 
-The code is covered by the repository's [LICENSE.md](../../LICENSE.md). The bundled font, Kantumruy Pro, is under the SIL Open Font License 1.1 (`src/main/resources/assets/khmertext/font/OFL-KantumruyPro.txt`). The Gradle wrapper is under the Apache License 2.0. See [NOTICE.md](../../NOTICE.md).
+The code is covered by the repository's [LICENSE.md](../../LICENSE.md). The bundled font, Kantumruy Pro Medium (version 1.002, unmodified from [googlefonts/kantumruy-pro](https://github.com/googlefonts/kantumruy-pro) at commit `dfca20d`, `fonts/ttf/`), is under the SIL Open Font License 1.1 (`src/main/resources/assets/khmertext/font/OFL-KantumruyPro.txt`). The Gradle wrapper is under the Apache License 2.0. See [NOTICE.md](../../NOTICE.md).
 
 ---
 

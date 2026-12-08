@@ -88,6 +88,22 @@ Kantumruy Pro is about 12 % shorter from top to bottom for a base letter of near
 
 ![The world list drawn with Battambang at 9 units to the em and with Kantumruy Pro at 8](../evidence/java-26.2-line-fit-battambang-vs-kantumruy-x3.png)
 
+Size, measured over the 2,403 Khmer strings of the Java translation, each wrapped at 150 units and drawn line under line 9 units apart; a pair of lines "overlaps" when ink from both covers at least one square unit:
+
+| Kantumruy Pro, units to the em | Base letter height (units) | Line pairs that touch | Line pairs that overlap |
+|---|---|---|---|
+| 7.5 | 4.5 | 2 % | 0 % |
+| 8 | 4.8 | 9 % | 0.2 % |
+| 8.5 | 5.0 | 30 % | 2.9 % |
+| 9 | 5.4 | 38 % | 8.9 % |
+| 10 | 5.9 | 45 % | 20.8 % |
+
+At 8 units to the em the Khmer base letter (4.8 units) is about as tall as Minecraft's lowercase x (5 units), and lines almost never meet. A larger size makes lines run into each other; a smaller one makes Khmer smaller than the Latin text beside it. 8 is the balance.
+
+Weight and shadow. At the same size, the Regular weight looked lighter than Minecraft's letters, whose strokes are a whole unit wide. Ink per unit of line length: Minecraft's Latin 2.16, Kantumruy Pro Regular 1.54, Medium 2.13, Bold 3.07 (same measurement at GUI scales 2 and 3). Medium matches Minecraft's letters and costs little room: line pairs that overlap go from 0.2 % to 0.5 %. Minecraft also draws every glyph's shadow one unit down and right: right for its pixel letters, but behind thin, smooth Khmer strokes it showed as a blurred second image. The demonstration mod therefore uses Kantumruy Pro Medium at 8 units to the em with a half-unit shadow (and a half-unit bold offset, as before):
+
+![Chat at GUI scale 3, before and after: Kantumruy Pro Regular with a 1-unit shadow, then Kantumruy Pro Medium with a half-unit shadow](../evidence/java-26.2-khmer-weight-and-shadow-x2.png)
+
 Coverage: Kantumruy Pro lacks U+17A3 and U+17A4, two independent vowels that Unicode deprecates, and the Lek Attak numerals U+17F0–17F9, which Battambang also lacks. Unifont, already in the font stack, still provides fallback glyphs for them. Its licence obligations are the same as Battambang's (§4), with the copyright line "Copyright 2022 The Kantumruy Project Authors".
 
 ## Sources
