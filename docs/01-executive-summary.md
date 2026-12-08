@@ -5,7 +5,7 @@
 | Title | Khmer language support for Minecraft: an independent study with a tested approach and draft translations |
 | Author | Chhit Sungchhay (GoldenIQ), Cambodia · Minecraft: Golden_IQ ([about the author](12-about-the-author.md)) |
 | Intended readers | Mojang Studios: Java Edition and Bedrock Edition engineering; localization |
-| Version and date | 1.0, 8 December 2026 |
+| Version and date | 1.2, 8 December 2026 |
 | Builds examined | Minecraft: Java Edition 26.2 (released 16 June 2026), Windows 11 x64 · Minecraft: Bedrock Edition 1.26.65 for Windows (package 1.26.6501.0) |
 
 ## 1. The problem
@@ -53,7 +53,7 @@ Shape each run of text with HarfBuzz before it is measured, drawn, wrapped or ed
 
 - Java Edition: enable Khmer on the Minecraft Crowdin project. A machine-assisted draft of every string is available for evaluation, for example as suggestions; Khmer volunteers would review and proofread it ([07](07-localization-plan.md)).
 - Bedrock Edition: consider Khmer for professional localization. The draft, glossary and style guide are available to the vendor as reference, with community terminology review.
-- Font: Battambang by Danh Hong (SIL Open Font License 1.1, public design sources). Its design comes from the same designer as Khmer OS Battambang, a Khmer text face widely used in Cambodia. Tested in the game, Battambang needs a taller line than Minecraft's 9 units; while the line stays at 9 units, Kantumruy Pro (also SIL OFL 1.1) fits and is recommended ([06 §7](06-font-selection-and-licensing.md)).
+- Font: Battambang by Danh Hong (SIL Open Font License 1.1, public design sources). Its design comes from the same designer as Khmer OS Battambang, a Khmer text face widely used in Cambodia. Tested in the game, Battambang needs a taller line than Minecraft's 9 units; while the line stays at 9 units, Kantumruy Pro Medium at 8 units to the em (also SIL OFL 1.1) fits and is recommended ([06 §7](06-font-selection-and-licensing.md)).
 
 ## 4. Contents of this repository
 

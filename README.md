@@ -58,6 +58,7 @@ flowchart LR
 | 10 | [Claims and evidence](docs/10-claims-and-evidence.md) | Every claim, its evidence and its limits |
 | 11 | [Open questions and risks](docs/11-open-questions-and-risks.md) | Product: what is not settled |
 | 12 | [About the author](docs/12-about-the-author.md) | Who made this, and contact |
+| – | [submission/](submission/REPORT.md) | The report for Mojang in one document ([PDF](submission/REPORT.pdf)), with screenshots and direct links |
 | – | [translations/](translations/README.md) | Khmer files for Java and Bedrock, glossary, style guide, QA |
 | – | [reference-code/](reference-code/README.md) | Probe programs on Minecraft's own libraries; test packs |
 | – | [evidence/](evidence/README.md) | Images, how each was made, SHA-256 |
