@@ -4,7 +4,7 @@ Small, standalone programs that reproduce the findings in [02](../docs/02-java-r
 
 | Folder | What it is |
 |---|---|
-| `java-probe/` | Four single-file Java programs: `Fetch`, `KhmerProbe`, `FontCompare`, `LineFit` |
+| `java-probe/` | Five single-file Java programs: `Fetch`, `KhmerProbe`, `FontCompare`, `LineFit`, `OreSize` |
 | `khmer-ttf-repro-pack/` | Resource pack that adds Battambang as a TTF provider, to see that even a proper Khmer font is drawn unshaped |
 | [khmer-text-mod/](khmer-text-mod/README.md) | A small Fabric mod for Java Edition 26.2 that draws Khmer correctly in the game today: source, tests and a prebuilt jar, for reviewers to install and test |
 | [mazer-client-mod-poc.md](mazer-client-mod-poc.md) | How the author's released mod renders Khmer today (a working proof, not a design proposal) |
@@ -30,6 +30,7 @@ java -Dstdout.encoding=UTF-8 -cp "lib/*" FontCompare.java
    - `output/shaping-report.md`: glyph ids, clusters and positions for each sample; the count of glyphs reachable through the cmap (203 of 360); and line breaks found by vanilla's rule (1) versus ICU (17) in a test sentence.
 3. `FontCompare` shapes the same text with the three candidate fonts (itemized by script, so mixed Latin and Khmer lines are shaped correctly) and writes `output/font-compare.png` and `.md`: coverage, missing characters and ink height for each font.
 4. `java -Dstdout.encoding=UTF-8 LineFit.java ../../translations/java/km_kh.json fonts/Battambang-Regular.ttf fonts/compare-only/KantumruyPro-Regular.ttf` needs no libraries. It measures how far each font's Khmer reaches above and below the baseline over every Khmer word of the Java translation ([06 §7](../docs/06-font-selection-and-licensing.md)).
+5. `java OreSize.java <screenshot> <Minecraft-Seven .otf> <Noto Sans Khmer Medium .ttf> <out.png>` draws Bedrock's Ore UI text today and with Khmer 15 % and 30 % larger ([04 §4](../docs/04-bedrock-assessment.md)). It needs the original 2560 × 1459 Create New World screenshot, which is not included, and Bedrock's `data/gui/dist/hbui/fonts/Minecraft-Seven-*.otf`.
 
 Expected console output of `KhmerProbe`:
 

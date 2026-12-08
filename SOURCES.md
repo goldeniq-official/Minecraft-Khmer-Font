@@ -52,6 +52,8 @@ Primary evidence (the game files themselves) comes first. Web sources back the m
 | Khmer OS fonts (LGPL, trademark notice in the font) | http://www.khmeros.info, https://github.com/KhmerSoftwareInitiative/khmer-unicode-fonts, and the font's own `name` table |
 | Request to add Khmer OS to Google Fonts (open; no sources) | https://github.com/google/fonts/issues/11203 |
 | SIL Open Font License 1.1 | https://openfontlicense.org |
+| Noto Sans Khmer (variable, weights 100–900, OFL 1.1) | https://github.com/google/fonts/tree/main/ofl/notosanskhmer |
+| Comfortable text size on displays: habitual 14.3′ too small against ISO 9241-303; 16–20′ cited | *Ophthalmic & Physiological Optics*, https://doi.org/10.1111/opo.13170 |
 
 ## Script and text processing
 

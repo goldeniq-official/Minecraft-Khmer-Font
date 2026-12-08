@@ -34,7 +34,7 @@ States:
 
 | # | Question | Answer | Evidence | State |
 |---|---|---|---|---|
-| C1 | Can the product draw the script? | Not fully. Java Edition draws one glyph per code point, so Khmer is unreadable. Bedrock draws Khmer correctly in its Ore UI screens and unshaped in its older screens and chat (tested on Windows). | [02](02-java-root-cause.md), [04](04-bedrock-assessment.md) | Measured |
+| C1 | Can the product draw the script? | Not fully. Java Edition draws one glyph per code point, so Khmer is unreadable. Bedrock draws Khmer correctly but small in its Ore UI screens and unshaped in its older screens and chat (tested on Windows). | [02](02-java-root-cause.md), [04](04-bedrock-assessment.md) | Measured |
 | C2 | Is there a tested approach? | Yes. HarfBuzz 14.4.0 inside the game's own FreeType natives shapes Khmer correctly in a standalone probe. | [reference code](../reference-code/README.md), [evidence](../evidence/README.md) | Measured |
 | C3 | A font with the needed coverage and a clear licence | Battambang (OFL 1.1, no Reserved Font Name) covers the Khmer letters, signs and digits used in text; it lacks the rare divination numerals U+17F0–17F9 and the Khmer Symbols block. Khmer OS Battambang is compared and explained. | [06](06-font-selection-and-licensing.md) | Provided |
 | C4 | Line breaking | ICU dictionary breaking. `khmerdict.dict` ships with Java Edition (ICU4J) and in Bedrock's `full.dat`. | [03](03-java-design-proposal.md), [05](05-khmer-script-primer.md) §5 | Measured |

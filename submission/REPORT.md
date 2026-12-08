@@ -10,15 +10,16 @@
 
 ## 1. Summary
 
-Khmer (ខ្មែរ) is the national language of Cambodia, with about 17 million speakers. Neither edition of Minecraft offers it. Java Edition cannot draw Khmer text correctly anywhere, and Bedrock Edition draws it correctly only on its newer Ore UI screens.
+Khmer (ខ្មែរ) is the national language of Cambodia, with about 17 million speakers. Neither edition of Minecraft offers it. Java Edition cannot draw Khmer text correctly anywhere, and Bedrock Edition draws it correctly only on its newer Ore UI screens, where it is smaller and lighter than the English beside it.
 
 The cause in Java Edition is that text is not shaped: the game draws one glyph per character, while Khmer reorders vowels and stacks consonants inside each syllable. The library that fixes this, HarfBuzz, is already inside the FreeType natives that Java Edition 26.2 downloads. A small demonstration mod draws Khmer correctly in Java Edition 26.2 today, and anyone can install it to check.
 
-Three requests, independent of each other:
+Four requests, independent of each other:
 
 1. **Text shaping** in Java Edition, and in Bedrock's older screens, chat and in-world text. It would also help Hindi, Kannada and Tamil, which the game already offers and which need shaping too (MC-87751, MC-157148).
 2. **Khmer as a language**: on Crowdin for Java Edition, and for professional localization in Bedrock Edition.
 3. **A Khmer font** with a clean licence: Kantumruy Pro Medium (SIL OFL 1.1) for Minecraft's 9-unit line, or Battambang (SIL OFL 1.1) if the line is made taller.
+4. **Larger, heavier Khmer in Bedrock's Ore UI**: base letters as tall as Minecraft Seven's capitals, in Noto Sans Khmer Medium.
 
 ## 2. What players see today
 
@@ -28,7 +29,7 @@ Three requests, independent of each other:
 |---|---|---|
 | Java Edition 26.2: every screen, chat, signs, books | Letters in typed order: vowels after the consonant instead of before or around it, subscripts beside the letter instead of under it | Game, 8 December 2026, with the Khmer pack from this repository |
 | Bedrock 1.26.65: older screens, chat, in-game messages | One bitmap cell per character from `font/glyph_17.png`, with a dotted circle at every vowel sign and a dotted box at every subscript | Game, 8 December 2026 |
-| Bedrock 1.26.65: Ore UI screens (for example Create New World) | Correct: vowels reordered, subscripts formed | Game, 8 December 2026 |
+| Bedrock 1.26.65: Ore UI screens (for example Create New World) | Correct: vowels reordered, subscripts formed. But small and light: Khmer base letters 13 pixels on buttons and 10 in descriptions, beside English capitals of 17 | Game, 8 December 2026 |
 
 The word ខ្មែរ (Khmer) shows the problem in miniature. It is typed as ខ, COENG, ម, ែ, រ. Correctly drawn, the vowel ែ comes first on the left and ម becomes a small subscript under ខ. Java Edition draws five separate glyphs side by side in typed order.
 
@@ -44,7 +45,7 @@ The word ខ្មែរ (Khmer) shows the problem in miniature. It is typed as 
 **Bedrock Edition** (read from the shipped files and the in-game test; the source is not public):
 
 - Older screens use the game's own text renderer with bitmap pages, one cell per code point.
-- Ore UI uses Coherent Gameface with the Renoir renderer, which contains HarfBuzz. This path shapes Khmer correctly on Windows.
+- Ore UI uses Coherent Gameface with the Renoir renderer, which contains HarfBuzz. This path shapes Khmer correctly on Windows. Its text font, Minecraft Seven, has no Khmer, so Khmer falls back to Noto Sans Regular (weight 400).
 - A resource pack cannot add shaping to the older path: it can redraw `glyph_17.png`, but each character still gets its own cell.
 
 ## 4. What was tested
@@ -81,6 +82,24 @@ At GUI scale 1 shaped Khmer is still too small to read well; GUI scale 2 or more
 
 ![Chat at GUI scale 3: Kantumruy Pro Regular with a 1-unit shadow, then Kantumruy Pro Medium with a half-unit shadow](../evidence/java-26.2-khmer-weight-and-shadow-x2.png)
 
+**Size of Khmer in Bedrock's Ore UI.** This was measured in the Create New World screen on a 16-inch laptop panel of 2560 × 1600 pixels (0.133 mm per pixel), with a viewing distance of 50 cm:
+
+| Text | Height | Visual angle |
+|---|---|---|
+| English capital R, on a button | 17 px, 2.3 mm | 15.5′ |
+| Khmer base letters, on the same button | 13 px, 1.7 mm | 11.9′ |
+| Khmer base letters, in descriptions | 10 px, 1.3 mm | 9.1′ |
+| Khmer subscripts, in descriptions | about 5 px, 0.7 mm | about 4.5′ |
+
+By its design, Noto's Khmer is not too small for its font size: its base letters are about 1.1–1.2 times the Latin x-height, as in fonts made to set Khmer beside Latin. It looks small for two reasons:
+
+- English labels start with Minecraft Seven's heavy 17-pixel capitals, and Khmer has no capitals.
+- Each Khmer letter carries more detail (loops, signs above, subscripts below), and here it is drawn in thin Regular strokes.
+
+A study cites 16–20 arcminutes for comfortable reading, in line with ISO 9241-303 ([doi:10.1111/opo.13170](https://doi.org/10.1111/opo.13170)). Khmer descriptions are at 9′, and labels at 12′.
+
+![Bedrock 1.26.65 Ore UI, enlarged twice. Rows A: the game today. Rows B and C: Khmer drawn 15 % and 30 % larger in Noto Sans Khmer Medium, on the Latin baseline (a mock-up, not the game)](../evidence/bedrock-1.26.65-km_KH-ore-ui-size-today-and-larger-x2.png)
+
 ## 5. The requests in detail
 
 **A. Text shaping.** For each piece of text:
@@ -100,6 +119,14 @@ For Java Edition, a design for discussion, with caching and a rollout plan, is i
 
 **C. Font.** Kantumruy Pro Medium while the line stays at 9 units; Battambang by Danh Hong if the line becomes taller. Both are under the SIL Open Font License 1.1 with no Reserved Font Name ([06](https://github.com/goldeniq-official/Minecraft-Khmer-Font/blob/main/docs/06-font-selection-and-licensing.md)).
 
+**D. Khmer size in Bedrock's Ore UI** (row C in the image above).
+
+- **Size.** Draw Khmer so that its base letters are as tall as Minecraft Seven's capitals: a Khmer font size of about 1.2 times the element's font size (0.700 ÷ 0.586 em). On the measured screen this means 17 pixels instead of 13 on buttons, and 13 instead of 10 in descriptions. Making Khmer 15 % larger (row B) is the smallest step that helps.
+- **Weight.** Use Noto Sans Khmer Medium (weight 500). It has the same design and metrics as the Noto font Ore UI already ships, a stroke closer to Minecraft Seven's, and the SIL OFL 1.1 licence.
+- **Baseline.** Set Khmer on the same baseline as the Latin beside it. Today it sits 5 pixels higher in a mixed button.
+
+A resource pack cannot make these changes: Ore UI's fonts and style sheets are outside `resource_packs` ([04](https://github.com/goldeniq-official/Minecraft-Khmer-Font/blob/main/docs/04-bedrock-assessment.md)).
+
 ## 6. What is ready
 
 | Material | State |
@@ -118,7 +145,7 @@ The translations are a machine-assisted draft and have **not yet had native revi
 
 - Tested on Windows 11 only. Bedrock on Android, iOS and consoles was not examined.
 - Bedrock's source is not public. The statements about it come from shipped files and an in-game test, and its open questions are listed in [04](https://github.com/goldeniq-official/Minecraft-Khmer-Font/blob/main/docs/04-bedrock-assessment.md).
-- Font size and weight were judged against Minecraft's default font at one window size (1280 × 720).
+- Font size and weight were judged against Minecraft's default font at one window size (1280 × 720) for Java, and on one Windows laptop screen for Bedrock.
 - Every claim, with its evidence and its limits, is listed in [10](https://github.com/goldeniq-official/Minecraft-Khmer-Font/blob/main/docs/10-claims-and-evidence.md).
 
 ## 8. Related reports
