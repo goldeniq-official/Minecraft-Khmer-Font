@@ -99,7 +99,7 @@ In the mixed button, the Khmer base letters end 5 pixels above the baseline of `
 
 ![Bedrock 1.26.65 Ore UI, enlarged twice. Rows A: the game today. Rows B and C: Khmer drawn 15 % and 30 % larger in Noto Sans Khmer Medium, on the Latin baseline](../evidence/bedrock-1.26.65-km_KH-ore-ui-size-today-and-larger-x2.png)
 
-*Rows A are from the game. Rows B and C were drawn with Java's text layout by [OreSize.java](../reference-code/java-probe/OreSize.java), using the game's Minecraft Seven for `Realm`, so they are a mock-up and not the game. The game spaces Khmer letters slightly wider, so the widths differ; the heights are as labelled.*
+*Rows A are from the game. Rows B and C were drawn with Java's text layout by [OreSize.java](../reference-code/java-probe/OreSize.java), using the game's Minecraft Seven for `Realm`, so they are a mock-up and not the game. Each row is centred in the same panel. The game spaces Khmer letters slightly wider, so the widths differ; the heights are as labelled.*
 
 **Proposal (R-B7).**
 
