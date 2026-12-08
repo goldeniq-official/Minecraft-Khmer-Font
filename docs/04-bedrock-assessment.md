@@ -66,7 +66,7 @@ The test pack in [translations/bedrock/resource-pack/](../translations/bedrock/r
 |---|---|
 | Language | The game loaded the Khmer strings from the pack. With the content log turned on, loading a world reported no pack errors. |
 | Ore UI screens (Play, Create New World, Marketplace) | Khmer drawn correctly: vowels before the consonant, subscripts formed, long lines wrapped ([image](../evidence/bedrock-1.26.65-km_KH-ore-ui.png)) |
-| Older screens (title buttons, pause menu), chat and in-game messages | Khmer drawn from `glyph_17.png`: one cell per code point, dotted circles and dotted boxes ([image](../evidence/bedrock-1.26.65-km_KH-legacy-ui-x2.png)) |
+| Older screens (title buttons, pause menu), chat and in-game messages | Khmer drawn from `glyph_17.png`, one cell per code point. Every dependent vowel sits on a dotted circle (`លេង`, "Play", appears as `ល◌េង`), and every COENG with its consonant is drawn inside a dotted box, often overlapping the next letter. Longer text cannot be read: the chat line `សួស្ដី ខ្ញុំចូលចិត្តលេង Minecraft` is shown in [this image](../evidence/bedrock-1.26.65-km_KH-chat-x3.png); see also the [title buttons](../evidence/bedrock-1.26.65-km_KH-legacy-ui-x2.png). |
 | Typing in chat | Khmer characters from the Windows keyboard arrive and are drawn as above |
 
 So Bedrock needs shaping only in its older text path, and a Khmer font there. Android, iOS and consoles were not tested.

@@ -113,8 +113,15 @@ flowchart LR
 ## 6. How to reproduce
 
 1. In [reference-code/java-probe](../reference-code/README.md), run `java Fetch.java`, then `java -Dstdout.encoding=UTF-8 -cp "lib/*" KhmerProbe.java` (JDK 21 or newer). `Fetch` downloads the libraries from `libraries.minecraft.net` and checks each file against the SHA-1 in the 26.2 manifest.
-2. Install the [Khmer language pack](../translations/java/resource-pack/) as a resource pack and choose ខ្មែរ (កម្ពុជា) under Options › Language. Result: the language appears in the list and the menus, chat, tooltips, toasts and the death screen appear in unshaped Unifont Khmer ([image](../evidence/java-26.2-km_kh-pack-in-game.png)).
-3. Add [khmer-ttf-repro-pack](../reference-code/khmer-ttf-repro-pack/) on top. Result: Khmer now comes from Battambang through a `ttf` provider and is still unshaped (2.2): vowels are not reordered and subscripts are not formed ([image](../evidence/java-26.2-km_kh-with-ttf-pack-x3.png)).
+2. Install the [Khmer language pack](../translations/java/resource-pack/) as a resource pack and choose ខ្មែរ (កម្ពុជា) under Options › Language. Result: the language appears in the list and the menus, chat, tooltips, toasts and the death screen appear in unshaped Unifont Khmer ([image](../evidence/java-26.2-km_kh-pack-in-game.png)). The text is small, and each COENG (U+17D2) is drawn as a separate comma-like mark: `ម្នាក់` ("alone") appears as `ម,នាក់`.
+3. Add [khmer-ttf-repro-pack](../reference-code/khmer-ttf-repro-pack/) on top. Result: Khmer now comes from Battambang through a `ttf` provider and is still unshaped (2.2) ([image](../evidence/java-26.2-km_kh-with-ttf-pack-x3.png)). This changes how words read, not only how they look:
+
+| Text in the file | Code points | What the player sees |
+|---|---|---|
+| `លេងម្នាក់ឯង` (Singleplayer) | … 1798 17D2 1793 … | The COENG is drawn as a small mark under `ម` that looks like the vowel `ុ`, and `ន` stays full size: the word reads as `មុនាក់` |
+| `ចាកចេញពីហ្គេម` (Quit Game) | … 17A0 17D2 1782 17C1 1798 | The COENG again looks like `ុ`, and the vowel `េ` is drawn after `ម` instead of before it: `ហ្គេម` reads as `ហុគមេ` |
+
+The strings in the file are correct; the fault is in drawing.
 4. Type `ស្ត្រី` or `ក្រុមហ៊ុន` in chat or on a sign, move the cursor with the arrow keys and press Backspace (2.5).
 
 Steps 2 to 4 were run on Java Edition 26.2 without mods on Windows 11 on 8 December 2026. Khmer typed in chat arrives as ordinary characters and is drawn unshaped.

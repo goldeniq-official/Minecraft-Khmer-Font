@@ -78,7 +78,7 @@ Verified by running code:
 - ICU 78.3 finds 17 line breaks in a test sentence where the game's rule finds 1.
 - The translation files pass the mechanical checks against the English files.
 - The main evidence image was regenerated from the probe on 8 December 2026 and was byte-identical.
-- Both language packs load in the real games on Windows (8 December 2026). Java Edition 26.2 shows every tested screen in Khmer, unshaped. Bedrock Edition 1.26.65 draws Khmer correctly in its newer Ore UI screens and unshaped in its older screens and chat ([evidence](evidence/README.md)).
+- Both language packs load in the real games on Windows (8 December 2026). Java Edition 26.2 shows every tested screen in Khmer, but drawn wrongly: subscripts look like vowels, so `ម្នាក់` reads as `មុនាក់`. Bedrock Edition 1.26.65 draws Khmer correctly in its newer Ore UI screens; its older screens and chat cannot be read ([evidence](evidence/README.md)).
 
 Not verified:
 

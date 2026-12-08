@@ -16,7 +16,7 @@ The fonts are redistributed unmodified. Khmer OS Battambang and Kantumruy Pro ar
 
 - Minecraft's English text and the translation keys used in `translations/` belong to Mojang. The Khmer translations are offered to Mojang under section 3 of [LICENSE.md](LICENSE.md).
 - `evidence/bedrock-1.26.65-glyph_17-rows-17B0-17DF-x3.png` is an excerpt of a Mojang asset, shown for analysis: `font/glyph_17.png` from `Content/data/resource_packs/vanilla/__brarchive/font.brarchive` of Bedrock Edition 1.26.65 for Windows, cropped to rows 11–13 of sixteen (U+17B0–17DF) and scaled three times with nearest-neighbour. Nothing else was changed.
-- The four in-game screenshots in `evidence/` (`java-26.2-km_kh-*.png`, `bedrock-1.26.65-km_KH-*.png`) show Minecraft's screens, which belong to Mojang, with this repository's Khmer text. They are included for analysis only.
+- The five in-game screenshots in `evidence/` (`java-26.2-km_kh-*.png`, `bedrock-1.26.65-km_KH-*.png`) show Minecraft's screens, which belong to Mojang, with this repository's Khmer text. They are included for analysis only.
 - The evidence images draw Khmer with GNU Unifont glyphs, read at run time from the copy Minecraft downloads; GNU Unifont is licensed under the SIL OFL 1.1 and the GNU GPL with the font embedding exception.
 - No Minecraft program files, libraries or other assets are included. `reference-code/java-probe/Fetch.java` downloads the libraries it needs from Mojang's and Maven Central's public servers at run time and checks each file's SHA-1.
 
