@@ -1,15 +1,17 @@
 # Reference code
 
-Small, standalone programs that reproduce the findings in [02](../docs/02-java-root-cause.md) and [06](../docs/06-font-selection-and-licensing.md) with Minecraft's own libraries, a resource pack, and a demonstration mod. None of this is meant to be pasted into Minecraft; it is evidence.
+Small, standalone programs that reproduce the findings in [02](../docs/02-java-root-cause.md) and [06](../docs/06-font-selection-and-licensing.md) with Minecraft's own libraries, a resource pack, and a mod that draws Khmer correctly in the game. Mojang may use any of it under [LICENSE.md](../LICENSE.md) §3; the part written to be reused is the mod's `KhmerFont`, `KhmerClusters` and `KhmerLines`, which have no Minecraft imports.
 
 | Folder | What it is |
 |---|---|
 | `java-probe/` | Five single-file Java programs: `Fetch`, `KhmerProbe`, `FontCompare`, `LineFit`, `OreSize` |
 | `khmer-ttf-repro-pack/` | Resource pack that adds Battambang as a TTF provider, to see that even a proper Khmer font is drawn unshaped |
-| [khmer-text-mod/](khmer-text-mod/README.md) | A small Fabric mod for Java Edition 26.2 that draws Khmer correctly in the game today: source, tests and a prebuilt jar, for reviewers to install and test |
-| [mazer-client-mod-poc.md](mazer-client-mod-poc.md) | How the author's released mod renders Khmer today (a working proof, not a design proposal) |
+| [khmer-text-mod/](khmer-text-mod/README.md) | A small Fabric mod for Java Edition 26.4 that draws Khmer correctly in the game today, with the game's own HarfBuzz, FreeType and ICU: source, unit tests and an in-game test |
+| [mazer-client-mod-poc.md](mazer-client-mod-poc.md) | How the author's Mazer Client Mod renders Khmer today (a working proof, not a design proposal) |
 
-## Requirements
+## Requirements of the probe
+
+The probe stays on the libraries of Java Edition 26.2, so that its output can be compared with the published evidence. Java Edition 26.4 is covered by the mod's tests.
 
 - A JDK, version 21 or newer (tested with OpenJDK 21.0.12 and run with `java File.java`, no build tool).
 - Internet access once, for `Fetch`.
@@ -43,12 +45,12 @@ wrote output/khmer-before-after.png and output/shaping-report.md
 
 ## The resource packs
 
-Two Java Edition packs, both for pack format 88 (Java 26.2). The Bedrock test pack is in [translations/bedrock/resource-pack/](../translations/bedrock/resource-pack/).
+Two Java Edition packs, for pack formats 88 to 104 (Java Edition 26.2 to 26.4). The Bedrock test pack is in [translations/bedrock/resource-pack/](../translations/bedrock/resource-pack/).
 
 - `khmer-ttf-repro-pack/` adds Battambang as a TrueType font provider, to show that even a complete Khmer text font is drawn unshaped.
 - [`translations/java/resource-pack/`](../translations/java/resource-pack/) adds the Khmer language with every string translated.
 
-Copy a pack folder into `.minecraft/resourcepacks/`, enable it, and for the language pack choose ខ្មែរ (កម្ពុជា) in Options › Language. Both packs were loaded in Java Edition 26.2 on 8 December 2026 ([02 §6](../docs/02-java-root-cause.md)). To see Khmer drawn correctly, add the [demonstration mod](khmer-text-mod/README.md).
+Copy a pack folder into `.minecraft/resourcepacks/`, enable it, and for the language pack choose ខ្មែរ (កម្ពុជា) in Options › Language. Both packs were loaded in Java Edition 26.2 on 8 December 2026 ([02 §6](../docs/02-java-root-cause.md)), and the language pack in 26.4 on 17 December 2026. To see Khmer drawn correctly, add the [Khmer Text mod](khmer-text-mod/README.md).
 
 ## Third-party files
 

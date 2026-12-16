@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Build examined | Minecraft: Java Edition 26.2 (`version.json`: released 2026-06-16, protocol 776, resource pack format 88), Windows 11 x64 |
-| Why 26.2 | Every measurement in this repository was made on one build so that the results agree. For a later version, rerun the probe and compare the strings with `check_km_lang.py --diff`. |
+| Why 26.2 | Every measurement in this repository was made on one build so that the results agree. The same causes were found again in 26.4 and 26.4.1-rc-4 on 17 December 2026; the differences are in [13](13-update-java-26.4-bedrock-1.26.71.md). |
 | Method | The client was read with Mojang's official mappings, for analysis only. This document quotes class and method names and short constants; it reproduces no Mojang source code. |
 | Evidence labels | [B] read in the 26.2 client bytecode · [P] measured by the probe in [reference-code/java-probe](../reference-code/README.md) · [A] read in the 26.2 asset index or library manifest · [R] reported by others, not re-tested |
 
@@ -15,7 +15,7 @@ flowchart TD
     B --> C["FormattedCharSequence<br/>(bidi reordering for RTL languages only)"]:::base
     C --> D["Font.prepareText → PreparedTextBuilder.accept<br/>glyph = FontSet.getGlyph(code point)<br/>x += advance"]:::bad
     C --> E["StringSplitter<br/>width = sum of advances<br/>break only after a space or at a newline"]:::bad
-    C --> F["TextFieldHelper / EditBox<br/>cursor = Util.offsetByCodepoints(±1)"]:::bad
+    C --> F["EditBox / TextFieldHelper: one code point<br/>MultilineTextField: one UTF-16 unit"]:::bad
     classDef base fill:#e8edf3,color:#111,stroke-width:0px
     classDef bad fill:#f9dcdc,color:#111,stroke-width:0px
 ```
@@ -59,9 +59,9 @@ GSUB outputs were counted with fontTools over single, multiple, alternate and li
 
 ICU4J 78.3 is already on the 26.2 classpath (`com.ibm.icu:icu4j:78.3`) and contains `brkitr/khmerdict.dict`. In the probe's test sentence it finds 17 break opportunities; `LineBreakFinder` finds 1.
 
-### 2.5 The cursor moves by code point [B]
+### 2.5 The cursor moves by code point or code unit [B]
 
-`TextFieldHelper` (signs, books) and `EditBox` (chat, anvil, command block, search fields) move the cursor with `Util.offsetByCodepoints(text, cursor, delta)`. In Khmer the cursor can stop inside a syllable, for example between COENG and the consonant it subscripts. Backspace then deletes half a syllable and leaves an orphan COENG. Selection highlighting and hit-testing (`Font.width` of a substring) inherit the same error.
+`EditBox` (chat, anvil, command block, search fields) and `TextFieldHelper` (signs) move the cursor with `Util.offsetByCodepoints(text, cursor, delta)`. `MultilineTextField` (books) adds or subtracts one UTF-16 unit. In Khmer the cursor can stop inside a syllable, for example between COENG and the consonant it subscripts. Backspace then deletes half a syllable and leaves an orphan COENG. Selection highlighting and hit-testing (`Font.width` of a substring) inherit the same error.
 
 ## 3. What is not the problem
 
@@ -90,12 +90,12 @@ The 26.2 version manifest lists `org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3`
 
 `hb_version_string()` returns `14.4.0` when called through these natives (Windows x64).
 
-LWJGL publishes Java bindings for HarfBuzz as `org.lwjgl:lwjgl-harfbuzz` (version 3.4.1 matches the game's LWJGL; Java classes only; BSD-3-Clause). With `Configuration.HARFBUZZ_LIBRARY_NAME` set to `"freetype"`, the bindings use the FreeType library the game has already loaded, so no new native code is needed. [KhmerProbe.java](../reference-code/java-probe/KhmerProbe.java) opens the font the way `TrueTypeGlyphProvider` does (`FT_New_Memory_Face`), wraps the `FT_Face` with `hb_ft_font_create_referenced`, and shapes all eight test words correctly.
+The game does not ship Java classes for this API, but they are not needed: LWJGL's core can call the functions by address, which is how the [Khmer Text mod](../reference-code/khmer-text-mod/README.md) shapes inside the game. The probe uses the ready-made bindings instead. LWJGL publishes them as `org.lwjgl:lwjgl-harfbuzz` (version 3.4.1 matches the game's LWJGL; Java classes only; BSD-3-Clause). With `Configuration.HARFBUZZ_LIBRARY_NAME` set to `"freetype"`, the bindings use the FreeType library the game has already loaded, so no new native code is needed. [KhmerProbe.java](../reference-code/java-probe/KhmerProbe.java) opens the font the way `TrueTypeGlyphProvider` does (`FT_New_Memory_Face`), wraps the `FT_Face` with `hb_ft_font_create_referenced`, and shapes all eight test words correctly.
 
 ```mermaid
 flowchart LR
     M["Minecraft 26.2 manifest"]:::base --> N["lwjgl-freetype 3.4.1-mojang<br/>natives: FreeType + HarfBuzz 14.4.0"]:::good
-    J["lwjgl-harfbuzz 3.4.1<br/>(Java classes only, new)"]:::new --> N
+    J["Called by address with LWJGL core (the mod)<br/>or with lwjgl-harfbuzz (the probe)"]:::new --> N
     N --> S["hb_shape on the game's own FT_Face"]:::good
     I["ICU4J 78.3 (already shipped)<br/>line breaks, grapheme clusters"]:::good
     classDef base fill:#e8edf3,color:#111,stroke-width:0px
@@ -124,7 +124,7 @@ flowchart LR
 The strings in the file are correct; the fault is in drawing.
 4. Type `ស្ត្រី` or `ក្រុមហ៊ុន` in chat or on a sign, move the cursor with the arrow keys and press Backspace (2.5).
 
-5. To see the same screens drawn correctly, remove `khmer-ttf-repro-pack`, install Fabric Loader and put the [demonstration mod](../reference-code/khmer-text-mod/README.md) in `mods`. Result: menus, chat, signs and books are shaped, the cursor and Backspace step over whole syllables, and lines no longer cut a syllable ([image](../evidence/java-26.2-khmer-text-mod-in-game.png)). The mod changes only how text is drawn, measured and edited, which confirms that the five causes above are the whole problem.
+5. To see the same screens drawn correctly, remove `khmer-ttf-repro-pack`, install Fabric Loader and put the [Khmer Text mod](../reference-code/khmer-text-mod/README.md) in `mods`. The current mod is for Java Edition 26.4; version 1.0.0, for 26.2, is in this repository's history (commit `1c1d7c6`). Result: menus, chat, signs and books are shaped, the cursor and Backspace step over whole syllables, and lines no longer cut a syllable ([image](../evidence/java-26.2-khmer-text-mod-in-game.png)). The mod changes only how text is drawn, measured and edited, and with the five causes above removed, every screen tested shows correct Khmer.
 
 Steps 2 to 4 were run on Java Edition 26.2 without mods, and step 5 with Fabric Loader 0.19.5, on Windows 11 on 8 December 2026. Khmer typed in chat arrives as ordinary characters and is drawn unshaped until step 5.
 

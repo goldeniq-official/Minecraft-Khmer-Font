@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | Author | Chhit Sungchhay (GoldenIQ), Cambodia · Minecraft: Golden_IQ |
-| Version and date | 1.2, 8 December 2026 |
-| Builds examined | Minecraft: Java Edition 26.2 · Minecraft: Bedrock Edition 1.26.65 for Windows |
+| Version and date | 2.0.0, 17 December 2026 |
+| Builds examined | Minecraft: Java Edition 26.2 and 26.4 · Minecraft: Bedrock Edition 1.26.65 and 1.26.71 for Windows |
 | Full material | https://github.com/goldeniq-official/Minecraft-Khmer-Font |
 | For | Java Edition and Bedrock Edition engineering; localization |
 
@@ -12,7 +12,7 @@
 
 Khmer (ខ្មែរ) is the national language of Cambodia, with about 17 million speakers. Neither edition of Minecraft offers it. Java Edition cannot draw Khmer text correctly anywhere, and Bedrock Edition draws it correctly only on its newer Ore UI screens, where it is smaller and lighter than the English beside it.
 
-The cause in Java Edition is that text is not shaped: the game draws one glyph per character, while Khmer reorders vowels and stacks consonants inside each syllable. The library that fixes this, HarfBuzz, is already inside the FreeType natives that Java Edition 26.2 downloads. A small demonstration mod draws Khmer correctly in Java Edition 26.2 today, and anyone can install it to check.
+The cause in Java Edition is that text is not shaped: the game draws one glyph per character, while Khmer reorders vowels and stacks consonants inside each syllable. The library that fixes this, HarfBuzz, is already inside the FreeType natives that Java Edition downloads, in 26.2 and in 26.4. A small mod uses it to draw Khmer correctly in Java Edition 26.4 today, without any new library, and anyone can install it to check.
 
 Four requests, independent of each other:
 
@@ -33,6 +33,8 @@ Four requests, independent of each other:
 
 The word ខ្មែរ (Khmer) shows the problem in miniature. It is typed as ខ, COENG, ម, ែ, រ. Correctly drawn, the vowel ែ comes first on the left and ម becomes a small subscript under ខ. Java Edition draws five separate glyphs side by side in typed order.
 
+The newest versions behave the same: Java Edition 26.4 was seen in the game on 17 December 2026, and the files of Bedrock Edition 1.26.71 were checked again ([13](https://github.com/goldeniq-official/Minecraft-Khmer-Font/blob/main/docs/13-update-java-26.4-bedrock-1.26.71.md)).
+
 ## 3. Why it happens
 
 **Java Edition** (read from the 26.2 client with Mojang's official names):
@@ -50,19 +52,18 @@ The word ខ្មែរ (Khmer) shows the problem in miniature. It is typed as 
 
 ## 4. What was tested
 
-**HarfBuzz is already in Java Edition.** The natives `lwjgl-freetype 3.4.1-mojang-2.15.0.3` export HarfBuzz 14.4.0 (`hb_shape`, `hb_ft_font_create` and others) on Windows, Linux and macOS. Called on Windows x64 through LWJGL's HarfBuzz bindings, it shaped every test word correctly ([image of eight words](https://github.com/goldeniq-official/Minecraft-Khmer-Font/blob/main/evidence/java-26.2-khmer-before-after.png): the game's way in yellow and red, HarfBuzz in green). The only new dependency for Java Edition would be those bindings, about 0.75 MB of Java classes.
+**HarfBuzz is already in Java Edition.** The natives `lwjgl-freetype 3.4.1-mojang-2.15.0.3` export HarfBuzz 14.4.0 (`hb_shape`, `hb_ft_font_create` and others) on Windows, Linux and macOS. 26.4 ships the same HarfBuzz version. Called on Windows x64, it shaped every test word correctly ([image of eight words](https://github.com/goldeniq-official/Minecraft-Khmer-Font/blob/main/evidence/java-26.2-khmer-before-after.png): the game's way in yellow and red, HarfBuzz in green). No new dependency is needed: LWJGL's core, already in the game, can call these functions.
 
-**A demonstration mod works in the game.** A Fabric mod for Java Edition 26.2 (about 770 lines, 11 unit tests) draws Khmer shaped in the game's own renderer. It was checked on these screens and features:
+**A mod works in the game.** The Khmer Text mod, a Fabric mod for Java Edition 26.4 (about 990 lines), shapes with the game's own HarfBuzz, draws with the game's own FreeType and breaks lines with the game's own ICU. Its 17 unit tests pass, and a test that runs the real game passes on 26.4 and on 26.4.1-rc-4:
 
-- Menus, Options, Video Settings, Create World and the world list
-- Chat with bold, italic and colour
-- Signs, books, tooltips, the boss bar and the scoreboard
-- Cursor and Backspace that move by syllable
-- Language switching, resource reload, and GUI scales 1 to 3
+- Khmer is correct in menus, tooltips, chat with bold, italic and colour, signs, books, the boss bar and the scoreboard.
+- At every width from 40 to 300 units, each line ends between words and no letter is lost.
+- The cursor and Backspace move by syllable, in one-line fields and in books.
+- English is unchanged: 0 differing pixels on the Options screen with and without the mod.
 
-It exists so that reviewers can see and test shaped Khmer now. It is not the design proposed for the game: it maps syllables to private-use code points inside its own calls, which the game itself should not do.
+Mojang may reuse the code, with credit. The part that calls HarfBuzz and FreeType ([KhmerFont.java](https://github.com/goldeniq-official/Minecraft-Khmer-Font/blob/main/reference-code/khmer-text-mod/src/main/java/com/goldeniq/khmertext/KhmerFont.java)) has no Minecraft imports. The way the mod hands its result to the game is not the design proposed for the game: it maps syllables to private-use code points inside its own calls, which the game itself should not do.
 
-![The demonstration mod in Java Edition 26.2: Video Settings, chat with bold and italic, a sign and a written book](../evidence/java-26.2-khmer-text-mod-in-game.png)
+![Video Settings of Java Edition 26.4 in Khmer, without the mod (top) and with it (bottom)](../evidence/java-26.4-without-and-with-mod.png)
 
 **Size, weight and line fit.** These were measured over the 2,403 Khmer strings of the Java translation, wrapped and drawn on Minecraft's 9-unit line:
 
@@ -131,11 +132,12 @@ A resource pack cannot make these changes: Ore UI's fonts and style sheets are o
 
 | Material | State |
 |---|---|
-| Java Edition 26.2 translation | 8,123 of 8,123 strings; 0 errors in the mechanical checks |
-| Bedrock Edition 1.26.65 translation | 22,639 of 22,639 strings in 14 language files; 0 errors in the mechanical checks |
-| Glossary, termbase, style guide | 305 terms; 2,775 game names; one style guide |
+| Java Edition 26.4 translation | 8,805 of 8,805 strings; 0 errors in the mechanical checks |
+| Bedrock Edition 1.26.71 translation | 23,458 of 23,458 strings in 13 language files; 0 errors in the mechanical checks |
+| Glossary, termbase, style guide | 305 terms; 2,843 game names; one style guide |
 | Review status | One per string, from `draft` to `approved` |
-| Test resource packs | For both editions |
+| Language packs to install | For both editions |
+| Mod for Java Edition 26.4 | Source, unit tests, in-game test |
 | Test corpus and acceptance criteria | [08](https://github.com/goldeniq-official/Minecraft-Khmer-Font/blob/main/docs/08-test-plan.md) |
 | Readiness checklist for a new language | [09](https://github.com/goldeniq-official/Minecraft-Khmer-Font/blob/main/docs/09-readiness-checklist.md) |
 
@@ -143,7 +145,7 @@ The translations are a machine-assisted draft and have **not yet had native revi
 
 ## 7. Limits of this work
 
-- Tested on Windows 11 only. Bedrock on Android, iOS and consoles was not examined.
+- Tested on Windows 11 only. Bedrock 1.26.71 was checked through its files, not in the game. Bedrock on Android, iOS and consoles was not examined.
 - Bedrock's source is not public. The statements about it come from shipped files and an in-game test, and its open questions are listed in [04](https://github.com/goldeniq-official/Minecraft-Khmer-Font/blob/main/docs/04-bedrock-assessment.md).
 - Font size and weight were judged against Minecraft's default font at one window size (1280 × 720) for Java, and on one Windows laptop screen for Bedrock.
 - Every claim, with its evidence and its limits, is listed in [10](https://github.com/goldeniq-official/Minecraft-Khmer-Font/blob/main/docs/10-claims-and-evidence.md).
@@ -172,8 +174,9 @@ The feedback site lists six posts asking for Khmer.
 | Java Edition design for discussion | https://github.com/goldeniq-official/Minecraft-Khmer-Font/blob/main/docs/03-java-design-proposal.md |
 | Bedrock Edition assessment | https://github.com/goldeniq-official/Minecraft-Khmer-Font/blob/main/docs/04-bedrock-assessment.md |
 | Font selection, licences, size and weight | https://github.com/goldeniq-official/Minecraft-Khmer-Font/blob/main/docs/06-font-selection-and-licensing.md |
-| Demonstration mod: how to install, what was tested | https://github.com/goldeniq-official/Minecraft-Khmer-Font/blob/main/reference-code/khmer-text-mod/README.md |
-| Demonstration mod: the jar (SHA-256 in `dist/SHA256SUMS`) | https://github.com/goldeniq-official/Minecraft-Khmer-Font/raw/main/reference-code/khmer-text-mod/dist/khmer-text-1.0.0-mc26.2.jar |
+| Khmer Text mod: how to install, what was tested | https://github.com/goldeniq-official/Minecraft-Khmer-Font/blob/main/reference-code/khmer-text-mod/README.md |
+| Downloads: the mod and the language packs | https://github.com/goldeniq-official/Minecraft-Khmer-Font/releases |
+| What changed in Java Edition 26.4 and Bedrock Edition 1.26.71 | https://github.com/goldeniq-official/Minecraft-Khmer-Font/blob/main/docs/13-update-java-26.4-bedrock-1.26.71.md |
 | Translations, glossary, style guide, QA | https://github.com/goldeniq-official/Minecraft-Khmer-Font/tree/main/translations |
 | Probe programs on the game's own libraries | https://github.com/goldeniq-official/Minecraft-Khmer-Font/tree/main/reference-code |
 | Screenshots, how each was made, SHA-256 | https://github.com/goldeniq-official/Minecraft-Khmer-Font/tree/main/evidence |
@@ -181,7 +184,7 @@ The feedback site lists six posts asking for Khmer.
 
 ## 10. Terms and contact
 
-Mojang and Microsoft may use this material, royalty-free and without obligation, under [LICENSE.md](https://github.com/goldeniq-official/Minecraft-Khmer-Font/blob/main/LICENSE.md). Mojang would build its own implementation and is under no obligation to use any of it. The author is glad to test pre-release builds with Khmer-speaking players and to organise Khmer reviewers on Crowdin.
+Mojang and Microsoft may use, change and build in the author's material, royalty-free and without asking, under [LICENSE.md](https://github.com/goldeniq-official/Minecraft-Khmer-Font/blob/main/LICENSE.md) §3. The one condition is that the credit "Chhit Sungchhay (GoldenIQ)" is kept. The fonts belong to their makers (Kantumruy Pro: Tep Sovichet and Wei Huang; Battambang: Danh Hong) and come under the SIL Open Font License 1.1 ([NOTICE.md](https://github.com/goldeniq-official/Minecraft-Khmer-Font/blob/main/NOTICE.md)). Mojang would build its own implementation and is under no obligation to use any of it. The author is glad to test pre-release builds with Khmer-speaking players and to organise Khmer reviewers on Crowdin.
 
 Chhit Sungchhay (GoldenIQ) · Minecraft: Golden_IQ · yr.goldeniq@gmail.com · Cambodia
 

@@ -4,6 +4,7 @@
 |---|---|
 | Build examined | Minecraft: Bedrock Edition for Windows (GDK), package 1.26.6501.0 (1.26.65), installed under `C:\XboxGames\Minecraft for Windows\Content` |
 | Method | Reading the shipped data files and the symbol names in the shipped binaries. Bedrock's source code is not public, so this document separates [F] facts read from shipped files from [Q] questions only Mojang can answer. Android, iOS and consoles were not examined. Section 4 records an in-game test on Windows [T]. |
+| Newer version | The file findings below were checked again in 1.26.71 on 17 December 2026 and still hold ([13 §4](13-update-java-26.4-bedrock-1.26.71.md)) |
 
 ## 1. Languages [F]
 
@@ -33,7 +34,7 @@ In `glyph_17.png`, consonants, independent vowels and digits are 16-pixel bitmap
 Bedrock draws its interface with two systems.
 
 1. Legacy JSON UI (`ui/*.json`), drawn by the game's own text renderer from the bitmap and signed-distance-field pages above. `Minecraft.Windows.exe` contains the string `Khmer,Khmr`, the ISO 15924 entry of a script table; this does not indicate shaping.
-2. Ore UI (newer screens), built on Coherent Labs Gameface (`cohtml.WindowsDesktop.dll`) with the Renoir renderer (`RenoirCore.WindowsDesktop.dll`) and its own ICU (`cohtml_icuuc.dll`, `data/icu/full.dat`). `RenoirCore.WindowsDesktop.dll` contains HarfBuzz symbols (`renoir::ThirdParty::hb_shape_plan_execute`, `hb_shape_plan_create_cached2`, `hb_shape_plan_plan`) and HarfBuzz's environment switches (`HB_OPTIONS`, `HB_SHAPER_LIST`). Coherent's public documentation says Gameface uses HarfBuzz when a font has a GPOS table. Whether Bedrock's Gameface build runs HarfBuzz's complex-script shapers for Khmer is not stated publicly [Q1].
+2. Ore UI (newer screens), built on Coherent Labs Gameface (`cohtml.WindowsDesktop.dll`) with the Renoir renderer (`RenoirCore.WindowsDesktop.dll`) and its own ICU (`cohtml_icuuc.dll`, `data/icu/full.dat`). `RenoirCore.WindowsDesktop.dll` contains HarfBuzz symbols (`renoir::ThirdParty::hb_shape_plan_execute`, `hb_shape_plan_create_cached2`, `hb_shape_plan_plan`) and HarfBuzz's environment switches (`HB_OPTIONS`, `HB_SHAPER_LIST`). Coherent's public documentation says Gameface uses HarfBuzz when a font has a GPOS table. Whether Bedrock's Gameface build runs HarfBuzz's complex-script shapers for Khmer is not stated publicly [BQ1].
 
 ```mermaid
 flowchart LR
@@ -117,7 +118,7 @@ A resource pack cannot make any of these changes. Ore UI's fonts and style sheet
 |---|---|
 | R-B1 | A Khmer TrueType font available to every text engine (Battambang, OFL; about 116 KB for the regular weight; or Kantumruy Pro, OFL, where lines are as tight as Java's, see [06 §7](06-font-selection-and-licensing.md)), registered in `font_metadata.json` as a fallback for U+1780–17FF and U+19E0–19FF before `UnicodeFont` ([06](06-font-selection-and-licensing.md)) |
 | R-B2 | Run shaping with HarfBuzz in the legacy text renderer, with itemization by script and font ([03 §3](03-java-design-proposal.md)) |
-| R-B3 | Line breaking with ICU (`km` locale). `data/icu/full.dat` contains `khmerdict.dict` (with `thaidict`, `laodict`, `burmesedict`, `cjdict`); the smaller `partial.dat` contains only `cjdict` and `thaidict`. Which file each platform loads is open [Q3]. |
+| R-B3 | Line breaking with ICU (`km` locale). `data/icu/full.dat` contains `khmerdict.dict` (with `thaidict`, `laodict`, `burmesedict`, `cjdict`); the smaller `partial.dat` contains only `cjdict` and `thaidict`. Which file each platform loads is open [BQ3]. |
 | R-B4 | Cursor and deletion by cluster in every text field. The operating system's keyboard supplies Khmer characters; the client must display and edit them correctly. |
 | R-B5 | Ore UI: shaping already works on Windows (§4). Confirm on the other platforms [BQ1] and use the same Khmer font as the legacy path |
 | R-B6 | `km_KH` in `languages.json`, with professional translation and Khmer community terminology review ([07](07-localization-plan.md)) |

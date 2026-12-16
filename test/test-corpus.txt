@@ -1,5 +1,5 @@
 # Khmer test corpus for Minecraft text rendering (UTF-8, one case per line)
-# Prepared by Chhit Sungchhay (GoldenIQ, Minecraft: Golden_IQ). Cases and expected results: 09-Test-Corpus-and-Acceptance.md
+# Prepared by Chhit Sungchhay (GoldenIQ, Minecraft: Golden_IQ). Cases and expected results: docs/08-test-plan.md
 # Format: ID<TAB>text. Lines starting with # are comments. Invisible characters are noted in the comment above their line.
 
 R01	កេ

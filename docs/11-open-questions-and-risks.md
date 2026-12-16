@@ -6,7 +6,7 @@ This page lists what the report does not settle, and the risks a team adding Khm
 
 | # | Question | Why it matters | Who can answer |
 |---|---|---|---|
-| Q1 | Is the HarfBuzz API in the `lwjgl-freetype` natives a supported dependency, or a by-product of the FreeType build? | The Java design in [03](03-java-design-proposal.md) relies on it. If it is a by-product, Mojang would add `lwjgl-harfbuzz` explicitly. | Java Edition engine team |
+| Q1 | Is the HarfBuzz API in the `lwjgl-freetype` natives a supported dependency, or a by-product of the FreeType build? | The Java design in [03](03-java-design-proposal.md) relies on it. 26.4 still exports it ([13 §2](13-update-java-26.4-bedrock-1.26.71.md)). If it is a by-product, Mojang would need to keep it on purpose or ship HarfBuzz separately. | Java Edition engine team |
 | Q2 | Gameface shapes Khmer on Windows ([04 §4](04-bedrock-assessment.md)). Does it on every platform? | Decides how much of Bedrock needs new shaping work. | Bedrock UI team |
 | Q3 | The older screens and chat bypass that layer ([04 §4](04-bedrock-assessment.md)). Which other paths do (signs, books, name tags)? | Each such path shows unshaped Khmer. | Bedrock rendering team |
 | Q4 | The older text path uses the Khmer bitmap page ([04 §4](04-bedrock-assessment.md)). Should it be replaced by a TrueType font with shaping? | It draws vowels on dotted circles and subscripts in dotted boxes. | Bedrock rendering team |
@@ -17,11 +17,11 @@ This page lists what the report does not settle, and the risks a team adding Khm
 
 | Risk | Effect | Mitigation proposed | Status |
 |---|---|---|---|
-| Text shaping changes layout code used by every language | Regressions in other languages | Pixel comparison of every shipped language before and after ([08](08-test-plan.md)); in the Mazer Client Mod proof of concept English screens were pixel-identical | Method tested in the mod, not in the game |
+| Text shaping changes layout code used by every language | Regressions in other languages | Pixel comparison of every shipped language before and after ([08](08-test-plan.md)); in the Khmer Text mod and in Mazer Client Mod, English screens were pixel-identical | Method tested with the mods, in English only |
 | Wider and taller Khmer text | Clipped buttons and tooltips; lines running into each other | Short labels in the translation; a font that fits the 9-unit line (Kantumruy Pro, measured in the game, [06 §7](06-font-selection-and-licensing.md)); font size tested in the snapshot ([08](08-test-plan.md)) | Tested with the demonstration mod |
 | GUI scale 1 | Khmer shaped but too small to read well (8-pixel em) | A taller line for complex scripts, or suggesting GUI scale 2 or more when Khmer is chosen ([03 §10](03-java-design-proposal.md)) | Open |
-| Line breaking without spaces | Long lines overflow | ICU word breaks, already bundled with Java Edition ([02 §2.4](02-java-root-cause.md)) | Tested outside the game |
-| Text input and cursor | Cursor inside a syllable; deleting half a syllable | Move the cursor by grapheme cluster ([03](03-java-design-proposal.md)) | Tested with the demonstration mod (signs, chat) |
+| Line breaking without spaces | Long lines overflow | ICU word breaks, already bundled with Java Edition ([02 §2.4](02-java-root-cause.md)) | Tested in the game with the Khmer Text mod |
+| Text input and cursor | Cursor inside a syllable; deleting half a syllable | Move the cursor by grapheme cluster ([03](03-java-design-proposal.md)) | Tested with the Khmer Text mod (chat, signs, books) |
 | Chat moderation | Khmer chat is not covered by the profanity filter | A Khmer word list built by native moderators, not machine-translated (section 3) | Open |
 | Narrator | Khmer menus may be read in the wrong voice or not at all | Check platform text-to-speech support for Khmer per platform | Open |
 | Font licence | Licence terms unsuitable for the game | Battambang and Kantumruy Pro are both under the SIL OFL 1.1 with no Reserved Font Name ([06](06-font-selection-and-licensing.md)) | Settled for both fonts |
@@ -30,14 +30,14 @@ This page lists what the report does not settle, and the risks a team adding Khm
 
 ## 3. Moderation
 
-Bedrock ships a profanity word list for chat (`data/profanity_filter.wlist`, Base64-encoded text). In 1.26.65 it has 811 entries and no character from the Khmer block (U+1780–U+17FF). [F] The list is likely only one layer of moderation; server-side filtering was not examined. A Khmer list should be written by native moderators who know current slang. A machine translation of the English list would block ordinary words and miss real abuse, so this repository does not provide one. The author can help recruit reviewers from Khmer Minecraft communities.
+Bedrock ships a profanity word list for chat (`data/profanity_filter.wlist`, Base64-encoded text). In 1.26.65 it has 811 entries, in 1.26.71 it has 771, and neither has a character from the Khmer block (U+1780–U+17FF). [F] The list is likely only one layer of moderation; server-side filtering was not examined. A Khmer list should be written by native moderators who know current slang. A machine translation of the English list would block ordinary words and miss real abuse, so this repository does not provide one. The author can help recruit reviewers from Khmer Minecraft communities.
 
 ## 4. Product boundaries
 
 This report covers:
 
-- Minecraft: Java Edition 26.2;
-- Minecraft: Bedrock Edition 1.26.65 for Windows, examined through its installed files.
+- Minecraft: Java Edition 26.2 and 26.4;
+- Minecraft: Bedrock Edition 1.26.65 and 1.26.71 for Windows, examined through their installed files.
 
 It does not cover:
 
