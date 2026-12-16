@@ -1,4 +1,4 @@
-﻿Term [en],Term [km],Status
+Term [en],Term [km],Status
 %1$s Betty,Betty %1$s,proposal
 %1$s Blockfish,Blockfish %1$s,proposal
 %1$s Brinely,Brinely %1$s,proposal
@@ -25,6 +25,8 @@
 %1$s-%2$s SunStreak,SunStreak %1$s-%2$s,proposal
 %s component(s),សមាសធាតុ %s,proposal
 %s's Head,ក្បាលរបស់ %s,proposal
+Abandoned Camp Map,ផែនទីជំរំបោះបង់ចោល,proposal
+Abandoned Campsite Map,ផែនទីទីតាំងជំរំបោះបង់ចោល,proposal
 Absorption,ការស្រូបយក,proposal
 Acacia Boat,ទូកឈើអាកាស្យា,proposal
 Acacia Boat with Chest,ទូកឈើអាកាស្យាមានហិប,proposal
@@ -65,6 +67,7 @@ Amethyst Cluster,ចង្កោមត្បូងអាមេទីស្ត,pr
 Amethyst Material,សម្ភារៈត្បូងអាមេទីស្ត,proposal
 Amethyst Shard,បំណែកត្បូងអាមេទីស្ត,proposal
 Ammonia,អាម៉ូញាក់,proposal
+Ancient City Map,ផែនទីទីក្រុងបុរាណ,proposal
 Ancient Debris,កម្ទេចបុរាណ,proposal
 Andesite,ថ្មអង់ដេស៊ីត,proposal
 Andesite Double Slab,បន្ទះទ្វេថ្មអង់ដេស៊ីត,proposal
@@ -143,12 +146,14 @@ Banner,ទង់,proposal
 Banner Pattern,លំនាំទង់,proposal
 Barium,បារ្យូម,proposal
 Barium Sulfate,ស៊ុលហ្វាតបារ្យ៉ូម,proposal
+Barrel,ធុង,proposal
 Barrier,របាំង,proposal
 Basalt,ថ្មបាសាល់,proposal
 Basalt Deltas,ដីសណ្ដថ្មបាសាល់,proposal
 Bat,ប្រចៀវ,proposal
 Bat Spawn Egg,ពងបង្កើតប្រចៀវ,proposal
 Beach,ឆ្នេរ,proposal
+Beacon,ប៉មពន្លឺ,proposal
 Bed,គ្រែ,proposal
 Bedrock,ថ្មគ្រឹះ,proposal
 Bee,ឃ្មុំ,proposal
@@ -225,6 +230,7 @@ Blackstone Stairs,ជណ្ដើរថ្មខ្មៅ,proposal
 Blackstone Wall,ជញ្ជាំងថ្មខ្មៅ,proposal
 Blade Pottery Shard,បំណែកក្អមកាំបិត,proposal
 Blade Pottery Sherd,បំណែកក្អមកាំបិត,proposal
+Blast Furnace,ឡរំលាយ,proposal
 Blast Protection,ការពារការផ្ទុះ,proposal
 Blaze,Blaze,proposal
 Blaze Powder,ម្សៅ Blaze,proposal
@@ -318,12 +324,14 @@ Breeze Rod,ដង Breeze,proposal
 Breeze Spawn Egg,ពងបង្កើត Breeze,proposal
 Brewer Pottery Shard,បំណែកក្អមអ្នកផ្សំថ្នាំ,proposal
 Brewer Pottery Sherd,បំណែកក្អមអ្នកផ្សំថ្នាំ,proposal
+Brewing Stand,ជើងចម្រាញ់ថ្នាំ,proposal
 Brick,ដុំឥដ្ឋ,proposal
 Brick Double Slab,បន្ទះទ្វេឥដ្ឋ,proposal
 Brick Slab,បន្ទះឥដ្ឋ,proposal
 Brick Stairs,ជណ្ដើរឥដ្ឋ,proposal
 Brick Wall,ជញ្ជាំងឥដ្ឋ,proposal
 Bricks,ឥដ្ឋ,proposal
+Brittle Ice,ទឹកកកស្រួយ,proposal
 Bromine,ប្រូម,proposal
 Brown,ត្នោត,proposal
 Brown Balloon,ប៉េងប៉ោងត្នោត,proposal
@@ -373,6 +381,7 @@ Budding Amethyst,ត្បូងអាមេទីស្តដុះពន្ល
 Bundle,កាបូប,proposal
 Buried Ancient City Map,ផែនទីទីក្រុងបុរាណកប់,proposal
 Buried Mineshaft Map,ផែនទីរូងរ៉ែកប់,proposal
+Buried Treasure Map,ផែនទីកំណប់កប់,proposal
 Buried Trial Chambers Map,ផែនទីបន្ទប់សាកល្បងកប់,proposal
 Burn Pottery Shard,បំណែកក្អមឆេះ,proposal
 Burn Pottery Sherd,បំណែកក្អមឆេះ,proposal
@@ -401,6 +410,10 @@ Cake with Red Candle,នំខេកមានទៀនក្រហម,proposal
 Cake with White Candle,នំខេកមានទៀនស,proposal
 Cake with Yellow Candle,នំខេកមានទៀនលឿង,proposal
 Calcite,ថ្មកាល់ស៊ីត,proposal
+Calcite Pillar,សសរថ្មកាល់ស៊ីត,proposal
+Calcite Slab,បន្ទះថ្មកាល់ស៊ីត,proposal
+Calcite Stairs,ជណ្ដើរថ្មកាល់ស៊ីត,proposal
+Calcite Wall,ជញ្ជាំងថ្មកាល់ស៊ីត,proposal
 Calcium,កាល់ស្យូម,proposal
 Calcium Bromide,ប្រូមួកាល់ស្យូម,proposal
 Calcium Chloride,ក្លរួកាល់ស្យូម,proposal
@@ -422,6 +435,7 @@ Carpet,កម្រាលព្រំ,proposal
 Carrot,ការ៉ុត,proposal
 Carrot on a Stick,ការ៉ុតលើដងឈើ,proposal
 Carrots,ការ៉ុត,proposal
+Cartography Table,តុគូរផែនទី,proposal
 Carved Pumpkin,ល្ពៅឆ្លាក់,proposal
 Cat,ឆ្មា,proposal
 Cat Spawn Egg,ពងបង្កើតឆ្មា,proposal
@@ -466,6 +480,7 @@ Cherry Trapdoor,ទ្វារកម្រាលឈើសាគូរ៉ា,pro
 Cherry Wall Hanging Sign,ផ្លាកសញ្ញាព្យួរឈើសាគូរ៉ាជាប់ជញ្ជាំង,proposal
 Cherry Wall Sign,ផ្លាកសញ្ញាឈើសាគូរ៉ាជាប់ជញ្ជាំង,proposal
 Cherry Wood,ឈើសាគូរ៉ា,proposal
+Chest,ហិប,proposal
 Chichlid,ត្រីស៊ីក្លីដ,proposal
 Chicken,មាន់,proposal
 Chicken Spawn Egg,ពងបង្កើតមាន់,proposal
@@ -475,12 +490,14 @@ Chiseled Cinnabar,ថ្មស៊ីណាបារឆ្លាក់,proposal
 Chiseled Copper,ស្ពាន់ឆ្លាក់,proposal
 Chiseled Deepslate,ថ្មស្លេតជ្រៅឆ្លាក់,proposal
 Chiseled Nether Bricks,ឥដ្ឋ Nether ឆ្លាក់,proposal
+Chiseled Packed Ice,ទឹកកកហាប់ឆ្លាក់,proposal
 Chiseled Polished Blackstone,ថ្មខ្មៅខាត់រលោងឆ្លាក់,proposal
 Chiseled Purpur,Purpur ឆ្លាក់,proposal
 Chiseled Quartz Block,ប្លុកថ្មក្វាតឆ្លាក់,proposal
 Chiseled Red Sandstone,ថ្មខ្សាច់ក្រហមឆ្លាក់,proposal
 Chiseled Resin Bricks,ឥដ្ឋជ័រឆ្លាក់,proposal
 Chiseled Sandstone,ថ្មខ្សាច់ឆ្លាក់,proposal
+Chiseled Soulshale,Soulshale ឆ្លាក់,proposal
 Chiseled Stone Bricks,ឥដ្ឋថ្មឆ្លាក់,proposal
 Chiseled Sulfur,ថ្មស្ពាន់ធ័រឆ្លាក់,proposal
 Chiseled Tuff,ថ្មធូហ្វឆ្លាក់,proposal
@@ -664,6 +681,7 @@ Damaged Anvil,ទ្រនាប់ដែកខូច,proposal
 Dandelion,ផ្កាដាន់ដេលីយ៉ុង,proposal
 Danger Pottery Shard,បំណែកក្អមគ្រោះថ្នាក់,proposal
 Danger Pottery Sherd,បំណែកក្អមគ្រោះថ្នាក់,proposal
+Dappled Forest,ព្រៃពន្លឺអុចៗ,proposal
 Dappled Forest Camp Map,ផែនទីជំរំព្រៃពន្លឺអុចៗ,proposal
 Dark Forest,ព្រៃងងឹត,proposal
 Dark Oak Boat,ទូកឈើអុកខ្មៅ,proposal
@@ -777,6 +795,7 @@ Dirt Path,ផ្លូវដី,proposal
 Disabled in Peaceful,បិទនៅក្នុងរបៀបសន្តិភាព,proposal
 Disabled item,វត្ថុត្រូវបានបិទ,proposal
 Disc Fragment,បំណែកថាស,proposal
+Dispenser,ម៉ាស៊ីនបាញ់វត្ថុ,proposal
 Do not use unless you know the exact contents!,កុំប្រើ លុះត្រាតែអ្នកដឹងច្បាស់ពីខ្លឹមសាររបស់វា!,proposal
 Dolphin,ផ្សោត,proposal
 Dolphin Spawn Egg,ពងបង្កើតផ្សោត,proposal
@@ -794,6 +813,7 @@ Dried Kelp,សារាយសមុទ្រស្ងួត,proposal
 Dried Kelp Block,ប្លុកសារាយសមុទ្រស្ងួត,proposal
 Dripstone Block,ប្លុកថ្មស្រក់,proposal
 Dripstone Caves,រូងភ្នំថ្មស្រក់,proposal
+Dropper,ម៉ាស៊ីនទម្លាក់វត្ថុ,proposal
 Drowned,Drowned,proposal
 Drowned Spawn Egg,ពងបង្កើត Drowned,proposal
 Dubnium,ឌុបញ៉ូម,proposal
@@ -833,6 +853,7 @@ End Stone Brick Slab,បន្ទះឥដ្ឋថ្ម End,proposal
 End Stone Brick Stairs,ជណ្ដើរឥដ្ឋថ្ម End,proposal
 End Stone Brick Wall,ជញ្ជាំងឥដ្ឋថ្ម End,proposal
 End Stone Bricks,ឥដ្ឋថ្ម End,proposal
+Ender Chest,ហិប Ender,proposal
 Ender Crystal,គ្រីស្តាល់ Ender,proposal
 Ender Dragon,នាគ Ender,proposal
 Ender Dragon Spawn Egg,ពងបង្កើតនាគ Ender,proposal
@@ -895,6 +916,7 @@ Fire Coral Block,ប្លុកផ្កាថ្មភ្លើង,proposal
 Fire Coral Fan,ផ្កាថ្មស្លឹកផ្លិតភ្លើង,proposal
 Fire Coral Wall Fan,ផ្កាថ្មស្លឹកផ្លិតភ្លើងជាប់ជញ្ជាំង,proposal
 Fire Protection,ការពារភ្លើង,proposal
+Fire Resistance,ធន់នឹងភ្លើង,proposal
 Fireball,គ្រាប់ភ្លើង,proposal
 Firefly Bush,គុម្ពោតអំពិលអំពែក,proposal
 Firework Rocket,កាំជ្រួច,proposal
@@ -941,6 +963,7 @@ Frosted Ice,ទឹកកកស្ដើង,proposal
 Frozen Ocean,មហាសមុទ្រកក,proposal
 Frozen Peaks,កំពូលភ្នំកក,proposal
 Frozen River,ទន្លេកក,proposal
+Furnace,ឡដុត,proposal
 Gadolinium,ហ្គាដូលីញ៉ូម,proposal
 Gallium,ហ្គាល្យូម,proposal
 Garbage,សំរាម,proposal
@@ -1101,11 +1124,12 @@ Hardened Yellow Stained Glass,កញ្ចក់ពណ៌លឿងរឹង,prop
 Hardened Yellow Stained Glass Pane,បន្ទះកញ្ចក់ពណ៌លឿងរឹង,proposal
 Harness,ខ្សែស្ពាយ,proposal
 Hassium,ហាស្យូម,proposal
+Haste,ភាពរហ័ស,proposal
 Hay Bale,កញ្ចប់ចំបើង,proposal
 Health Boost,ការបង្កើនសុខភាព,proposal
-Heart of the Sea,បេះដូងសមុទ្រ,proposal
 Heart Pottery Shard,បំណែកក្អមបេះដូង,proposal
 Heart Pottery Sherd,បំណែកក្អមបេះដូង,proposal
+Heart of the Sea,បេះដូងសមុទ្រ,proposal
 Heartbreak Pottery Shard,បំណែកក្អមបេះដូងបែក,proposal
 Heartbreak Pottery Sherd,បំណែកក្អមបេះដូងបែក,proposal
 Heat Block,ប្លុកកំដៅ,proposal
@@ -1130,23 +1154,27 @@ Horse Spawn Egg,ពងបង្កើតសេះ,proposal
 Host Armor Trim,ការលម្អគ្រឿងការពារម្ចាស់ផ្ទះ,proposal
 Howl Pottery Shard,បំណែកក្អមលូ,proposal
 Howl Pottery Sherd,បំណែកក្អមលូ,proposal
+Hunger,ភាពឃ្លាន,proposal
 Husk,Husk,proposal
 Husk Spawn Egg,ពងបង្កើត Husk,proposal
 Hydrogen,អ៊ីដ្រូសែន,proposal
 Hydrogen Peroxide,ពែរអុកស៊ីតអ៊ីដ្រូសែន,proposal
 Hypochlorite,អ៊ីប៉ូក្លរីត,proposal
 I,I,proposal
+II,II,proposal
+III,III,proposal
+IV,IV,proposal
+IX,IX,proposal
 Ice,ទឹកកក,proposal
 Ice Ball,ដុំទឹកកក,proposal
 Ice Bomb,គ្រាប់បែកទឹកកក,proposal
+Ice Caves,រូងភ្នំទឹកកក,proposal
 Ice Crystal,គ្រីស្តាល់ទឹកកក,proposal
 Ice Mountains,ភ្នំទឹកកក,proposal
 Ice Plains,វាលទឹកកក,proposal
 Ice Plains Spikes,វាលទឹកកកមានបង្គោល,proposal
 Ice Spikes,បង្គោលទឹកកក,proposal
 Icicle,ទឹកកកស្រួច,proposal
-II,II,proposal
-III,III,proposal
 Illusioner,Illusioner,proposal
 Impaling,ចាក់ទម្លុះ,proposal
 Indium,អាំងដ្យូម,proposal
@@ -1164,8 +1192,10 @@ Infested Stone Bricks,ឥដ្ឋថ្មជ្រកសត្វល្អិ�
 Infinity,អនន្ត,proposal
 Ink Sac,ថង់ទឹកខ្មៅ,proposal
 Instant Damage,ការខូចខាតភ្លាមៗ,proposal
+Instant Health,សុខភាពភ្លាមៗ,proposal
 Intangible,មិនអាចប៉ះបាន,proposal
 Interaction,អន្តរកម្ម,proposal
+Invisibility,ភាពមើលមិនឃើញ,proposal
 Invisible Bedrock,ថ្មគ្រឹះមើលមិនឃើញ,proposal
 Iodine,អ៊ីយ៉ូត,proposal
 Iridium,អ៊ីរីដ្យូម,proposal
@@ -1196,12 +1226,11 @@ Iron Trapdoor,ទ្វារកម្រាលដែក,proposal
 Item,វត្ថុ,proposal
 Item Display,ការបង្ហាញវត្ថុ,proposal
 Item Frame,ស៊ុមវត្ថុ,proposal
-IV,IV,proposal
-IX,IX,proposal
 Jack o'Lantern,គោមល្ពៅ,proposal
 Jagged Peaks,កំពូលភ្នំស្រួច,proposal
 Jigsaw Block,ប្លុកផ្គុំ,proposal
 Jukebox,ប្រអប់ចាក់ថាស,proposal
+Jump Boost,លោតខ្ពស់,proposal
 Jump Strength,កម្លាំងលោត,proposal
 Jungle,ព្រៃស្រោង,proposal
 Jungle Boat,ទូកឈើព្រៃស្រោង,proposal
@@ -1211,6 +1240,7 @@ Jungle Door,ទ្វារឈើព្រៃស្រោង,proposal
 Jungle Double Slab,បន្ទះទ្វេឈើព្រៃស្រោង,proposal
 Jungle Edge,គែមព្រៃស្រោង,proposal
 Jungle Edge Mutated,គែមព្រៃស្រោងប្រែប្រួល,proposal
+Jungle Explorer Map,ផែនទីអ្នករុករកព្រៃស្រោង,proposal
 Jungle Fence,របងឈើព្រៃស្រោង,proposal
 Jungle Fence Gate,ទ្វាររបងឈើព្រៃស្រោង,proposal
 Jungle Hanging Sign,ផ្លាកសញ្ញាព្យួរឈើព្រៃស្រោង,proposal
@@ -1320,8 +1350,8 @@ Light Weighted Pressure Plate,បន្ទះសង្កត់ស្រាល,p
 Lightning Bolt,ផ្លេកបន្ទោរ,proposal
 Lightning Rod,បង្គោលចាប់រន្ទះ,proposal
 Lilac,ផ្កាលីឡាក់,proposal
-Lily of the Valley,ផ្កាលីលីជ្រលងភ្នំ,proposal
 Lily Pad,ស្លឹកឈូក,proposal
+Lily of the Valley,ផ្កាលីលីជ្រលងភ្នំ,proposal
 Lime,បៃតងខ្ចី,proposal
 Lime Balloon,ប៉េងប៉ោងបៃតងខ្ចី,proposal
 Lime Banner,ទង់បៃតងខ្ចី,proposal
@@ -1368,11 +1398,11 @@ Lingering Potion of Slow Falling,ថ្នាំវេទមន្តជាប�
 Lingering Potion of Slowness,ថ្នាំវេទមន្តជាប់យូរភាពយឺត,proposal
 Lingering Potion of Strength,ថ្នាំវេទមន្តជាប់យូរកម្លាំង,proposal
 Lingering Potion of Swiftness,ថ្នាំវេទមន្តជាប់យូរល្បឿន,proposal
-Lingering Potion of the Turtle Master,ថ្នាំវេទមន្តជាប់យូរមេអណ្ដើក,proposal
 Lingering Potion of Water Breathing,ថ្នាំវេទមន្តជាប់យូរដកដង្ហើមក្នុងទឹក,proposal
 Lingering Potion of Weakness,ថ្នាំវេទមន្តជាប់យូរភាពខ្សោយ,proposal
 Lingering Potion of Weaving,ថ្នាំវេទមន្តជាប់យូរការត្បាញ,proposal
 Lingering Potion of Wind Charging,ថ្នាំវេទមន្តជាប់យូរផ្ទុកខ្យល់,proposal
+Lingering Potion of the Turtle Master,ថ្នាំវេទមន្តជាប់យូរមេអណ្ដើក,proposal
 Lingering Thick Potion,ថ្នាំវេទមន្តជាប់យូរខាប់,proposal
 Lingering Water Bottle,ដបទឹកជាប់យូរ,proposal
 Lit Blast Furnace,ឡរំលាយកំពុងឆេះ,proposal
@@ -1392,6 +1422,7 @@ Lodestone,ថ្មមេដែក,proposal
 Lodestone Compass,ត្រីវិស័យថ្មមេដែក,proposal
 Log,កំណាត់ឈើ,proposal
 Long Mundane Potion,ថ្នាំវេទមន្តធម្មតារយៈពេលវែង,proposal
+Loom,កីត្បាញ,proposal
 Looting,រឹបយក,proposal
 Loyalty,ភក្ដីភាព,proposal
 Luck,សំណាង,proposal
@@ -1501,6 +1532,7 @@ Minecart with Monster Spawner,រទេះរ៉ែមានឧបករណ៍�
 Minecart with TNT,រទេះរ៉ែមាន TNT,proposal
 Miner Pottery Shard,បំណែកក្អមអ្នករុករ៉ែ,proposal
 Miner Pottery Sherd,បំណែកក្អមអ្នករុករ៉ែ,proposal
+Mineshaft Map,ផែនទីរូងរ៉ែ,proposal
 Mining Efficiency,ប្រសិទ្ធភាពជីក,proposal
 Mining Fatigue,ភាពនឿយហត់ពេលជីក,proposal
 Mob Follow Range,ចម្ងាយដេញតាមរបស់សត្វ,proposal
@@ -1547,6 +1579,9 @@ Mushroom Stem,ដើមផ្សិត,proposal
 Mushroom Stew,សម្លផ្សិត,proposal
 Music Disc,ថាសចម្រៀង,proposal
 Mycelium,ដីសរសៃផ្សិត,proposal
+NBT: %s tag(s),NBT: ស្លាក %s,proposal
+NPC,NPC,proposal
+NPC Spawn Egg,ពងបង្កើត NPC,proposal
 Name Tag,ស្លាកឈ្មោះ,proposal
 Name Tag Distance,ចម្ងាយស្លាកឈ្មោះ,proposal
 Name Tag Score Distance,ចម្ងាយពិន្ទុលើស្លាកឈ្មោះ,proposal
@@ -1554,7 +1589,6 @@ Nausea,ចង្អោរ,proposal
 Nautilus,ណូទីឡុស,proposal
 Nautilus Shell,សំបកណូទីឡុស,proposal
 Nautilus Spawn Egg,ពងបង្កើតណូទីឡុស,proposal
-NBT: %s tag(s),NBT: ស្លាក %s,proposal
 Neodymium,នេអូឌីម,proposal
 Neon,ណេអុង,proposal
 Neptunium,នេបទូញ៉ូម,proposal
@@ -1594,6 +1628,7 @@ Netherite Sword,ដាវ Netherite,proposal
 Netherite Upgrade,ការដំឡើង Netherite,proposal
 Netherrack,ថ្ម Nether,proposal
 Nickel,នីកែល,proposal
+Night Vision,មើលឃើញពេលយប់,proposal
 Nihonium,នីហូញ៉ូម,proposal
 Niobium,នីអូប្យូម,proposal
 Nitrogen,អាសូត,proposal
@@ -1601,8 +1636,6 @@ No Effects,គ្មានឥទ្ធិពល,proposal
 Nobelium,ណូបែល្យូម,proposal
 Non Player Character,តួអង្គមិនមែនអ្នកលេង,proposal
 Note Block,ប្លុកតន្ត្រី,proposal
-NPC,NPC,proposal
-NPC Spawn Egg,ពងបង្កើត NPC,proposal
 Oak Boat,ទូកឈើអុក,proposal
 Oak Boat with Chest,ទូកឈើអុកមានហិប,proposal
 Oak Button,ប៊ូតុងឈើអុក,proposal
@@ -1627,6 +1660,7 @@ Oak Wood,ឈើអុក,proposal
 Observer,ឧបករណ៍សង្កេត,proposal
 Obsidian,ថ្មអុបស៊ីឌៀន,proposal
 Ocean,មហាសមុទ្រ,proposal
+Ocean Explorer Map,ផែនទីអ្នករុករកមហាសមុទ្រ,proposal
 Ocean Monument Map,ផែនទីវិមានសមុទ្រ,proposal
 Ocelot,អូសេឡុត,proposal
 Ocelot Spawn Egg,ពងបង្កើតអូសេឡុត,proposal
@@ -1692,6 +1726,10 @@ Oxidized Lightning Rod,បង្គោលចាប់រន្ទះច្រែ
 Oxygen,អុកស៊ីសែន,proposal
 Oxygen Bonus,អុកស៊ីសែនបន្ថែម,proposal
 Packed Ice,ទឹកកកហាប់,proposal
+Packed Ice Brick Slab,បន្ទះឥដ្ឋទឹកកកហាប់,proposal
+Packed Ice Brick Stairs,ជណ្ដើរឥដ្ឋទឹកកកហាប់,proposal
+Packed Ice Brick Wall,ជញ្ជាំងឥដ្ឋទឹកកកហាប់,proposal
+Packed Ice Bricks,ឥដ្ឋទឹកកកហាប់,proposal
 Packed Mud,ភក់ហាប់,proposal
 Painting,គំនូរ,proposal
 Pale Garden,សួនស្លេក,proposal
@@ -1795,6 +1833,7 @@ Plum,ស្វាយចាស់,proposal
 Plutonium,ប្លុយតូញ៉ូម,proposal
 Podzol,ដីស្លឹករលួយ,proposal
 Pointed Dripstone,ថ្មស្រក់ស្រួច,proposal
+Poison,ពុល,proposal
 Poisonous Potato,ដំឡូងបារាំងពុល,proposal
 Polar Bear,ខ្លាឃ្មុំស,proposal
 Polar Bear Spawn Egg,ពងបង្កើតខ្លាឃ្មុំស,proposal
@@ -1815,6 +1854,14 @@ Polished Blackstone Pressure Plate,បន្ទះសង្កត់ថ្មខ
 Polished Blackstone Slab,បន្ទះថ្មខ្មៅខាត់រលោង,proposal
 Polished Blackstone Stairs,ជណ្ដើរថ្មខ្មៅខាត់រលោង,proposal
 Polished Blackstone Wall,ជញ្ជាំងថ្មខ្មៅខាត់រលោង,proposal
+Polished Calcite,ថ្មកាល់ស៊ីតខាត់រលោង,proposal
+Polished Calcite Brick Slab,បន្ទះឥដ្ឋថ្មកាល់ស៊ីតខាត់រលោង,proposal
+Polished Calcite Brick Stairs,ជណ្ដើរឥដ្ឋថ្មកាល់ស៊ីតខាត់រលោង,proposal
+Polished Calcite Brick Wall,ជញ្ជាំងឥដ្ឋថ្មកាល់ស៊ីតខាត់រលោង,proposal
+Polished Calcite Bricks,ឥដ្ឋថ្មកាល់ស៊ីតខាត់រលោង,proposal
+Polished Calcite Slab,បន្ទះថ្មកាល់ស៊ីតខាត់រលោង,proposal
+Polished Calcite Stairs,ជណ្ដើរថ្មកាល់ស៊ីតខាត់រលោង,proposal
+Polished Calcite Wall,ជញ្ជាំងថ្មកាល់ស៊ីតខាត់រលោង,proposal
 Polished Cinnabar,ថ្មស៊ីណាបារខាត់រលោង,proposal
 Polished Cinnabar Double Slab,បន្ទះទ្វេថ្មស៊ីណាបារខាត់រលោង,proposal
 Polished Cinnabar Slab,បន្ទះថ្មស៊ីណាបារខាត់រលោង,proposal
@@ -1853,6 +1900,7 @@ Poplar Double Slab,បន្ទះទ្វេឈើប៉ុបឡា,proposal
 Poplar Fence,របងឈើប៉ុបឡា,proposal
 Poplar Fence Gate,ទ្វាររបងឈើប៉ុបឡា,proposal
 Poplar Hanging Sign,ផ្លាកសញ្ញាព្យួរឈើប៉ុបឡា,proposal
+Poplar Leaves,ស្លឹកប៉ុបឡា,proposal
 Poplar Log,កំណាត់ឈើប៉ុបឡា,proposal
 Poplar Planks,ក្ដារឈើប៉ុបឡា,proposal
 Poplar Pressure Plate,បន្ទះសង្កត់ឈើប៉ុបឡា,proposal
@@ -1862,6 +1910,7 @@ Poplar Sign,ផ្លាកសញ្ញាឈើប៉ុបឡា,proposal
 Poplar Slab,បន្ទះឈើប៉ុបឡា,proposal
 Poplar Stairs,ជណ្ដើរឈើប៉ុបឡា,proposal
 Poplar Trapdoor,ទ្វារកម្រាលឈើប៉ុបឡា,proposal
+Poplar Wall Hanging Sign,ផ្លាកសញ្ញាព្យួរឈើប៉ុបឡាជាប់ជញ្ជាំង,proposal
 Poplar Wall Sign,ផ្លាកសញ្ញាឈើប៉ុបឡាជាប់ជញ្ជាំង,proposal
 Poplar Wood,ឈើប៉ុបឡា,proposal
 Popped Chorus Fruit,ផ្លែ Chorus លីង,proposal
@@ -1892,11 +1941,11 @@ Potion of Slow Falling,ថ្នាំវេទមន្តការធ្លា
 Potion of Slowness,ថ្នាំវេទមន្តភាពយឺត,proposal
 Potion of Strength,ថ្នាំវេទមន្តកម្លាំង,proposal
 Potion of Swiftness,ថ្នាំវេទមន្តល្បឿន,proposal
-Potion of the Turtle Master,ថ្នាំវេទមន្តមេអណ្ដើក,proposal
 Potion of Water Breathing,ថ្នាំវេទមន្តដកដង្ហើមក្នុងទឹក,proposal
 Potion of Weakness,ថ្នាំវេទមន្តភាពខ្សោយ,proposal
 Potion of Weaving,ថ្នាំវេទមន្តការត្បាញ,proposal
 Potion of Wind Charging,ថ្នាំវេទមន្តផ្ទុកខ្យល់,proposal
+Potion of the Turtle Master,ថ្នាំវេទមន្តមេអណ្ដើក,proposal
 Potted Acacia Sapling,កូនឈើអាកាស្យាក្នុងផើង,proposal
 Potted Allium,ផ្កាអាលីយ៉ុមក្នុងផើង,proposal
 Potted Azalea,ដើមអាហ្សាលាក្នុងផើង,proposal
@@ -1926,6 +1975,7 @@ Potted Orange Tulip,ផ្កាធុយលីបទឹកក្រូចក្
 Potted Oxeye Daisy,ផ្កាដេហ្ស៊ីភ្នែកគោក្នុងផើង,proposal
 Potted Pale Oak Sapling,កូនឈើអុកស្លេកក្នុងផើង,proposal
 Potted Pink Tulip,ផ្កាធុយលីបផ្កាឈូកក្នុងផើង,proposal
+Potted Poplar Sapling,កូនឈើប៉ុបឡាក្នុងផើង,proposal
 Potted Poppy,ផ្កាអាភៀនក្នុងផើង,proposal
 Potted Red Mushroom,ផ្សិតក្រហមក្នុងផើង,proposal
 Potted Red Tulip,ផ្កាធុយលីបក្រហមក្នុងផើង,proposal
@@ -2092,6 +2142,7 @@ Redstone Wall Torch,ចន្លុះ Redstone ជាប់ជញ្ជាំ�
 Redstone Wire,ខ្សែ Redstone,proposal
 Redwood Taiga Hills Mutated,កូនភ្នំតៃហ្គាឈើក្រហមប្រែប្រួល,proposal
 Redwood Taiga Mutated,តៃហ្គាឈើក្រហមប្រែប្រួល,proposal
+Regeneration,ការស្ដារសុខភាព,proposal
 Reinforced Deepslate,ថ្មស្លេតជ្រៅពង្រឹង,proposal
 Repeating Command Block,ប្លុកពាក្យបញ្ជាដដែលៗ,proposal
 Resin Brick,ដុំឥដ្ឋជ័រ,proposal
@@ -2102,6 +2153,7 @@ Resin Brick Wall,ជញ្ជាំងឥដ្ឋជ័រ,proposal
 Resin Bricks,ឥដ្ឋជ័រ,proposal
 Resin Clump,ដុំជ័រ,proposal
 Resin Material,សម្ភារៈជ័រ,proposal
+Resistance,ភាពធន់,proposal
 Respawn Anchor,យុថ្កាកើតឡើងវិញ,proposal
 Respawn point set,បានកំណត់ចំណុចកើតឡើងវិញ,proposal
 Respiration,ការដកដង្ហើម,proposal
@@ -2172,9 +2224,11 @@ Short Grass,ស្មៅខ្លី,proposal
 Shroomlight,ពន្លឺផ្សិត,proposal
 Shrub,គុម្ពោត,proposal
 Shulker,Shulker,proposal
+Shulker Box,ប្រអប់ Shulker,proposal
 Shulker Bullet,គ្រាប់ Shulker,proposal
 Shulker Shell,សំបក Shulker,proposal
 Shulker Spawn Egg,ពងបង្កើត Shulker,proposal
+Sign,ផ្លាកសញ្ញា,proposal
 Silence Armor Trim,ការលម្អគ្រឿងការពារភាពស្ងាត់ស្ងៀម,proposal
 Silicon,ស៊ីលីស្យូម,proposal
 Silk Touch,ប៉ះដូចសូត្រ,proposal
@@ -2198,6 +2252,7 @@ Slime Block,ប្លុក Slime,proposal
 Slime Spawn Egg,ពងបង្កើត Slime,proposal
 Slimeball,ដុំ Slime,proposal
 Slow Falling,ការធ្លាក់យឺត,proposal
+Slowness,ភាពយឺត,proposal
 Small Amethyst Bud,ពន្លកត្បូងអាមេទីស្តតូច,proposal
 Small Dripleaf,ស្លឹកស្រក់តូច,proposal
 Small End Islands,កោះតូចៗ End,proposal
@@ -2205,6 +2260,7 @@ Small Fireball,គ្រាប់ភ្លើងតូច,proposal
 Smite,ទណ្ឌកម្ម,proposal
 Smithing Table,តុជាងដែក,proposal
 Smithing Template,គំរូជាងដែក,proposal
+Smoker,ឡជក់ផ្សែង,proposal
 Smooth Basalt,ថ្មបាសាល់រលូន,proposal
 Smooth Quartz Block,ប្លុកថ្មក្វាតរលូន,proposal
 Smooth Quartz Double Slab,បន្ទះទ្វេថ្មក្វាតរលូន,proposal
@@ -2232,6 +2288,10 @@ Snout Armor Trim,ការលម្អគ្រឿងការពារច្រ
 Snout Banner Pattern,លំនាំទង់ច្រមុះ,proposal
 Snow,ព្រិល,proposal
 Snow Block,ប្លុកព្រិល,proposal
+Snow Brick Slab,បន្ទះឥដ្ឋព្រិល,proposal
+Snow Brick Stairs,ជណ្ដើរឥដ្ឋព្រិល,proposal
+Snow Brick Wall,ជញ្ជាំងឥដ្ឋព្រិល,proposal
+Snow Bricks,ឥដ្ឋព្រិល,proposal
 Snow Golem,Golem ព្រិល,proposal
 Snow Golem Spawn Egg,ពងបង្កើត Golem ព្រិល,proposal
 Snowball,ដុំព្រិល,proposal
@@ -2260,6 +2320,7 @@ Soulsand Valley,ជ្រលងខ្សាច់ព្រលឹង,proposal
 Sparse Jungle,ព្រៃស្រោងស្រើប,proposal
 Spawn Egg,ពងបង្កើត,proposal
 Spectral Arrow,ព្រួញពន្លឺ,proposal
+Speed,ល្បឿន,proposal
 Spider,ពីងពាង,proposal
 Spider Eye,ភ្នែកពីងពាង,proposal
 Spider Spawn Egg,ពងបង្កើតពីងពាង,proposal
@@ -2284,11 +2345,11 @@ Splash Potion of Slow Falling,ថ្នាំវេទមន្តបោះក�
 Splash Potion of Slowness,ថ្នាំវេទមន្តបោះភាពយឺត,proposal
 Splash Potion of Strength,ថ្នាំវេទមន្តបោះកម្លាំង,proposal
 Splash Potion of Swiftness,ថ្នាំវេទមន្តបោះល្បឿន,proposal
-Splash Potion of the Turtle Master,ថ្នាំវេទមន្តបោះមេអណ្ដើក,proposal
 Splash Potion of Water Breathing,ថ្នាំវេទមន្តបោះដកដង្ហើមក្នុងទឹក,proposal
 Splash Potion of Weakness,ថ្នាំវេទមន្តបោះភាពខ្សោយ,proposal
 Splash Potion of Weaving,ថ្នាំវេទមន្តបោះការត្បាញ,proposal
 Splash Potion of Wind Charging,ថ្នាំវេទមន្តបោះផ្ទុកខ្យល់,proposal
+Splash Potion of the Turtle Master,ថ្នាំវេទមន្តបោះមេអណ្ដើក,proposal
 Splash Thick Potion,ថ្នាំវេទមន្តបោះខាប់,proposal
 Splash Water Bottle,ដបទឹកបោះ,proposal
 Sponge,អេប៉ុង,proposal
@@ -2340,11 +2401,13 @@ Stone Slab,បន្ទះថ្ម,proposal
 Stone Spear,លំពែងថ្ម,proposal
 Stone Stairs,ជណ្ដើរថ្ម,proposal
 Stone Sword,ដាវថ្ម,proposal
+Stonecutter,ម៉ាស៊ីនកាត់ថ្ម,proposal
 Stony Peaks,កំពូលភ្នំថ្ម,proposal
 Stony Shore,ឆ្នេរថ្ម,proposal
 Straw Bed,គ្រែចំបើង,proposal
 Stray,Stray,proposal
 Stray Spawn Egg,ពងបង្កើត Stray,proposal
+Strength,កម្លាំង,proposal
 Strider,Strider,proposal
 Strider Spawn Egg,ពងបង្កើត Strider,proposal
 String,ខ្សែ,proposal
@@ -2402,6 +2465,7 @@ Suspicious Sand,ខ្សាច់គួរឱ្យសង្ស័យ,proposal
 Suspicious Stew,សម្លគួរឱ្យសង្ស័យ,proposal
 Swamp,វាលភក់,proposal
 Swamp Camp Map,ផែនទីជំរំវាលភក់,proposal
+Swamp Explorer Map,ផែនទីអ្នករុករកវាលភក់,proposal
 Swamp Hut Map,ផែនទីខ្ទមវាលភក់,proposal
 Swampland,វាលភក់,proposal
 Swampland Mutated,វាលភក់ប្រែប្រួល,proposal
@@ -2410,6 +2474,7 @@ Sweeping Edge,មុខកាត់បោស,proposal
 Sweet Berries,ផ្លែបឺរីផ្អែម,proposal
 Sweet Berry Bush,គុម្ពផ្លែបឺរីផ្អែម,proposal
 Swift Sneak,លបដើរលឿន,proposal
+TNT,TNT,proposal
 Tadpole,កូនកង្កែប,proposal
 Tadpole Spawn Egg,ពងបង្កើតកូនកង្កែប,proposal
 Taiga,តៃហ្គា,proposal
@@ -2448,7 +2513,6 @@ Tin,សំណប៉ាហាំង,proposal
 Tinted Glass,កញ្ចក់ងងឹត,proposal
 Tipped Arrow,ព្រួញជ្រលក់ថ្នាំ,proposal
 Titanium,ទីតាន,proposal
-TNT,TNT,proposal
 Tomato Clown,ត្រីតួកំប្លែងប៉េងប៉ោះ,proposal
 Tonic,ថ្នាំប៉ូវ,proposal
 Torch,ចន្លុះ,proposal
@@ -2460,6 +2524,7 @@ Trader Llama,ឡាម៉ាឈ្មួញ,proposal
 Trader Llama Spawn Egg,ពងបង្កើតឡាម៉ាឈ្មួញ,proposal
 Trapped Chest,ហិបអន្ទាក់,proposal
 Treasure Map,ផែនទីកំណប់,proposal
+Trial Explorer Map,ផែនទីអ្នករុករកបន្ទប់សាកល្បង,proposal
 Trial Key,កូនសោសាកល្បង,proposal
 Trial Omen,ប្រផ្នូលការសាកល្បង,proposal
 Trial Spawner,ប្រអប់បង្កើតសត្វសាកល្បង,proposal
@@ -2504,15 +2569,15 @@ Unpowered Repeater,ឧបករណ៍បញ្ជូនបន្តគ្មា�
 Uranium,អ៊ុយរ៉ាញ៉ូម,proposal
 Use of this item might lead to command execution.,ការប្រើវត្ថុនេះអាចនាំឱ្យពាក្យបញ្ជាត្រូវបានដំណើរការ។,proposal
 V,V,proposal
+VI,VI,proposal
+VII,VII,proposal
+VIII,VIII,proposal
 Vanadium,វ៉ាណាដ្យូម,proposal
 Vault,ទូសុវត្ថិភាព,proposal
 Verdant Froglight,ចង្កៀងកង្កែបបៃតង,proposal
 Vex,Vex,proposal
 Vex Armor Trim,ការលម្អគ្រឿងការពារ Vex,proposal
 Vex Spawn Egg,ពងបង្កើត Vex,proposal
-VI,VI,proposal
-VII,VII,proposal
-VIII,VIII,proposal
 Villager,អ្នកភូមិ,proposal
 Villager Spawn Egg,ពងបង្កើតអ្នកភូមិ,proposal
 Vindicator,Vindicator,proposal
@@ -2555,6 +2620,7 @@ Warped Wall Sign,ផ្លាកសញ្ញាឈើវៀចជាប់ជញ
 Warped Wart Block,ប្លុកពកវៀច,proposal
 Water,ទឹក,proposal
 Water Bottle,ដបទឹក,proposal
+Water Breathing,ដកដង្ហើមក្នុងទឹក,proposal
 Water Bucket,ស្ដោងទឹក,proposal
 Water Cauldron,ឆ្នាំងធំទឹក,proposal
 Water Movement Efficiency,ប្រសិទ្ធភាពចលនាក្នុងទឹក,proposal
@@ -2698,6 +2764,7 @@ Windswept Hills,កូនភ្នំខ្យល់បក់,proposal
 Windswept Savanna,សាវ៉ាណាខ្យល់បក់,proposal
 Witch,មេធ្មប់,proposal
 Witch Spawn Egg,ពងបង្កើតមេធ្មប់,proposal
+Wither,Wither,proposal
 Wither Rose,ផ្កាកុលាប Wither,proposal
 Wither Skeleton,គ្រោងឆ្អឹង Wither,proposal
 Wither Skeleton Skull,លលាដ៍ក្បាលគ្រោងឆ្អឹង Wither,proposal
@@ -2720,6 +2787,7 @@ Wooden Shovel,ប៉ែលឈើ,proposal
 Wooden Slab,បន្ទះឈើ,proposal
 Wooden Spear,លំពែងឈើ,proposal
 Wooden Sword,ដាវឈើ,proposal
+Woodland Explorer Map,ផែនទីអ្នករុករកព្រៃឈើ,proposal
 Woodland Mansion Map,ផែនទីផ្ទះធំក្នុងព្រៃ,proposal
 Wool,រោមចៀម,proposal
 Written Book,សៀវភៅបានសរសេរ,proposal
