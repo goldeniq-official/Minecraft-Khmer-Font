@@ -1,19 +1,19 @@
 package com.goldeniq.khmertext;
 
-import com.goldeniq.khmertext.KhmerClusters;
-import com.goldeniq.khmertext.KhmerShaper;
 import com.mojang.blaze3d.font.GlyphBitmap;
 import com.mojang.blaze3d.font.GlyphInfo;
 import com.mojang.blaze3d.font.UnbakedGlyph;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.textures.GpuTexture;
+import com.mojang.renderpearl.api.textures.GpuTexture;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.font.FontManager;
 import net.minecraft.client.gui.font.glyphs.BakedGlyph;
+import net.minecraft.client.gui.font.glyphs.EmptyGlyph;
 
 /**
  * One Khmer syllable as a Minecraft font glyph ({@link KhmerClusters}): its shaped picture from
- * {@link KhmerShaper} (Kantumruy Pro), white with alpha so vanilla tints it with the text colour,
+ * {@link KhmerFont} (Kantumruy Pro Medium), white with alpha so vanilla tints it with the text colour,
  * shadow and bold included. Made once per font when vanilla first asks for the code (FontSet
  * caches it); sized like the default font: baseline 7 units down, {@value #EM} units to the em.
  * Drawn at the screen's real pixel size, one pixel per GUI-scale step: the font atlas is sampled
@@ -21,15 +21,15 @@ import net.minecraft.client.gui.font.glyphs.BakedGlyph;
  * {@link #guiScaleChanged} has vanilla drop its cached glyphs and ask again.
  */
 public final class KhmerGlyph implements UnbakedGlyph, GlyphBitmap {
-    static final float EM = 8f;
+    static final int EM = 8;
     /** The GUI scale the cached glyphs were drawn for. */
     private static volatile int drawnFor = 0;
 
-    private final KhmerShaper.Raster raster;
+    private final KhmerFont.Raster raster;
     private final GlyphInfo metrics;
     private final float oversample;
 
-    private KhmerGlyph(KhmerShaper.Raster raster, float oversample) {
+    private KhmerGlyph(KhmerFont.Raster raster, float oversample) {
         this.raster = raster;
         this.oversample = oversample;
         float advance = raster.advance() / oversample;
@@ -50,9 +50,10 @@ public final class KhmerGlyph implements UnbakedGlyph, GlyphBitmap {
         try {
             int scale = Math.max(1, Minecraft.getInstance().getWindow().getGuiScale());
             drawnFor = scale;
-            return new KhmerGlyph(KhmerShaper.raster(cluster, EM * scale, false), scale);
+            KhmerFont.Raster raster = KhmerFont.bundled().raster(cluster, EM * scale);
+            return raster.width() == 0 ? new EmptyGlyph(raster.advance() / scale) : new KhmerGlyph(raster, scale);
         } catch (Throwable t) {
-            failed("drawing a Khmer syllable", t);
+            KhmerClusters.failed("drawing a Khmer syllable", t);
             return null;   // vanilla draws its missing-glyph box, as it would have
         }
     }
@@ -69,17 +70,8 @@ public final class KhmerGlyph implements UnbakedGlyph, GlyphBitmap {
         if (mc != null && mc.options != null) ((FontManagerHolder) mc).khmertext$fontManager().updateOptions(mc.options);
     }
 
-    private static volatile boolean reported;
-
-    /** Logs the first failure only: the game goes on either way, and one line is enough to find the cause. */
-    public static void failed(String what, Throwable t) {
-        if (reported) return;
-        reported = true;
-        org.slf4j.LoggerFactory.getLogger("khmertext").warn("Khmer Text: {} failed; Khmer is drawn unshaped where this happens", what, t);
-    }
-
     /** Minecraft's font manager (MinecraftMixin). */
-    public interface FontManagerHolder { net.minecraft.client.gui.font.FontManager khmertext$fontManager(); }
+    public interface FontManagerHolder { FontManager khmertext$fontManager(); }
 
     @Override public GlyphInfo info() { return metrics; }
     @Override public BakedGlyph bake(UnbakedGlyph.Stitcher baker) { return baker.stitch(metrics, this); }
@@ -89,17 +81,16 @@ public final class KhmerGlyph implements UnbakedGlyph, GlyphBitmap {
     /** RGBA white: tinted like the glyphs of the bitmap font. */
     @Override public boolean isColored() { return true; }
     @Override public float getOversample() { return oversample; }
-    @Override public float getBearingLeft() { return -raster.pad() / oversample; }
-    @Override public float getBearingTop() { return raster.baseline() / oversample; }
+    @Override public float getBearingLeft() { return raster.left() / oversample; }
+    @Override public float getBearingTop() { return raster.top() / oversample; }
 
     @Override
     public void upload(int x, int y, GpuTexture texture) {
         int w = raster.width(), h = raster.height();
-        int[] p = raster.argb();
+        byte[] alpha = raster.alpha();
         try (NativeImage img = new NativeImage(NativeImage.Format.RGBA, w, h, false)) {
-            for (int yy = 0; yy < h; yy++)
-                for (int xx = 0; xx < w; xx++) img.setPixel(xx, yy, p[yy * w + xx]);
-            RenderSystem.getDevice().createCommandEncoder().writeToTexture(texture, img, 0, 0, x, y);   // 26.2: the whole image, from 0,0
+            for (int i = 0; i < alpha.length; i++) img.setPixel(i % w, i / w, (alpha[i] & 255) << 24 | 0xFFFFFF);
+            img.writeToGpuTexture(RenderSystem.getDevice().createCommandEncoder(), texture, 0, 0, x, y);
         }
     }
 }

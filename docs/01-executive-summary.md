@@ -5,8 +5,8 @@
 | Title | Khmer language support for Minecraft: an independent study with a tested approach and draft translations |
 | Author | Chhit Sungchhay (GoldenIQ), Cambodia · Minecraft: Golden_IQ ([about the author](12-about-the-author.md)) |
 | Intended readers | Mojang Studios: Java Edition and Bedrock Edition engineering; localization |
-| Version and date | 1.2, 8 December 2026 |
-| Builds examined | Minecraft: Java Edition 26.2 (released 16 June 2026), Windows 11 x64 · Minecraft: Bedrock Edition 1.26.65 for Windows (package 1.26.6501.0) |
+| Version and date | 2.0.0, 17 December 2026 |
+| Builds examined | Minecraft: Java Edition 26.2 (released 16 June 2026), Windows 11 x64 · Minecraft: Bedrock Edition 1.26.65 for Windows (package 1.26.6501.0). Checked again on Java Edition 26.4 and Bedrock Edition 1.26.71 ([13](13-update-java-26.4-bedrock-1.26.71.md)) |
 
 ## 1. The problem
 
@@ -35,7 +35,7 @@ Each finding can be reproduced with the material in this repository ([claims and
 |---|---|---|
 | 1 | Java Edition advances the pen once per code point (`Font.PreparedTextBuilder.accept`). It never reorders, positions marks or forms ligatures. | Reading the 26.2 client with Mojang's official names |
 | 2 | `TrueTypeGlyphProvider` reaches glyphs only through the font's `cmap` table. In Battambang, 152 of the font's 360 glyphs (subscript forms, ligatures, contextual forms) exist only as OpenType substitution results, so Java Edition can never draw them, whatever resource pack is used. | Bytecode reading; font measurement with the probe and fontTools |
-| 3 | The FreeType natives that Java Edition 26.2 downloads (`lwjgl-freetype 3.4.1-mojang-2.15.0.3`) contain HarfBuzz 14.4.0 and export its API (`hb_shape`, `hb_ft_font_create` and others) on Windows, Linux and macOS. With LWJGL's Java bindings added, this native code shaped every test word correctly on Windows x64. | Probe program using the files from `libraries.minecraft.net` |
+| 3 | The FreeType natives that Java Edition 26.2 downloads (`lwjgl-freetype 3.4.1-mojang-2.15.0.3`) contain HarfBuzz 14.4.0 and export its API (`hb_shape`, `hb_ft_font_create` and others) on Windows, Linux and macOS. This native code shaped every test word correctly on Windows x64. 26.4 ships the same HarfBuzz version. | Probe program using the files from `libraries.minecraft.net`; the [Khmer Text mod](../reference-code/khmer-text-mod/README.md) uses it inside the running game |
 | 4 | Java Edition already bundles ICU4J 78.3, including a Khmer word dictionary. In a test sentence, ICU finds 17 places where a line may break; Minecraft's own rule (spaces only) finds 1, because Khmer does not put spaces between words. | Probe program |
 | 5 | Java Edition's existing handling for Arabic and Hebrew (ICU `Bidi` and `ArabicShaping`) cannot be extended to Khmer, because Unicode has no presentation forms for Khmer subscripts. | Bytecode reading |
 | 6 | Bedrock Edition 1.26.65 has two text paths, and they treat Khmer differently. The newer Ore UI screens (Gameface, whose `RenoirCore` contains HarfBuzz) draw Khmer correctly, but small and light: in Noto Sans Regular, with base letters shorter than the English capitals beside them ([04 §4](04-bedrock-assessment.md)). The older screens, chat and in-game messages draw it from the bitmap page `font/glyph_17.png`, one cell per code point, with vowels on dotted circles and subscripts in dotted boxes. | In-game test on Windows with this repository's language pack, 8 December 2026; inspection of the installed files |
@@ -47,7 +47,7 @@ The two requests are independent.
 
 ### A. Complex-script text shaping (engine work)
 
-Shape each run of text with HarfBuzz before it is measured, drawn, wrapped or edited: split text into runs by script, style and font; break lines with ICU; move the cursor by grapheme cluster. For Java Edition the native library and ICU are already shipped; the only new dependency would be LWJGL's HarfBuzz bindings (about 0.75 MB of Java classes). The cost of integration, testing and regressions is for Mojang to judge. Other scripts that need shaping, such as Hindi, Kannada, Tamil and Thai, may also benefit; each needs its own testing. A design for discussion is in [03](03-java-design-proposal.md).
+Shape each run of text with HarfBuzz before it is measured, drawn, wrapped or edited: split text into runs by script, style and font; break lines with ICU; move the cursor by grapheme cluster. For Java Edition everything needed is already shipped: the native library, ICU, and the LWJGL core classes that can call it. No new dependency is required; LWJGL's HarfBuzz bindings (about 0.75 MB of Java classes) would be a convenience ([13 §2](13-update-java-26.4-bedrock-1.26.71.md)). The cost of integration, testing and regressions is for Mojang to judge. Other scripts that need shaping, such as Hindi, Kannada, Tamil and Thai, may also benefit; each needs its own testing. A design for discussion is in [03](03-java-design-proposal.md).
 
 ### B. Khmer as a language (`km_kh`, `km_KH`)
 
@@ -71,21 +71,22 @@ Shape each run of text with HarfBuzz before it is measured, drawn, wrapped or ed
 | Open questions and risks (moderation, narrator, Education, platforms) | [11](11-open-questions-and-risks.md) |
 | Khmer translations of Java and Bedrock strings, with status per string | [translations/](../translations/README.md) |
 | Runnable probe programs and test resource packs | [reference-code/](../reference-code/README.md) |
-| A demonstration mod for Java Edition 26.2 that anyone can install and test, with its source | [reference-code/khmer-text-mod/](../reference-code/khmer-text-mod/README.md) |
+| A mod for Java Edition 26.4 that draws Khmer correctly with the game's own HarfBuzz, FreeType and ICU, with its source and tests | [reference-code/khmer-text-mod/](../reference-code/khmer-text-mod/README.md) |
+| What changed in Java Edition 26.4 and Bedrock Edition 1.26.71 | [13](13-update-java-26.4-bedrock-1.26.71.md) |
 | Working implementation in a released mod (Mazer Client Mod) | [reference-code/mazer-client-mod-poc.md](../reference-code/mazer-client-mod-poc.md) |
 
 ## 5. Translation status in brief
 
 | Edition | Keys | Mechanical checks | Native review |
 |---|---|---|---|
-| Java Edition 26.2 | 8,123 of 8,123 | 0 errors | Not started |
-| Bedrock Edition 1.26.65 (14 language files) | 22,639 of 22,639 | 0 errors | Not started |
+| Java Edition 26.4 | 8,805 of 8,805 | 0 errors | Not started |
+| Bedrock Edition 1.26.71 (13 language files) | 23,458 of 23,458 | 0 errors | Not started |
 
-The translations are a machine-assisted draft made under a fixed glossary (305 terms), a termbase of 2,775 game names and a style guide. Each string carries a review status, from `draft` to `approved`. Test resource packs for both editions are included. Details: [translations/](../translations/README.md) and the [QA report](../translations/qa-report.md).
+The translations are a machine-assisted draft made under a fixed glossary (305 terms), a termbase of 2,843 game names and a style guide. Each string carries a review status, from `draft` to `approved`. Test resource packs for both editions are included. Details: [translations/](../translations/README.md) and the [QA report](../translations/qa-report.md).
 
 ## 6. Position of this material
 
-Mojang would build its own implementation and has no obligation to use any of this material. It is offered so that a decision about Khmer can rest on evidence, and it may be used under the terms in [LICENSE.md](../LICENSE.md). The author is available to test pre-release builds with Khmer-speaking players.
+Mojang would build its own implementation and has no obligation to use any of this material. It is offered so that a decision about Khmer can rest on evidence, and Mojang and Microsoft may use and change it without asking, with credit to the author, under [LICENSE.md](../LICENSE.md) §3. The author is available to test pre-release builds with Khmer-speaking players.
 
 ---
 

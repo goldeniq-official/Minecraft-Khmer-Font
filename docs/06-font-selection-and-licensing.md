@@ -12,10 +12,10 @@ One condition, found in the game (§7): Battambang needs more height than Minecr
 
 | | Battambang (recommended) | Khmer OS Battambang | Kantumruy Pro (reference) |
 |---|---|---|---|
-| Designer | Danh Hong | Danh Hong | Kantumruy Project Authors (sovichet) |
+| Designer | Danh Hong | Danh Hong | Tep Sovichet and Wei Huang |
 | Version / date | 8.001 (copyright 2019) | 1.10 (2007) | 2022 |
 | Licence | SIL OFL 1.1, no Reserved Font Name | LGPL 2.1 or later (name table). The project repository LICENSE file is LGPL-3.0. | SIL OFL 1.1 |
-| Copyright holder (verbatim) | "Copyright 2019 The Battambang Khmer Project Authors (https://github.com/danhhong/Battambang)" | "Copyright 2007 Danh Hong" (name table); "Danh Hong and Open Forum of Cambodia" (project README) | "Copyright 2022 The Kantumruy Project Authors" |
+| Copyright holder (verbatim) | "Copyright 2019 The Battambang Khmer Project Authors (https://github.com/danhhong/Battambang)" | "Copyright 2007 Danh Hong" (name table); "Danh Hong and Open Forum of Cambodia" (project README) | "Copyright 2022 The Kantumruy Project Authors (https://www.github.com/sovichet/kantumruy-pro)" |
 | Trademark | none declared | "Khmer OS Battambang is a trademark of Danh Hong." (name ID 7) | none declared |
 | Design sources | `Source/Battambang.glyphs` (public) | none: binary TTF only | public |
 | Weights | Thin, Light, Regular, Bold, Black | Regular (Bold in a separate macOS build) | several (Google Fonts) |
@@ -70,7 +70,7 @@ The author can coordinate Cambodian type designers and native reviewers for this
 
 ## 6. The font in Mazer Client Mod
 
-Mazer Client Mod (the proof of concept) ships Kantumruy Pro (OFL 1.1) with its licence in `mazerclient/font-licenses/OFL-KantumruyPro.txt`. The demonstration mod in this repository ([khmer-text-mod](../reference-code/khmer-text-mod/README.md)) uses the same font, for the reason measured in §7.
+Mazer Client Mod (the proof of concept) ships Kantumruy Pro (OFL 1.1) with its licence in `mazerclient/font-licenses/OFL-KantumruyPro.txt`. The Khmer Text mod in this repository ([khmer-text-mod](../reference-code/khmer-text-mod/README.md)) uses the same font, in the Medium weight, for the reason measured in §7; its licence travels inside the jar.
 
 ## 7. Fit in Minecraft's 9-unit line
 
@@ -104,7 +104,7 @@ Weight and shadow. At the same size, the Regular weight looked lighter than Mine
 
 ![Chat at GUI scale 3, before and after: Kantumruy Pro Regular with a 1-unit shadow, then Kantumruy Pro Medium with a half-unit shadow](../evidence/java-26.2-khmer-weight-and-shadow-x2.png)
 
-Coverage: Kantumruy Pro lacks U+17A3 and U+17A4, two independent vowels that Unicode deprecates, and the Lek Attak numerals U+17F0–17F9, which Battambang also lacks. Unifont, already in the font stack, still provides fallback glyphs for them. Its licence obligations are the same as Battambang's (§4), with the copyright line "Copyright 2022 The Kantumruy Project Authors".
+Coverage: Kantumruy Pro lacks U+17A3 and U+17A4, two independent vowels that Unicode deprecates, and the Lek Attak numerals U+17F0–17F9, which Battambang also lacks. Unifont, already in the font stack, still provides fallback glyphs for them. Its licence obligations are the same as Battambang's (§4), with the copyright line "Copyright 2022 The Kantumruy Project Authors (https://www.github.com/sovichet/kantumruy-pro)".
 
 ## Sources
 - Kantumruy Pro: https://github.com/google/fonts/tree/main/ofl/kantumruypro

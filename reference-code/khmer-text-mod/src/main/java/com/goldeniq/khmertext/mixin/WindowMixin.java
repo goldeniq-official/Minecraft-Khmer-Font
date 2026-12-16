@@ -1,5 +1,6 @@
 package com.goldeniq.khmertext.mixin;
 
+import com.goldeniq.khmertext.KhmerClusters;
 import com.goldeniq.khmertext.KhmerGlyph;
 import com.mojang.blaze3d.platform.Window;
 import org.spongepowered.asm.mixin.Mixin;
@@ -15,7 +16,7 @@ public abstract class WindowMixin {
         try {
             KhmerGlyph.guiScaleChanged(scale);
         } catch (Throwable t) {
-            KhmerGlyph.failed("redrawing Khmer at the new GUI scale", t);   // the glyphs keep their old size
+            KhmerClusters.failed("redrawing Khmer at the new GUI scale", t);   // the glyphs keep their old size
         }
     }
 }

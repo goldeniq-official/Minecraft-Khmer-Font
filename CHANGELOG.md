@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.0.0 (17 December 2026)
+
+- **The Khmer Text mod, rewritten for Java Edition 26.4** ([README](reference-code/khmer-text-mod/README.md)). It now shapes with the HarfBuzz and FreeType inside the game and breaks lines between words with the game's own ICU, so it needs no new library. The cursor and Backspace also work by syllable in books. 17 unit tests, and a test that runs the real game (26.4 and 26.4.1-rc-4). English screens are pixel-identical with and without it. The jar of version 1.0.0 was removed from the source tree.
+- **Findings checked again** on Java Edition 26.4 and Bedrock Edition 1.26.71 ([13](docs/13-update-java-26.4-bedrock-1.26.71.md)): the causes are unchanged. Corrected: LWJGL's HarfBuzz bindings are not a necessary dependency; books move the cursor by UTF-16 unit, and `TextFieldHelper` served only signs in 26.2.
+- **Translations for the new versions**: 8,805 Java Edition strings (26.4) and 23,458 Bedrock Edition strings (1.26.71), 0 errors in the mechanical checks. Wrong Khmer corrected for the items "Sign" and "Repeater"; three names aligned.
+- **Licence 2.0** ([LICENSE.md](LICENSE.md)): everyone may download, install and try the release files; Mojang and Microsoft may use and change the author's work without asking, and must keep the credit "Chhit Sungchhay (GoldenIQ)".
+- **Owners of the fonts named** ([NOTICE.md](NOTICE.md)): Kantumruy Pro by Tep Sovichet and Wei Huang; Battambang and Khmer OS Battambang by Danh Hong.
+- Personal details removed from the README.
+- Evidence: five new images from Java Edition 26.4 ([evidence/README.md](evidence/README.md)).
+
 ## 1.2 (8 December 2026)
 
 - Text size and weight checked for Java ([06 §7](docs/06-font-selection-and-licensing.md)): 8 units to the em stays, since larger sizes make wrapped lines run into each other and smaller ones make Khmer smaller than the Latin beside it. The demonstration mod now uses Kantumruy Pro Medium, which matches the weight of Minecraft's letters, and draws its shadow half a unit away instead of one, which removes a blurred second image behind the text. Checked in the game at GUI scales 2 and 3.

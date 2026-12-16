@@ -6,7 +6,7 @@ How the Khmer translation was produced, how it is checked, and how it could reac
 
 ```mermaid
 flowchart TD
-    EN["English source<br/>Java en_us.json<br/>Bedrock en_US.lang (14 files)"]:::base --> U["Deduplicated units<br/>one per distinct English text"]:::base
+    EN["English source<br/>Java en_us.json<br/>Bedrock en_US.lang (13 files)"]:::base --> U["Deduplicated units<br/>one per distinct English text"]:::base
     U --> G["Glossary + names termbase<br/>(fixed before sentences)"]:::new
     G --> D["Machine-assisted draft<br/>by batch"]:::new
     D --> C["Mechanical checks<br/>placeholders, codes, script"]:::good
@@ -21,8 +21,8 @@ flowchart TD
 
 | Item | Where | State |
 |---|---|---|
-| Java Edition translation, every key of 26.2's `en_us.json` | [translations/java/](../translations/java/) | Draft, mechanically checked |
-| Bedrock Edition translation, every key of the fourteen 1.26.65 `en_US.lang` files (nine resource packs, the chemistry behaviour pack, four emote packs) | [translations/bedrock/](../translations/bedrock/) | Draft, mechanically checked |
+| Java Edition translation, every key of 26.4's `en_us.json` | [translations/java/](../translations/java/) | Draft, mechanically checked |
+| Bedrock Edition translation, every key of the thirteen 1.26.71 `en_US.lang` files (eight resource packs, the chemistry behaviour pack, four emote packs) | [translations/bedrock/](../translations/bedrock/) | Draft, mechanically checked |
 | Glossary and names termbase | [translations/glossary/](../translations/glossary/) | Proposal for review |
 | Style guide | [translations/style-guide.md](../translations/style-guide.md) | Proposal for review |
 | Review status per string | [translations/review/](../translations/review/) | Tracking file |
@@ -41,8 +41,8 @@ Language identity: code `km_kh` (Java) and `km_KH` (Bedrock), name ខ្មែ�
 
 ## 3. Method
 
-1. Source. The English text was read from the shipped files of Java Edition 26.2 and Bedrock Edition 1.26.65. Identical English texts were translated once and reused for every key that has them, so that the same text reads the same everywhere.
-2. Terms first. A base glossary of about 230 terms (colours, materials, block shapes, tools, animals, interface words) was fixed first; with the terms aligned later, the published glossary has 305. Then every block, item, mob, biome, effect and enchantment name (2,775 names) was translated by composition from the glossary, for example ក្ដារឈើអុក for Oak Planks. Sentences were translated last, using those names.
+1. Source. The English text was read from the shipped files of Java Edition 26.2 and Bedrock Edition 1.26.65, and for version 2.0 from those of 26.4 and 1.26.71. Identical English texts were translated once and reused for every key that has them, so that the same text reads the same everywhere.
+2. Terms first. A base glossary of about 230 terms (colours, materials, block shapes, tools, animals, interface words) was fixed first; with the terms aligned later, the published glossary has 305. Then every block, item, mob, biome, effect and enchantment name (now 2,843 names) was translated by composition from the glossary, for example ក្ដារឈើអុក for Oak Planks. Sentences were translated last, using those names.
 3. Draft. Sentences were drafted by Chhit Sungchhay with machine assistance, batch by batch, under the glossary and the style guide.
 4. Checks. Each batch was checked mechanically: placeholders, formatting codes, line breaks, icons, typed zero-width spaces, broken subscripts, marks without a base. A batch was accepted only with no errors.
 5. Consistency. Terms coined in different batches were compared and aligned.
@@ -98,7 +98,7 @@ Points where players may prefer a loanword or the English form are marked in the
 ## 8. Quality assurance
 
 1. Mechanical checks with [check_km_lang.py](../translations/tools/check_km_lang.py) against the English files, for Java JSON and Bedrock `.lang`. Results: [translations/qa-report.md](../translations/qa-report.md).
-2. In-game screenshots of representative screens (main menu, options, world creation, chat, signs, books, inventory, advancements) at GUI scales 2 and 4. These need text shaping in the game, or Mazer Client Mod for an early review.
+2. In-game screenshots of representative screens (main menu, options, world creation, chat, signs, books, inventory, advancements) at GUI scales 2 and 4. These need text shaping in the game, or the [Khmer Text mod](../reference-code/khmer-text-mod/README.md) for an early review.
 3. A consistency pass against the glossary before each release.
 4. A feedback route for players: translation errors go to the Khmer proofreaders on Crowdin, not to the bug tracker.
 

@@ -9,8 +9,10 @@ Primary evidence (the game files themselves) comes first. Web sources back the m
 | Minecraft: Java Edition client and libraries | 26.2 (2026-06-16) | version manifest and `libraries.minecraft.net` (jars pinned by SHA-1 in `reference-code/java-probe/Fetch.java`) |
 | `lwjgl-freetype` natives with HarfBuzz 14.4.0 | 3.4.1-mojang-2.15.0.3 | https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.1-mojang-2.15.0.3/ |
 | `lwjgl-harfbuzz` Java bindings | 3.4.1 | https://repo1.maven.org/maven2/org/lwjgl/lwjgl-harfbuzz/3.4.1/lwjgl-harfbuzz-3.4.1.jar |
+| Minecraft: Java Edition client and libraries | 26.4 (2026-12-08), 26.4.1-rc-4 | version manifest, https://piston-meta.mojang.com/mc/game/version_manifest_v2.json |
+| `lwjgl-freetype` natives with HarfBuzz 14.4.0 | 3.4.3-mojang-2.15.0 | https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.3-mojang-2.15.0/ |
 | GNU Unifont asset | as shipped with 26.2 (asset hash `ccd5ac4767ce0a9c71d1dd62f2dc25449789b5dd`) | `.minecraft/assets/objects/cc/` |
-| Minecraft: Bedrock Edition for Windows | 1.26.65 (package 1.26.6501.0) | `C:\XboxGames\Minecraft for Windows\Content` |
+| Minecraft: Bedrock Edition for Windows | 1.26.65 (package 1.26.6501.0), 1.26.71 (package 1.26.7101.0) | `C:\XboxGames\Minecraft for Windows\Content` |
 
 ## Market and language
 
@@ -49,6 +51,7 @@ Primary evidence (the game files themselves) comes first. Web sources back the m
 | Statement | Source |
 |---|---|
 | Battambang: sources, OFL 1.1, authors | https://github.com/danhhong/Battambang, https://github.com/google/fonts/blob/main/ofl/battambang/METADATA.pb |
+| Kantumruy Pro: designers (Tep Sovichet, Wei Huang), OFL 1.1 | https://github.com/google/fonts/blob/main/ofl/kantumruypro/METADATA.pb, https://github.com/googlefonts/kantumruy-pro |
 | Khmer OS fonts (LGPL, trademark notice in the font) | http://www.khmeros.info, https://github.com/KhmerSoftwareInitiative/khmer-unicode-fonts, and the font's own `name` table |
 | Request to add Khmer OS to Google Fonts (open; no sources) | https://github.com/google/fonts/issues/11203 |
 | SIL Open Font License 1.1 | https://openfontlicense.org |

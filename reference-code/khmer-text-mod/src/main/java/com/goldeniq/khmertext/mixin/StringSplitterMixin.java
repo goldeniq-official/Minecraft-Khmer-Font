@@ -2,7 +2,7 @@ package com.goldeniq.khmertext.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.goldeniq.khmertext.KhmerShaper;
+import com.goldeniq.khmertext.KhmerClusters;
 import com.goldeniq.khmertext.KhmerMeasure;
 import com.goldeniq.khmertext.KhmerVisitor;
 import net.minecraft.client.StringSplitter;
@@ -29,7 +29,7 @@ public abstract class StringSplitterMixin {
     @WrapOperation(method = "plainIndexAtWidth(Ljava/lang/String;ILnet/minecraft/network/chat/Style;)I",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/util/StringDecomposer;iterate(Ljava/lang/String;Lnet/minecraft/network/chat/Style;Lnet/minecraft/util/FormattedCharSink;)Z"))
     private boolean khmertext$khmerForwards(String text, Style style, FormattedCharSink visitor, Operation<Boolean> original) {
-        if (!KhmerShaper.needsShaping(text)) return original.call(text, style, visitor);
+        if (!KhmerClusters.hasKhmer(text)) return original.call(text, style, visitor);
         KhmerMeasure m = KhmerMeasure.acquire(visitor, false);
         return m.finish(original.call(text, style, m));
     }
@@ -37,7 +37,7 @@ public abstract class StringSplitterMixin {
     @WrapOperation(method = "plainTailByWidth(Ljava/lang/String;ILnet/minecraft/network/chat/Style;)Ljava/lang/String;",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/util/StringDecomposer;iterateBackwards(Ljava/lang/String;Lnet/minecraft/network/chat/Style;Lnet/minecraft/util/FormattedCharSink;)Z"))
     private boolean khmertext$khmerBackwards(String text, Style style, FormattedCharSink visitor, Operation<Boolean> original) {
-        if (!KhmerShaper.needsShaping(text)) return original.call(text, style, visitor);
+        if (!KhmerClusters.hasKhmer(text)) return original.call(text, style, visitor);
         KhmerMeasure m = KhmerMeasure.acquire(visitor, true);
         return m.finish(original.call(text, style, m));
     }
@@ -45,16 +45,15 @@ public abstract class StringSplitterMixin {
     @WrapOperation(method = "findLineBreak(Ljava/lang/String;ILnet/minecraft/network/chat/Style;)I",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/util/StringDecomposer;iterateFormatted(Ljava/lang/String;Lnet/minecraft/network/chat/Style;Lnet/minecraft/util/FormattedCharSink;)Z"))
     private boolean khmertext$khmerEnding(String text, Style style, FormattedCharSink visitor, Operation<Boolean> original) {
-        if (!KhmerShaper.needsShaping(text)) return original.call(text, style, visitor);
+        if (!KhmerClusters.hasKhmer(text)) return original.call(text, style, visitor);
         KhmerMeasure m = KhmerMeasure.acquire(visitor, false);
         return m.finish(original.call(text, style, m));
     }
 
-    @WrapOperation(method = {"splitLines(Ljava/lang/String;ILnet/minecraft/network/chat/Style;ZLnet/minecraft/client/StringSplitter$LinePosConsumer;)V",
-            "splitLines(Lnet/minecraft/network/chat/FormattedText;ILnet/minecraft/network/chat/Style;Ljava/util/function/BiConsumer;)V"},
+    @WrapOperation(method = "splitLines(Ljava/lang/String;ILnet/minecraft/network/chat/Style;ZLnet/minecraft/client/StringSplitter$LinePosConsumer;)V",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/util/StringDecomposer;iterateFormatted(Ljava/lang/String;ILnet/minecraft/network/chat/Style;Lnet/minecraft/network/chat/Style;Lnet/minecraft/util/FormattedCharSink;)Z"))
     private boolean khmertext$khmerWrap(String text, int start, Style style, Style resetStyle, FormattedCharSink visitor, Operation<Boolean> original) {
-        if (!KhmerShaper.needsShaping(text)) return original.call(text, start, style, resetStyle, visitor);
+        if (!KhmerClusters.hasKhmer(text)) return original.call(text, start, style, resetStyle, visitor);
         KhmerMeasure m = KhmerMeasure.acquire(visitor, false);
         return m.finish(original.call(text, start, style, resetStyle, m));
     }
@@ -69,7 +68,7 @@ public abstract class StringSplitterMixin {
     @WrapOperation(method = "stringWidth(Ljava/lang/String;)F",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/util/StringDecomposer;iterateFormatted(Ljava/lang/String;Lnet/minecraft/network/chat/Style;Lnet/minecraft/util/FormattedCharSink;)Z"))
     private boolean khmertext$khmerString(String text, Style style, FormattedCharSink visitor, Operation<Boolean> original) {
-        if (!KhmerShaper.needsShaping(text)) return original.call(text, style, visitor);
+        if (!KhmerClusters.hasKhmer(text)) return original.call(text, style, visitor);
         KhmerVisitor v = KhmerVisitor.acquire(visitor);
         return v.finish(original.call(text, style, v));
     }

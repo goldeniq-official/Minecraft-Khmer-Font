@@ -1,17 +1,19 @@
-# Khmer Text: a working demonstration for Java Edition 26.2
+# Khmer Text: shaped Khmer in Minecraft: Java Edition 26.4
 
-A small client mod (Fabric) that makes Minecraft: Java Edition 26.2 draw Khmer correctly in its own text renderer: menus, chat, signs, books, tooltips, the boss bar and the scoreboard. It exists so that anyone reviewing this proposal can see and test shaped Khmer in the real game today. It is a demonstration, not the design proposed for Mojang ([docs/03](../../docs/03-java-design-proposal.md)).
+A small client mod (Fabric) that makes Minecraft: Java Edition 26.4 draw Khmer correctly in its own text renderer: menus, chat, signs, books, tooltips, the boss bar and the scoreboard. It shapes with the HarfBuzz and FreeType that the game already contains and breaks lines with the ICU the game already contains, so it adds no library.
 
-![The demonstration mod in Java Edition 26.2: Video Settings, chat with bold and italic, a sign and a written book](../../evidence/java-26.2-khmer-text-mod-in-game.png)
+It has two uses. Players can install it and read Khmer today. Engineers can read `KhmerFont`, which shows every call needed to shape Khmer with the game's own files.
+
+![Video Settings of Java Edition 26.4 in Khmer, without the mod (top) and with it (bottom)](../../evidence/java-26.4-without-and-with-mod.png)
 
 ## Try it
 
-1. Install [Fabric Loader](https://fabricmc.net/use/installer/) 0.19.5 or later for Minecraft 26.2.
-2. Put `dist/khmer-text-1.0.0-mc26.2.jar` in the game's `mods` folder. It needs no other mod.
-3. Copy [`translations/java/resource-pack/`](../../translations/java/resource-pack/) into `resourcepacks`, enable it, and choose ខ្មែរ (កម្ពុជា) in Options › Language.
+1. Install [Fabric Loader](https://fabricmc.net/use/installer/) 0.20.1 or later for Minecraft 26.4.
+2. Put `khmer-text-2.0.0-mc26.4.jar` from the [releases page](https://github.com/goldeniq-official/Minecraft-Khmer-Font/releases) in the game's `mods` folder, or build it (below). It needs no other mod.
+3. Put the Khmer language pack in `resourcepacks` ([how](../../translations/README.md)), enable it, and choose ខ្មែរ (កម្ពុជា) in Options › Language.
 4. Use GUI scale 2 or more (see Limits).
 
-The prebuilt jar's SHA-256 is in [dist/SHA256SUMS](dist/SHA256SUMS). To build it yourself: JDK 25, then `./gradlew build` (Windows: `gradlew.bat build`). The build downloads Minecraft 26.2 and Fabric Loom; the jar appears in `build/libs/` and the 11 unit tests run.
+To build it: JDK 25, then `./gradlew build` (Windows: `gradlew.bat build`; on Linux and macOS, `sh gradlew build`). The build downloads Minecraft 26.4 and Fabric Loom, runs the 17 unit tests, and puts the jar in `build/libs/`. `./gradlew runClientGameTest` starts the real game, checks the text in it and saves screenshots in `build/run/clientGameTest/screenshots/`.
 
 ## How it works
 
@@ -19,53 +21,59 @@ Minecraft draws one glyph per code point. Khmer reorders and stacks letters only
 
 1. While text is drawn or measured, Khmer is cut into syllables (a base letter with its subscripts, vowels and signs).
 2. Each distinct syllable gets a code point of its own in the Supplementary Private Use Area (from U+F0000), used only inside the drawing and measuring calls.
-3. When Minecraft asks its fonts for that code, the mod answers with a glyph whose picture is the whole syllable, shaped by Java's own text layout (HarfBuzz in the JDK since JDK 9, [JEP 258](https://openjdk.org/jeps/258)) with Kantumruy Pro Medium.
+3. When Minecraft asks its fonts for that code, the mod answers with a glyph whose picture is the whole syllable: shaped by HarfBuzz and drawn by FreeType, both from the game's own `lwjgl-freetype` native, with Kantumruy Pro Medium.
+4. Lines break where ICU4J's Khmer dictionary finds the end of a word.
 
 Colour, shadow, bold, italic and the glyph atlas keep working because Minecraft treats these glyphs like any other. The text itself is never changed: chat, signs, books and commands keep the real Khmer characters.
 
+**No new library.** The game's FreeType native exports the HarfBuzz functions, but the game does not ship LWJGL's Java classes for them. `KhmerFont` finds each function by name in the library the game has loaded and calls it through LWJGL's own `org.lwjgl.system.JNI`.
+
 | Class | Job |
 |---|---|
+| `KhmerFont` | Opens the font; shapes text into glyph ids, clusters and positions; draws it into a picture. No Minecraft imports. |
 | `KhmerClusters` | Finds syllable boundaries; maps each syllable to its code and back. No Minecraft imports. |
-| `KhmerShaper` | Lays out and rasterizes a syllable with Kantumruy Pro Medium. No Minecraft imports. |
-| `KhmerGlyph` | The syllable as a Minecraft glyph: 8 units to the em, baseline 7 units down, drawn at the screen's real pixel size (the font atlas is sampled nearest-neighbour, so a larger picture shrunk on screen would lose strokes). Shadow and bold are offset by half a unit, not vanilla's one, so thin strokes get a tight shadow instead of a blurred second image ([06 §7](../../docs/06-font-selection-and-licensing.md)). |
+| `KhmerLines` | Finds where a line may break, with ICU4J; never inside a syllable. No Minecraft imports. |
+| `KhmerGlyph` | The syllable as a Minecraft glyph: 8 units to the em, baseline 7 units down, drawn at the screen's real pixel size (the font atlas is sampled nearest-neighbour, so a larger picture shrunk on screen would lose strokes). Shadow and bold are offset by half a unit, not the game's one, so thin strokes get a tight shadow instead of a blurred second image ([06 §7](../../docs/06-font-selection-and-licensing.md)). |
 | `FontMixin`, `KhmerVisitor` | Pass Khmer to the renderer one syllable at a time. Strings without Khmer take the original path. |
-| `StringSplitterMixin`, `StringSplitterTrimMixin`, `KhmerMeasure` | Widths, wrapping and trimming by shaped syllable, so a line never cuts a syllable. |
-| `UtilCursorMixin` | Arrow keys, Backspace, Delete and selection step over a whole syllable. |
+| `StringSplitterMixin`, `StringSplitterTrimMixin`, `LineBreakFinderMixin`, `FlatComponentsMixin`, `KhmerMeasure` | Widths, wrapping and trimming by shaped syllable, with line breaks between words. |
+| `UtilCursorMixin`, `MultilineTextFieldMixin` | Arrow keys, Backspace, Delete and selection step over a whole syllable, in one-line fields, signs and books. |
 | `FontSetMixin` | Answers a syllable code with its `KhmerGlyph`, in every font. |
 | `WindowMixin`, `MinecraftMixin` | When the GUI scale changes, the fonts drop their cached glyphs and the syllables are drawn again at the new size. |
 
-About 770 lines of Java. Every hook falls back to vanilla drawing if shaping fails, so a fault shows unshaped Khmer instead of a crash.
+About 990 lines of Java. If the library or the font cannot be opened, or shaping a syllable fails, the mod logs it once and the game's own drawing is used, so a fault shows unshaped Khmer instead of a crash.
 
-## Tested in the game
+## Tested
 
-Minecraft 26.2 with Fabric Loader 0.19.5, Windows 11, 8 December 2026. The jar in `dist/` differs from the build used for the table in three ways: it logs its first error, it uses Kantumruy Pro Medium instead of Regular, and its shadow is offset by half a unit. It was checked again in the game at GUI scales 2 and 3 (title screen, Multiplayer and world list, chat with bold, italic and colour, sign, boss bar, scoreboard) with no warnings in the log. Unit tests: 11 of 11 pass.
+17 December 2026, Windows 11 x64, Fabric Loader 0.20.1.
 
-| Area | Result |
+| Check | Result |
 |---|---|
-| Title screen, Options, Video Settings, Language, Create World (all three tabs), Experiments, world list, pause menu, death screen | Correct |
-| Chat: messages, history, `/tellraw` bold, italic and colour; command feedback (`/give`, `/time set`) | Correct; bold thickens without doubling the strokes |
-| Boss bar, scoreboard sidebar, advancement message, item tooltip with lore | Correct |
-| Sign: display, editing, Backspace by syllable, cursor stops between syllables | Correct |
-| Written book: display and wrapping between words; chat input cursor | Correct |
-| Language switched to English and Lojban and back; resource reload (F3+T) | No leftover Khmer glyphs or private-use codes |
-| GUI scale changed live between 1, 2 and 3 | Glyphs redrawn at the new size |
-| GUI scale 1 | Shaped correctly but too small to read well (see Limits) |
+| Unit tests: shaping, positions, clusters, line breaks, measuring, 20,000 random syllables | 17 of 17 pass; HarfBuzz reports 14.4.0 |
+| In the running game, Java Edition 26.4: wrapping at every width from 40 to 300 units (no letter lost, every line ends at a word), cursor and Backspace in one-line fields and books | Pass, with the Vulkan renderer (the default) and with OpenGL |
+| The same in 26.4.1-rc-4 (release candidate) | Pass |
+| Screenshots read by eye: title screen at GUI scales 1 to 4, Options, Video Settings with a tooltip, chat (gold, bold, italic, underline, strikethrough), boss bar, scoreboard, a glowing sign, a book | Khmer correct ([title](../../evidence/java-26.4-khmer-text-mod-title.png), [chat](../../evidence/java-26.4-khmer-text-mod-chat.png), [sign](../../evidence/java-26.4-khmer-text-mod-sign.png), [book](../../evidence/java-26.4-khmer-text-mod-book.png)) |
+| English unchanged: the same screens in English with and without the mod | Options screen: 0 differing pixels. Title screen: differs only in the random splash text |
+| Cost of wrapping 150 Khmer letters | about 25 microseconds |
 
 Not tested: macOS and Linux, multiplayer servers, input methods (IME), clipboard copy and paste, accessibility narration. Copy, paste and narration use the real text by design, because the private-use codes exist only inside the drawing and measuring calls.
+
+Version 1.0.0 of this mod (for Java Edition 26.2, shaped by Java's own text layout) was tested by hand on 8 December 2026 on more screens; its [screenshots](../../evidence/README.md) and notes are in the repository's history.
+
+**A crash that is not from this mod.** On the test PC, changing the window size while the game runs ended it with `VK_ERROR_DEVICE_LOST`. It happened in the same way with the mod's changes taken out, so the fault is in the game or the graphics driver. The in-game test therefore starts the window at its final size.
 
 ## Limits
 
 | Limit | Detail |
 |---|---|
 | GUI scale 1 | One unit is one pixel, so the em is 8 pixels and Khmer base letters about 5 pixels tall: too small for any renderer to draw clearly ([evidence](../../evidence/java-26.2-khmer-text-mod-gui-scale-1-x4.png)). Khmer needs GUI scale 2 or more, or a taller line ([03 §10](../../docs/03-java-design-proposal.md)). |
-| Distinct syllables | At most 8,192 get a shaped glyph per session, and a syllable longer than 12 characters gets none: text from a server cannot grow the atlas without end. Past either limit, Khmer is drawn as vanilla draws it. |
-| Line breaks | Only at spaces, or between syllables in a long line without spaces. Khmer word breaking needs a dictionary (ICU), as [03 §8](../../docs/03-java-design-proposal.md) proposes. |
-| Private Use Area | A mod may use it inside its own calls; the game itself should not, since players and packs use the PUA. This is one reason the proposal for Mojang is per-run shaping instead. |
-| One version | Built for Minecraft 26.2 only. |
+| Distinct syllables | At most 8,192 get a shaped glyph per session, and a syllable longer than 12 characters gets none: text from a server cannot grow the atlas without end. Past either limit, Khmer is drawn as the game draws it. |
+| Words | ICU's dictionary decides where words end. Names and new words it does not know may break between syllables. |
+| Private Use Area | A mod may use it inside its own calls; the game itself should not, since players and packs use it. This is one reason the proposal for Mojang is per-run shaping instead ([03](../../docs/03-java-design-proposal.md)). |
+| Versions | Built for Minecraft 26.4; also run in 26.4.1-rc-4. |
 
 ## Licences
 
-The code is covered by the repository's [LICENSE.md](../../LICENSE.md). The bundled font, Kantumruy Pro Medium (version 1.002, unmodified from [googlefonts/kantumruy-pro](https://github.com/googlefonts/kantumruy-pro) at commit `dfca20d`, `fonts/ttf/`), is under the SIL Open Font License 1.1 (`src/main/resources/assets/khmertext/font/OFL-KantumruyPro.txt`). The Gradle wrapper is under the Apache License 2.0. See [NOTICE.md](../../NOTICE.md).
+The code is covered by the repository's [LICENSE.md](../../LICENSE.md): everyone may download, install and try the mod; Mojang and Microsoft may use and change the code, with credit. The bundled font is **Kantumruy Pro Medium** 1.002, designed by Tep Sovichet and Wei Huang, Copyright 2022 The Kantumruy Project Authors, unmodified from [googlefonts/kantumruy-pro](https://github.com/googlefonts/kantumruy-pro) at commit `dfca20d`, under the SIL Open Font License 1.1 ([licence text](src/main/resources/assets/khmertext/font/ofl-kantumruypro.txt), also inside the jar). The Gradle wrapper is under the Apache License 2.0. See [NOTICE.md](../../NOTICE.md).
 
 ---
 

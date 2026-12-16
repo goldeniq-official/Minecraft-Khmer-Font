@@ -62,19 +62,20 @@ The plain-text corpus (UTF-8, one case per line, `#` = comment) is [test-corpus.
 4. A native Khmer reviewer signs off on R01–R10 screenshots.
 5. The same corpus, with Hindi, Kannada, Tamil, Thai and Lao samples added by their own reviewers, passes for those languages.
 
-## 6. Results with the demonstration mod
+## 6. Results with the Khmer Text mod
 
-The demonstration mod ([khmer-text-mod](../reference-code/khmer-text-mod/README.md)) was run against these cases on Java Edition 26.2, Windows 11, 8 December 2026. It is not Mojang's implementation, so this is evidence that the cases can pass, not a sign-off.
+The [Khmer Text mod](../reference-code/khmer-text-mod/README.md) was run against these cases on Windows 11: version 1.0.0 by hand on Java Edition 26.2 (8 December 2026), version 2.0.0 with an automatic in-game test on 26.4 and 26.4.1-rc-4 (17 December 2026). It is not Mojang's implementation, so this is evidence that the cases can pass, not a sign-off.
 
 | Cases | Result |
 |---|---|
-| R01–R10 in chat, signs and books | Shaped correctly at GUI scales 2 and 3 |
-| L02, L03 (sign: arrow and Backspace) | Pass: the cursor stops between syllables; Backspace removes one syllable |
-| L05 (book) | Pass: lines break between words |
-| L01 (wrapping without spaces) | Not met: the mod wraps at spaces and, in long lines without spaces, between syllables, not at ICU word boundaries |
-| L08 | Pass at GUI scales 2 and 3, including a live change of scale; at GUI scale 1 shaped but small |
-| L09 | Pass (the Khmer glyphs are answered before any font provider) |
-| G01 | Not measured for this mod; Mazer Client Mod measured 0 differing pixels in English |
+| R01–R10 in chat, signs and books | 1.0.0: shaped correctly at GUI scales 2 and 3. 2.0.0: samples of the same kinds read in screenshots, correct |
+| L02, L03 (arrow and Backspace) | Pass: the cursor stops between syllables; Backspace removes one syllable (1.0.0: signs by hand; 2.0.0: one-line fields and books, automatic) |
+| L05 (book) | Pass: lines break between words (page breaks not tested) |
+| L01 (wrapping without spaces) | Pass in 2.0.0: at every width from 40 to 300 units, each line ends at an ICU word boundary and no letter is lost. Not met by 1.0.0 |
+| L08 | Pass at GUI scales 2 to 4, including a live change of scale; at GUI scale 1 shaped but small |
+| L09 | Pass in 1.0.0, not repeated (the Khmer glyphs are answered before any font provider) |
+| S01, S03 | Partly: 20,000 random syllables are shaped in the unit tests without a fault; the limits on syllables are tested. Not run as a server attack in the game |
+| G01 | English only: 0 differing pixels on the Options screen of 26.4 with and without the mod; the title screen differs only in its random splash text. Other languages not measured |
 
 ---
 

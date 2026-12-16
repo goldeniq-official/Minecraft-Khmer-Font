@@ -2,7 +2,7 @@ package com.goldeniq.khmertext.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.goldeniq.khmertext.KhmerShaper;
+import com.goldeniq.khmertext.KhmerClusters;
 import com.goldeniq.khmertext.KhmerVisitor;
 import net.minecraft.client.gui.Font;
 import net.minecraft.network.chat.Style;
@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.At;
 
 /**
  * vanilla text drawing (chat, name tags, signs, screens) sees each Khmer syllable as one glyph,
- * drawn shaped (KhmerVisitor, FontStorageKhmerMixin). A string without Khmer takes the original call.
+ * drawn shaped (KhmerVisitor, FontSetMixin). A string without Khmer takes the original call.
  */
 @Mixin(Font.class)
 public abstract class FontMixin {
@@ -29,7 +29,7 @@ public abstract class FontMixin {
     @WrapOperation(method = "prepareText(Ljava/lang/String;FFIZI)Lnet/minecraft/client/gui/Font$PreparedText;",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/util/StringDecomposer;iterateFormatted(Ljava/lang/String;Lnet/minecraft/network/chat/Style;Lnet/minecraft/util/FormattedCharSink;)Z"))
     private boolean khmertext$khmerString(String text, Style style, FormattedCharSink visitor, Operation<Boolean> original) {
-        if (!KhmerShaper.needsShaping(text)) return original.call(text, style, visitor);
+        if (!KhmerClusters.hasKhmer(text)) return original.call(text, style, visitor);
         KhmerVisitor v = KhmerVisitor.acquire(visitor);
         return v.finish(original.call(text, style, v));
     }

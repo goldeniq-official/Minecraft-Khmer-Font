@@ -1,12 +1,10 @@
 package com.goldeniq.khmertext;
 
-import com.goldeniq.khmertext.KhmerClusters;
-import java.util.function.Predicate;
 import net.minecraft.network.chat.Style;
 import net.minecraft.util.FormattedCharSink;
 
 /**
- * Sits between Minecraft's text and its text renderer (KhmerTextMixin): every character goes straight
+ * Sits between Minecraft's text and its text renderer (FontMixin): every character goes straight
  * through, except Khmer, which is held until its syllable ends and then passed on as that syllable's
  * one glyph ({@link KhmerClusters}, drawn shaped by {@link KhmerGlyph}). One per thread, reused, so
  * drawing and measuring text allocates nothing.
@@ -33,52 +31,51 @@ public final class KhmerVisitor implements FormattedCharSink {
 
     /** Pass on what is still held; {@return what the visit should return} */
     public boolean finish(boolean visited) {
-        boolean ok = visited && !stopped && flush();
+        boolean ok = visited && !stopped && flush(false);
         delegate = null;
         runStyle = null;
         inUse = false;
         return ok && !stopped;
     }
 
-    /** For tests and one-off callers: {@code visit} runs the text through the folding visitor. */
-    public static boolean visit(FormattedCharSink delegate, Predicate<FormattedCharSink> visit) {
-        KhmerVisitor v = acquire(delegate);
-        return v.finish(visit.test(v));
-    }
-
     @Override
     public boolean accept(int index, Style style, int codePoint) {
         if (stopped) return false;
         if (KhmerClusters.isKhmer(codePoint)) {
-            if (run.length() > 0 && (style != runStyle || run.length() >= runIndex.length)) {
-                if (!flush()) return false;
-            }
+            if (run.length() > 0 && style != runStyle && !flush(false)) return false;
+            if (run.length() == runIndex.length && !flush(true)) return false;
             if (run.length() == 0) runStyle = style;
             runIndex[run.length()] = index;
             run.append((char) codePoint);   // all Khmer is in the BMP
             return true;
         }
-        if (run.length() > 0 && !flush()) return false;
+        if (run.length() > 0 && !flush(false)) return false;
         if (!delegate.accept(index, style, codePoint)) { stopped = true; return false; }
         return true;
     }
 
-    /** Hand the held Khmer on, one glyph per syllable (or as it was, if no code is left). */
-    private boolean flush() {
+    /**
+     * Hand the held Khmer on, one glyph per syllable (or as it was, if the syllable has no code). With {@code more}
+     * the buffer was full and the text goes on, so the last syllable, which may not be whole yet, stays held.
+     */
+    private boolean flush(boolean more) {
         int n = run.length(), i = 0;
         while (i < n) {
             int end = KhmerClusters.clusterEnd(run, i);
+            if (more && end == n && i > 0) break;
             int code = KhmerClusters.codeFor(run, i, end);
             if (code >= 0) {
-                if (!delegate.accept(runIndex[i], runStyle, code)) { stopped = true; break; }
+                if (!delegate.accept(runIndex[i], runStyle, code)) stopped = true;
             } else {
-                for (int k = i; k < end; k++)
-                    if (!delegate.accept(runIndex[k], runStyle, run.charAt(k))) { stopped = true; break; }
-                if (stopped) break;
+                for (int k = i; k < end && !stopped; k++)
+                    if (!delegate.accept(runIndex[k], runStyle, run.charAt(k))) stopped = true;
             }
+            if (stopped) break;
             i = end;
         }
-        run.setLength(0);
+        if (stopped) i = n;
+        System.arraycopy(runIndex, i, runIndex, 0, n - i);
+        run.delete(0, i);
         return !stopped;
     }
 }

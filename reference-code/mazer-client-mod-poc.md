@@ -1,6 +1,6 @@
 # Proof of concept: Khmer in Mazer Client Mod
 
-Mazer Client Mod is a Fabric mod for Minecraft: Java Edition 1.21.9 to 26.3. Since 5 October 2026 it has drawn Khmer shaped in chat, signs, books, name tags and its own menus, and it ships a Khmer translation of its interface (1,408 strings). This page explains how it works, to show that shaped Khmer is possible inside Minecraft's renderer and what a player sees. It is not a design for Mojang: a mod cannot change the renderer's one-glyph-per-code-point model, so it works around it. The design proposed for Mojang is in [03](../docs/03-java-design-proposal.md). The same method, as a small standalone mod for Java Edition 26.2 that reviewers can install, is in [khmer-text-mod](khmer-text-mod/README.md).
+Mazer Client Mod is a Fabric mod for Minecraft: Java Edition 1.21.9 to 26.3. Since 5 October 2026 it has drawn Khmer shaped in chat, signs, books, name tags and its own menus, and it ships a Khmer translation of its interface (1,408 strings). This page explains how it works, to show that shaped Khmer is possible inside Minecraft's renderer and what a player sees. It is not a design for Mojang: a mod cannot change the renderer's one-glyph-per-code-point model, so it works around it. The design proposed for Mojang is in [03](../docs/03-java-design-proposal.md). A small standalone mod for Java Edition 26.4, which keeps the idea of one glyph per syllable but shapes with the game's own HarfBuzz and breaks lines between words, is in [khmer-text-mod](khmer-text-mod/README.md).
 
 ## 1. The idea: one shaped glyph per syllable
 
@@ -61,7 +61,7 @@ Its limits, and why Mojang should not copy it:
 | Uses Private Use Area code points | A mod can claim them; the game itself should not, since players and other packs use the PUA. |
 | One picture per syllable | Fine for Khmer (shaping is per syllable), but Indic scripts and Myanmar need shaping across larger units; real per-run shaping ([03](../docs/03-java-design-proposal.md)) handles all of them. |
 | Uses Java's AWT text stack | AWT is available on desktop JDKs, but a game renderer should shape with the same FreeType face it rasterizes with (HarfBuzz from Minecraft's FreeType, as in [KhmerProbe](java-probe/KhmerProbe.java)). |
-| Lines still break only at spaces (or, in a long spaceless line, at the width limit between syllables) | Correct word breaking needs ICU's dictionary ([03](../docs/03-java-design-proposal.md)); a mod hooking `StringSplitter` can avoid cutting syllables, but not find word boundaries without larger changes. |
+| Lines still break only at spaces (or, in a long spaceless line, at the width limit between syllables) | Correct word breaking needs ICU's dictionary ([03](../docs/03-java-design-proposal.md)); the [Khmer Text mod](khmer-text-mod/README.md) does this in 26.4. |
 | One font (Kantumruy Pro) | Measured in the game, Kantumruy Pro fits Minecraft's 9-unit line and Battambang does not; Battambang suits a taller line ([06 §7](../docs/06-font-selection-and-licensing.md)). |
 
 ---

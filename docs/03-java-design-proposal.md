@@ -1,6 +1,6 @@
 # Java Edition: a design for complex-script text (for discussion)
 
-> This document describes one way to address the root causes in [02](02-java-root-cause.md), so that the size of the work can be judged. Mojang owns its engine and will choose its own design; nothing here is offered as code to merge. Class names refer to Minecraft: Java Edition 26.2 with Mojang's official names. New names are marked *(new)*.
+> This document describes one way to address the root causes in [02](02-java-root-cause.md), so that the size of the work can be judged. Mojang owns its engine and will choose its own design; nothing here is offered as code to merge. Class names refer to Minecraft: Java Edition 26.2 with Mojang's official names. New names are marked *(new)*. In 26.4 the same classes do the same work, with three differences listed in [13 §1](13-update-java-26.4-bedrock-1.26.71.md).
 
 ## 1. Goals and non-goals
 
@@ -28,7 +28,7 @@ flowchart TD
     D --> E["ShapedRun<br/>glyph ids, clusters, advances, offsets"]:::new
     E --> F["PreparedTextBuilder<br/>draws by (provider, glyph id)"]:::good
     E --> G["StringSplitter<br/>widths per cluster, ICU line breaks"]:::good
-    E --> H["TextFieldHelper / EditBox<br/>cursor stops at grapheme clusters"]:::good
+    E --> H["EditBox / MultilineTextField<br/>cursor stops at grapheme clusters"]:::good
     classDef base fill:#e8edf3,color:#111,stroke-width:0px
     classDef new fill:#fff1c7,color:#111,stroke-width:0px
     classDef good fill:#d9f0df,color:#111,stroke-width:0px
@@ -58,7 +58,7 @@ Today `FontSet.glyphCache` and the atlas (`FontTexture`, `GlyphStitcher`) are ke
 
 | Option | Pros | Cons |
 |---|---|---|
-| HarfBuzz through the shipped FreeType native and the `lwjgl-harfbuzz` Java bindings | No new native code: the natives already export HarfBuzz 14.4.0 on all three desktop platforms ([02 §5](02-java-root-cause.md)). Same `FT_Face` as `TrueTypeGlyphProvider`. Industry standard (Chrome, Android, Firefox, LibreOffice). | Adds a ~0.75 MB Java dependency. Relies on Mojang's LWJGL FreeType build keeping HarfBuzz enabled; Mojang owns that build. |
+| HarfBuzz through the shipped FreeType native | No new native code: the natives already export HarfBuzz 14.4.0 on all three desktop platforms ([02 §5](02-java-root-cause.md)). Same `FT_Face` as `TrueTypeGlyphProvider`. Industry standard (Chrome, Android, Firefox, LibreOffice). | Needs Java access to the functions: either `lwjgl-harfbuzz` (about 0.75 MB of Java classes) or fifteen calls by address through LWJGL's core, as [`KhmerFont`](../reference-code/khmer-text-mod/src/main/java/com/goldeniq/khmertext/KhmerFont.java) does inside the game. Relies on Mojang's LWJGL FreeType build keeping HarfBuzz enabled; Mojang owns that build. |
 | `java.awt.font.TextLayout` (the JDK's internal HarfBuzz) | No dependency at all. Mazer Client Mod uses it. | AWT in a GLFW game: headless and main-thread issues on macOS. Rasterizes through Java2D instead of FreeType, so the result differs from the game's TTF pipeline. Not a design for vanilla. |
 | ICU4J | Already shipped. | ICU4J has no OpenType layout engine (ICU4C's old LayoutEngine was deprecated years ago in favour of HarfBuzz), so it cannot shape. Still the right tool for itemization, line breaking and grapheme clusters. |
 
@@ -82,12 +82,12 @@ Chat, signs, books, scoreboards and entity names come from servers, so shaping m
 
 ## 8. Line breaking
 
-Replace `StringSplitter.LineBreakFinder`'s space test with an ICU `BreakIterator.getLineInstance(locale)` for runs that contain dictionary scripts (Khmer, Thai, Lao, Myanmar), and keep today's logic otherwise. ICU4J 78.3 already contains `khmerdict.dict`, `thaidict.dict`, `laodict.dict` and `burmesedict.dict`. Widths come from shaped advances per cluster, so a break never falls inside a cluster. `findLineBreak`, `splitLines` (both overloads), `plainIndexAtWidth`, `plainTailByWidth` and the `trimToWidth` visitor all need the cluster-aware width. That is the same set of methods Mazer Client Mod had to wrap.
+Replace `StringSplitter.LineBreakFinder`'s space test with an ICU `BreakIterator.getLineInstance(locale)` for runs that contain dictionary scripts (Khmer, Thai, Lao, Myanmar), and keep today's logic otherwise. ICU4J 78.3 already contains `khmerdict.dict`, `thaidict.dict`, `laodict.dict` and `burmesedict.dict`. Widths come from shaped advances per cluster, so a break never falls inside a cluster. The [Khmer Text mod](../reference-code/khmer-text-mod/README.md) breaks lines in this way in 26.4; its in-game test finds every line ending at a word. `findLineBreak`, `splitLines` (both overloads), `plainIndexAtWidth`, `plainTailByWidth` and the `trimToWidth` visitor all need the cluster-aware width. That is the same set of methods Mazer Client Mod had to wrap.
 
 ## 9. Cursor, selection, deletion
 
 - Cursor stops = grapheme cluster boundaries: `BreakIterator.getCharacterInstance()`. Verified with the ICU4J 78.3 already in the game (Unicode 17): `ស្ត្រី` is one cluster, `ក្រុមហ៊ុន` → `ក្រុ | ម | ហ៊ុ | ន`, `កម្ពុជា` → `ក | ម្ពុ | ជា`. On these words they match the Khmer orthographic syllables; the full test corpus should confirm this. For shaped runs, HarfBuzz's output `cluster` values give the same boundaries and the x-position of each.
-- `Util.offsetByCodepoints` stays for non-complex text. `TextFieldHelper` and `EditBox` switch to cluster stepping when the text contains a complex script.
+- `Util.offsetByCodepoints` stays for non-complex text. `EditBox`, `MultilineTextField` and 26.2's `TextFieldHelper` switch to cluster stepping when the text contains a complex script.
 - Backspace deletes the last *code point* of the cluster before the cursor (typists expect to correct one vowel), while arrow keys move by whole clusters. This is a product decision for native-speaker testers to confirm. (Mazer Client Mod currently deletes a whole syllable.)
 - Caret x-position = the shaped advance up to the cluster boundary.
 
@@ -114,7 +114,7 @@ Three findings from running the demonstration mod ([khmer-text-mod](../reference
 
 | Phase | Content | Risk control |
 |---|---|---|
-| 0 | Land `lwjgl-harfbuzz` and a `TextShaper` behind a hidden option. Shape only Khmer. | Golden-image tests: all simple-script screens pixel-identical (Mazer Client Mod used exactly this check: 0 differing pixels in English menus). |
+| 0 | Land a `TextShaper` behind a hidden option. Shape only Khmer. | Golden-image tests: all simple-script screens pixel-identical (the Khmer Text mod and Mazer Client Mod were checked in this way: 0 differing pixels in English menus). |
 | 1 | Snapshot: shaping on for Khmer, Devanagari, Kannada, Tamil, Thai, Lao. Itemization, glyph-id cache, ICU line breaking. | Test corpus ([08](08-test-plan.md)), frame-time budget (§12), fuzzed server text. |
 | 2 | Cursor and selection by cluster, edit boxes, books, signs. | Native-speaker testers (the author can organise them). |
 | 3 | `km_kh` language enabled (Crowdin), the Khmer font chosen in §10 added to the default font stack. | Crowdin approval threshold. |

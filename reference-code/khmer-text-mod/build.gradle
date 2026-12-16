@@ -1,5 +1,6 @@
-// Khmer Text: a demonstration that shaped Khmer works in Minecraft: Java Edition 26.2's own text renderer.
-// Needs only Fabric Loader (no Fabric API). Build: ./gradlew build  ->  build/libs/khmer-text-1.0.0-mc26.2.jar
+// Khmer Text: draws shaped Khmer in Minecraft: Java Edition's own text renderer, with the game's own HarfBuzz, FreeType and ICU.
+// Needs only Fabric Loader (no Fabric API). Build and unit tests: ./gradlew build  ->  build/libs/
+// The same checks in the running game, with screenshots: ./gradlew runClientGameTest  ->  build/run/clientGameTest/screenshots/
 plugins {
     id 'net.fabricmc.fabric-loom'   // 26.x is unobfuscated: Mojang's names, no mappings layer
     id 'java'
@@ -10,11 +11,25 @@ base { archivesName = 'khmer-text' }
 
 repositories { mavenCentral() }
 
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = 'khmertext-gametest'
+        enableGameTests = false
+        enableClientGameTests = true
+        eula = true
+    }
+}
+
+// resizing the window while 26.4 runs loses the Vulkan device on some PCs, with or without this mod: start at the size
+loom { runs { named('clientGameTest') { programArgs '--width', '1280', '--height', '720' } } }
+
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    gametestImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"   // the in-game test only
 
-    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testImplementation "org.junit.jupiter:junit-jupiter:${project.junit_version}"
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
@@ -26,8 +41,18 @@ processResources {
     filesMatching('fabric.mod.json') { expand 'version': project.version }
 }
 
-jar {
-    archiveFileName = "khmer-text-${project.version}-mc${project.minecraft_version}.jar"
+// The translations are the repository's own files, so the in-game test checks what the release ships.
+processGametestResources {
+    from('../../translations/java/resource-pack') { into 'resourcepacks/khmer' }
 }
 
-test { useJUnitPlatform() }
+jar {
+    archiveFileName = "khmer-text-${project.version}-mc${project.minecraft_version}.jar"
+    from('../../LICENSE.md', '../../NOTICE.md')   // the terms and the font's owner travel with every copy
+}
+
+test {
+    useJUnitPlatform()
+    jvmArgs '--enable-native-access=ALL-UNNAMED'
+    testLogging { events 'passed', 'failed'; showStandardStreams = true; exceptionFormat = 'full' }
+}

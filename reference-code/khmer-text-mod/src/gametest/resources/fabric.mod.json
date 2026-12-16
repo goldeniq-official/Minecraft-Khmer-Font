@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "khmertext-gametest",
+  "version": "1.0.0",
+  "name": "Khmer Text in-game test",
+  "authors": ["Chhit Sungchhay (GoldenIQ)"],
+  "license": "LicenseRef-GoldenIQ (see LICENSE.md)",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.goldeniq.khmertext.gametest.KhmerPack"],
+    "fabric-client-gametest": ["com.goldeniq.khmertext.gametest.KhmerGameTest"]
+  },
+  "depends": { "khmertext": "*", "fabric-api": "*" }
+}
