@@ -75,7 +75,7 @@ class KhmerClustersTest {
             for (int d = -3; d <= 3; d++) assertEquals(codePoints(s, c, d), KhmerClusters.moveCursor(s, c, d), c + "," + d);
     }
 
-    /** What vanilla's Util.moveCursor does: code points, clamped. */
+    /** What vanilla's Util.offsetByCodepoints does: code points, clamped. */
     static int codePoints(String s, int c, int d) {
         int i = c;
         if (d > 0) for (int k = 0; k < d && i < s.length(); k++) i += Character.charCount(s.codePointAt(i));

@@ -5,7 +5,7 @@ package com.goldeniq.khmertext;
  * cut into syllables here (a base consonant or vowel with its subscripts and signs: every reordering
  * Khmer needs happens inside one) and each syllable gets a code point of its own in the
  * Supplementary Private Use Area; the font hands out that syllable's shaped picture as the glyph
- * ({@link KhmerShaper}). Codes are given once per syllable and never reused, so glyphs vanilla
+ * ({@link KhmerFont}). Codes are given once per syllable and never reused, so glyphs vanilla
  * caches stay right; there is room for {@value #CAPACITY} different syllables. Looking up a known
  * syllable allocates nothing. No Minecraft imports.
  */
@@ -27,6 +27,12 @@ public final class KhmerClusters {
 
     /** Khmer letters, signs and symbols (U+1780-17FF, U+19E0-19FF). */
     public static boolean isKhmer(int c) { return (c >= 0x1780 && c <= 0x17FF) || (c >= 0x19E0 && c <= 0x19FF); }
+
+    /** Whether {@code s} has any Khmer. Text without it never leaves the game's own path. */
+    public static boolean hasKhmer(CharSequence s) {
+        for (int i = 0; i < s.length(); i++) if (isKhmer(s.charAt(i))) return true;
+        return false;
+    }
 
     private static boolean isBase(int c) { return c >= 0x1780 && c <= 0x17B3; }
     private static boolean isConsonant(int c) { return c >= 0x1780 && c <= 0x17A2; }
@@ -54,7 +60,7 @@ public final class KhmerClusters {
     /**
      * The text cursor moved {@code delta} steps (negative = left) in {@code text}, one step being one
      * syllable ({@link #clusterEnd}); outside Khmer that is one code point, exactly like vanilla's
-     * Util.moveCursor. From inside a syllable it goes to that syllable's end (right) or start (left).
+     * Util.offsetByCodepoints. From inside a syllable it goes to that syllable's end (right) or start (left).
      */
     public static int moveCursor(String text, int cursor, int delta) {
         int n = text.length(), c = Math.max(0, Math.min(n, cursor));
@@ -77,21 +83,7 @@ public final class KhmerClusters {
         return c;
     }
 
-    /**
-     * Give every syllable of our own words its code now, at start: text from players and servers takes codes for ever, and
-     * when they run out the menus must still read. Only a code: nothing is drawn until it is shown.
-     * ponytail: chat Khmer past the {@value #CAPACITY}th syllable is still drawn unshaped until a restart; no code can be reused while vanilla caches its glyph.
-     */
-    public static void reserve(Iterable<String> words) {
-        for (String w : words)
-            for (int i = 0; i < w.length(); ) {
-                int end = clusterEnd(w, i);
-                if (isKhmer(w.charAt(i))) codeFor(w, i, end);
-                i = end;
-            }
-    }
-
-    /** The code standing for {@code s[from, to)}, or -1 when every code is taken (draw it as before). */
+    /** The code standing for {@code s[from, to)}, or -1 to draw it as before: too long, not in the font, or every code is taken. */
     public static synchronized int codeFor(CharSequence s, int from, int to) {
         if (to - from > MAX_CLUSTER_CHARS) return -1;
         int h = 0;
@@ -104,6 +96,7 @@ public final class KhmerClusters {
             slot = (slot + 1) & (SLOTS - 1);
         }
         if (used >= CAPACITY) return -1;
+        for (int i = from; i < to; i++) if (isKhmer(s.charAt(i)) && !KhmerFont.has(s.charAt(i))) return -1;
         String key = s.subSequence(from, to).toString();   // a new syllable: once per session
         KEYS[slot] = key;
         CODES[slot] = FIRST + used;
@@ -123,5 +116,17 @@ public final class KhmerClusters {
     public static synchronized String cluster(int cp) {
         int i = cp - FIRST;
         return i >= 0 && i < CAPACITY ? BY_CODE[i] : null;
+    }
+
+    private static volatile boolean reported;
+
+    /** Whether anything went wrong since the game started (the in-game test asks). */
+    public static boolean hasFailed() { return reported; }
+
+    /** Logs the first failure only: the game goes on either way, and one line is enough to find the cause. */
+    public static void failed(String what, Throwable t) {
+        if (reported) return;
+        reported = true;
+        org.slf4j.LoggerFactory.getLogger("khmertext").warn("Khmer Text: {} failed; Khmer is drawn unshaped where this happens", what, t);
     }
 }
