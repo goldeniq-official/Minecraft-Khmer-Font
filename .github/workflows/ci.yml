@@ -51,11 +51,12 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
-      - name: A graphics driver that needs no graphics card, and a screen
+      - name: A graphics driver that needs no graphics card, and a virtual screen
         run: sudo apt-get update && sudo apt-get install -y mesa-vulkan-drivers xvfb
+      # Fabric Loom starts the game inside xvfb-run by itself on CI and lets Vulkan use the CPU driver
       - name: Run Minecraft with the mod and the Khmer pack
         working-directory: reference-code/khmer-text-mod
-        run: xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew runClientGameTest
+        run: ./gradlew runClientGameTest
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9   # v7.0.2
         if: always()
         with:
