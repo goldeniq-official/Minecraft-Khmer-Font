@@ -1,0 +1,92 @@
+# Copyright (c) 2026 Chhit Sungchhay (GoldenIQ). All rights reserved; see LICENSE.md.
+# Checks every change: the mod on three systems and in the real game, the translations, and the release files.
+name: Check
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  mod:
+    name: Mod on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880   # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Build and unit tests, with the HarfBuzz and FreeType that Minecraft ships for this system
+        working-directory: reference-code/khmer-text-mod
+        run: ./gradlew build
+
+  game:
+    name: In the game
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880   # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: A graphics driver that needs no graphics card, and a screen
+        run: sudo apt-get update && sudo apt-get install -y mesa-vulkan-drivers xvfb
+      - name: Run Minecraft with the mod and the Khmer pack
+        working-directory: reference-code/khmer-text-mod
+        run: xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew runClientGameTest
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9   # v7.0.2
+        if: always()
+        with:
+          name: screenshots
+          path: reference-code/khmer-text-mod/build/run/clientGameTest/screenshots/
+
+  files:
+    name: Translations and release files
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880   # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Every file is the one in MANIFEST.sha256
+        run: sha256sum --check --quiet MANIFEST.sha256
+      - name: Java translation against the game's English
+        run: |
+          python3 .github/fetch_english.py "$(sed -n 's/^minecraft_version=//p' reference-code/khmer-text-mod/gradle.properties)" "$RUNNER_TEMP/en_us.json"
+          python3 -X utf8 translations/tools/check_km_lang.py translations/java/km_kh.json "$RUNNER_TEMP/en_us.json"
+          cmp translations/java/km_kh.json translations/java/resource-pack/assets/minecraft/lang/km_kh.json
+      - name: Build the mod
+        working-directory: reference-code/khmer-text-mod
+        run: ./gradlew build
+      - name: Make the release files
+        run: python3 -X utf8 .github/package.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9   # v7.0.2
+        with:
+          name: release-files
+          path: dist/

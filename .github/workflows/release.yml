@@ -1,0 +1,49 @@
+# Copyright (c) 2026 Chhit Sungchhay (GoldenIQ). All rights reserved; see LICENSE.md.
+# Publishes a release when the owner pushes a version tag:  git tag v2.0.0 && git push origin v2.0.0
+name: Release
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write             # create the release
+      id-token: write             # sign the attestation
+      attestations: write
+      artifact-metadata: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880   # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Check the files and the Java translation
+        run: |
+          sha256sum --check --quiet MANIFEST.sha256
+          python3 .github/fetch_english.py "$(sed -n 's/^minecraft_version=//p' reference-code/khmer-text-mod/gradle.properties)" "$RUNNER_TEMP/en_us.json"
+          python3 -X utf8 translations/tools/check_km_lang.py translations/java/km_kh.json "$RUNNER_TEMP/en_us.json"
+      - name: Build and test the mod
+        working-directory: reference-code/khmer-text-mod
+        run: ./gradlew build
+      - name: Make the release files (stops if the tag is not the version in the files)
+        run: python3 -X utf8 .github/package.py "$GITHUB_REF_NAME"
+      - name: Sign where the files came from
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6   # v4.2.2
+        with:
+          subject-path: dist/*
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --title "Khmer for Minecraft ${GITHUB_REF_NAME#v} by GoldenIQ" --notes-file dist-notes.md
